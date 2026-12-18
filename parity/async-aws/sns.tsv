@@ -16,7 +16,7 @@ tests/Unit/Input/DeleteTopicInputTest.php	DeleteTopicInputTest::testRequest	pend
 tests/Unit/Input/ListSubscriptionsByTopicInputTest.php	ListSubscriptionsByTopicInputTest::testRequest	pending	
 tests/Unit/Input/ListTopicsInputTest.php	ListTopicsInputTest::testRequest	pending	
 tests/Unit/Input/PublishBatchInputTest.php	PublishBatchInputTest::testRequest	pending	
-tests/Unit/Input/PublishInputTest.php	PublishInputTest::testRequest	pending	
+tests/Unit/Input/PublishInputTest.php	PublishInputTest::testRequest	ported	crates/sns/tests/unit/input/publish_input_test.rs::testRequest
 tests/Unit/Input/SubscribeInputTest.php	SubscribeInputTest::testRequest	pending	
 tests/Unit/Input/UnsubscribeInputTest.php	UnsubscribeInputTest::testRequest	pending	
 tests/Unit/Result/CreateEndpointResponseTest.php	CreateEndpointResponseTest::testCreateEndpointResponse	pending	
@@ -24,7 +24,7 @@ tests/Unit/Result/CreateTopicResponseTest.php	CreateTopicResponseTest::testCreat
 tests/Unit/Result/ListSubscriptionsByTopicResponseTest.php	ListSubscriptionsByTopicResponseTest::testListSubscriptionsByTopicResponse	pending	
 tests/Unit/Result/ListTopicsResponseTest.php	ListTopicsResponseTest::testListTopicsResponse	pending	
 tests/Unit/Result/PublishBatchResponseTest.php	PublishBatchResponseTest::testPublishBatchResponse	pending	
-tests/Unit/Result/PublishResponseTest.php	PublishResponseTest::testPublishResponse	pending	
+tests/Unit/Result/PublishResponseTest.php	PublishResponseTest::testPublishResponse	ported	crates/sns/tests/unit/result/publish_response_test.rs::testPublishResponse
 tests/Unit/Result/SubscribeResponseTest.php	SubscribeResponseTest::testSubscribeResponse	pending	
 tests/Unit/SnsClientTest.php	SnsClientTest::testCreatePlatformEndpoint	pending	
 tests/Unit/SnsClientTest.php	SnsClientTest::testCreateTopic	pending	
@@ -32,7 +32,7 @@ tests/Unit/SnsClientTest.php	SnsClientTest::testDeleteEndpoint	pending
 tests/Unit/SnsClientTest.php	SnsClientTest::testDeleteTopic	pending	
 tests/Unit/SnsClientTest.php	SnsClientTest::testListSubscriptionsByTopic	pending	
 tests/Unit/SnsClientTest.php	SnsClientTest::testListTopics	pending	
-tests/Unit/SnsClientTest.php	SnsClientTest::testPublish	pending	
+tests/Unit/SnsClientTest.php	SnsClientTest::testPublish	ported	crates/sns/tests/unit/sns_client_test.rs::testPublish
 tests/Unit/SnsClientTest.php	SnsClientTest::testPublishBatch	pending	
 tests/Unit/SnsClientTest.php	SnsClientTest::testSubscribe	pending	
 tests/Unit/SnsClientTest.php	SnsClientTest::testUnsubscribe	pending	

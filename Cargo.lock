@@ -93,6 +93,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "async-aws-sns"
+version = "0.1.0"
+dependencies = [
+ "async-aws-core",
+ "php2rust-value",
+ "psr-log",
+ "rstest",
+ "symfony-http-client",
+]
+
+[[package]]
 name = "async-aws-sqs"
 version = "0.1.0"
 dependencies = [
