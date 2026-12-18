@@ -1,0 +1,92 @@
+# async-aws/core at dc0c26832e44db34466dd68d450293d573e732d1: upstream file	classes	code lines	status	rust files
+src/AbstractApi.php	AbstractApi	222	ported	crates/core/src/abstract_api.rs
+src/AwsClientFactory.php	AwsClientFactory	556	pending	
+src/AwsError/AwsError.php	AwsError	31	ported	crates/core/src/aws_error.rs
+src/AwsError/AwsErrorFactoryFromResponseTrait.php	AwsErrorFactoryFromResponseTrait	11	ported	crates/core/src/aws_error.rs
+src/AwsError/AwsErrorFactoryInterface.php	AwsErrorFactoryInterface	7	ported	crates/core/src/aws_error.rs
+src/AwsError/ChainAwsErrorFactory.php	ChainAwsErrorFactory	26	ported	crates/core/src/aws_error.rs
+src/AwsError/JsonRestAwsErrorFactory.php	JsonRestAwsErrorFactory	32	ported	crates/core/src/aws_error.rs
+src/AwsError/JsonRpcAwsErrorFactory.php	JsonRpcAwsErrorFactory	29	ported	crates/core/src/aws_error.rs
+src/AwsError/XmlAwsErrorFactory.php	XmlAwsErrorFactory	52	ported	crates/core/src/aws_error.rs
+src/Configuration.php	Configuration	177	ported	crates/core/src/configuration.rs
+src/Credentials/CacheProvider.php	CacheProvider	25	ported	crates/core/src/credentials/mod.rs
+src/Credentials/ChainProvider.php	ChainProvider	51	ported	crates/core/src/credentials/mod.rs
+src/Credentials/ConfigurationProvider.php	ConfigurationProvider	62	ported	crates/core/src/credentials/mod.rs
+src/Credentials/ContainerProvider.php	ContainerProvider	115	ported	crates/core/src/credentials/container_provider.rs
+src/Credentials/CredentialProvider.php	CredentialProvider	7	ported	crates/core/src/credentials/mod.rs
+src/Credentials/Credentials.php	Credentials	53	ported	crates/core/src/credentials/mod.rs
+src/Credentials/DateFromResult.php	DateFromResult	13	ported	crates/core/src/credentials/mod.rs
+src/Credentials/IniFileLoader.php	IniFileLoader	83	ported	crates/core/src/credentials/ini_file_loader.rs
+src/Credentials/IniFileProvider.php	IniFileProvider	194	ported	crates/core/src/credentials/ini_file_provider.rs
+src/Credentials/InstanceProvider.php	InstanceProvider	98	ported	crates/core/src/credentials/instance_provider.rs
+src/Credentials/NullProvider.php	NullProvider	10	ported	crates/core/src/credentials/mod.rs
+src/Credentials/PsrCacheProvider.php	PsrCacheProvider	41	pending	
+src/Credentials/SsoCacheFileLoader.php	SsoCacheFileLoader	48	pending	
+src/Credentials/SsoTokenProvider.php	SsoTokenProvider	118	pending	
+src/Credentials/SymfonyCacheProvider.php	SymfonyCacheProvider	40	pending	
+src/Credentials/TokenFileLoader.php	TokenFileLoader	24	ported	crates/core/src/credentials/mod.rs
+src/Credentials/WebIdentityProvider.php	WebIdentityProvider	92	ported	crates/core/src/credentials/web_identity_provider.rs
+src/EndpointDiscovery/EndpointCache.php	EndpointCache	88	pending	
+src/EndpointDiscovery/EndpointInterface.php	EndpointInterface	6	pending	
+src/EnvVar.php	EnvVar	16	ported	crates/core/src/env_var.rs
+src/Exception/Exception.php	Exception	5	ported	crates/core/src/exception.rs
+src/Exception/Http/ClientException.php	ClientException	7	ported	crates/core/src/exception.rs
+src/Exception/Http/HttpException.php	HttpException	12	ported	crates/core/src/exception.rs
+src/Exception/Http/HttpExceptionTrait.php	HttpExceptionTrait	51	ported	crates/core/src/exception.rs
+src/Exception/Http/NetworkException.php	NetworkException	7	ported	crates/core/src/exception.rs
+src/Exception/Http/RedirectionException.php	RedirectionException	7	ported	crates/core/src/exception.rs
+src/Exception/Http/ServerException.php	ServerException	7	ported	crates/core/src/exception.rs
+src/Exception/InvalidArgument.php	InvalidArgument	5	ported	crates/core/src/exception.rs
+src/Exception/LogicException.php	LogicException	5	ported	crates/core/src/exception.rs
+src/Exception/MissingDependency.php	MissingDependency	9	ported	crates/core/src/exception.rs
+src/Exception/RuntimeException.php	RuntimeException	5	ported	crates/core/src/exception.rs
+src/Exception/UnexpectedValue.php	UnexpectedValue	5	ported	crates/core/src/exception.rs
+src/Exception/UnparsableResponse.php	UnparsableResponse	5	ported	crates/core/src/exception.rs
+src/Exception/UnsupportedRegion.php	UnsupportedRegion	5	ported	crates/core/src/exception.rs
+src/HttpClient/AwsHttpClientFactory.php	AwsHttpClientFactory	23	pending	
+src/HttpClient/AwsRetryStrategy.php	AwsRetryStrategy	52	ported	crates/core/src/http_client.rs
+src/HttpClient/BuildHttpQueryTrait.php	BuildHttpQueryTrait	22	ported	crates/core/src/request.rs
+src/Input.php	Input	18	ported	crates/core/src/input.rs
+src/Request.php	Request	156	ported	crates/core/src/request.rs
+src/RequestContext.php	RequestContext	59	ported	crates/core/src/request_context.rs
+src/Response.php	Response	285	ported	crates/core/src/response.rs
+src/Result.php	Result	68	ported	crates/core/src/result.rs
+src/Signer/Signer.php	Signer	9	ported	crates/core/src/signer.rs
+src/Signer/SignerV4.php	SignerV4	284	ported	crates/core/src/signer.rs
+src/Signer/SigningContext.php	SigningContext	45	ported	crates/core/src/signer.rs
+src/Stream/CallableStream.php	CallableStream	50	pending	
+src/Stream/FixedSizeStream.php	FixedSizeStream	57	pending	
+src/Stream/IterableStream.php	IterableStream	43	pending	
+src/Stream/ReadOnceResultStream.php	ReadOnceResultStream	5	pending	
+src/Stream/RequestStream.php	RequestStream	7	ported	crates/core/src/stream.rs
+src/Stream/ResourceStream.php	ResourceStream	75	pending	
+src/Stream/ResponseBodyResourceStream.php	ResponseBodyResourceStream	62	pending	
+src/Stream/ResponseBodyStream.php	ResponseBodyStream	59	pending	
+src/Stream/ResultStream.php	ResultStream	8	pending	
+src/Stream/RewindableStream.php	RewindableStream	64	pending	
+src/Stream/StreamFactory.php	StreamFactory	21	ported	crates/core/src/stream.rs
+src/Stream/StringStream.php	StringStream	40	ported	crates/core/src/stream.rs
+src/Sts/Exception/ExpiredTokenException.php	ExpiredTokenException	5	ported	crates/core/src/sts.rs
+src/Sts/Exception/IDPCommunicationErrorException.php	IDPCommunicationErrorException	5	ported	crates/core/src/sts.rs
+src/Sts/Exception/IDPRejectedClaimException.php	IDPRejectedClaimException	5	ported	crates/core/src/sts.rs
+src/Sts/Exception/InvalidIdentityTokenException.php	InvalidIdentityTokenException	5	ported	crates/core/src/sts.rs
+src/Sts/Exception/MalformedPolicyDocumentException.php	MalformedPolicyDocumentException	5	ported	crates/core/src/sts.rs
+src/Sts/Exception/PackedPolicyTooLargeException.php	PackedPolicyTooLargeException	5	ported	crates/core/src/sts.rs
+src/Sts/Exception/RegionDisabledException.php	RegionDisabledException	5	ported	crates/core/src/sts.rs
+src/Sts/Input/AssumeRoleRequest.php	AssumeRoleRequest	224	ported	crates/core/src/sts.rs
+src/Sts/Input/AssumeRoleWithWebIdentityRequest.php	AssumeRoleWithWebIdentityRequest	137	ported	crates/core/src/sts.rs
+src/Sts/Input/GetCallerIdentityRequest.php	GetCallerIdentityRequest	28	ported	crates/core/src/sts.rs
+src/Sts/Result/AssumeRoleResponse.php	AssumeRoleResponse	57	ported	crates/core/src/sts.rs
+src/Sts/Result/AssumeRoleWithWebIdentityResponse.php	AssumeRoleWithWebIdentityResponse	78	ported	crates/core/src/sts.rs
+src/Sts/Result/GetCallerIdentityResponse.php	GetCallerIdentityResponse	32	ported	crates/core/src/sts.rs
+src/Sts/StsClient.php	StsClient	181	ported	crates/core/src/sts.rs
+src/Sts/ValueObject/AssumedRoleUser.php	AssumedRoleUser	28	ported	crates/core/src/sts.rs
+src/Sts/ValueObject/Credentials.php	Credentials	40	ported	crates/core/src/sts.rs
+src/Sts/ValueObject/PolicyDescriptorType.php	PolicyDescriptorType	25	ported	crates/core/src/sts.rs
+src/Sts/ValueObject/ProvidedContext.php	ProvidedContext	34	ported	crates/core/src/sts.rs
+src/Sts/ValueObject/Tag.php	Tag	37	ported	crates/core/src/sts.rs
+src/Test/Http/SimpleMockedResponse.php	SimpleMockedResponse	54	ported	crates/core/src/test/http.rs
+src/Test/ResultMockFactory.php	ResultMockFactory	176	ported	crates/core/src/test/result_mock_factory.rs
+src/Test/SimpleResultStream.php	SimpleResultStream	35	pending	
+src/Test/TestCase.php	TestCase	81	ported	crates/core/src/test/test_case.rs
+src/Waiter.php	Waiter	133	ported	crates/core/src/waiter.rs

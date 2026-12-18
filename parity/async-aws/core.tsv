@@ -1,0 +1,85 @@
+# async-aws/core at dc0c26832e44db34466dd68d450293d573e732d1: upstream test	method	status	rust test
+tests/HttpClient/AwsRetryStrategyTest.php	AwsRetryStrategyTest::testShouldRetry	ported	crates/core/tests/http_client/aws_retry_strategy_test.rs::testShouldRetry
+tests/Integration/ClientTest.php	ClientTest::testStreamToStream	pending	
+tests/Integration/StsClientTest.php	StsClientTest::testAssumeRole	pending	
+tests/Integration/StsClientTest.php	StsClientTest::testAssumeRoleWithWebIdentity	pending	
+tests/Integration/StsClientTest.php	StsClientTest::testCustomEndpointSignature	pending	
+tests/Integration/StsClientTest.php	StsClientTest::testGetCallerIdentity	pending	
+tests/Integration/StsClientTest.php	StsClientTest::testNonAwsRegion	pending	
+tests/Integration/StsClientTest.php	StsClientTest::testNonAwsRegionWithCustomEndpoint	pending	
+tests/Integration/WaiterTest.php	WaiterTest::testWaiterException	pending	
+tests/Integration/WaiterTest.php	WaiterTest::testWaiterThrowOnRetry	pending	
+tests/Integration/WaiterTest.php	WaiterTest::testWaiterThrowOnWait	pending	
+tests/Integration/WaiterTest.php	WaiterTest::testWaiterThrowOnce	pending	
+tests/Unit/AbstractApiTest.php	AbstractApiTest::testDiscoveredEndpoint	pending	
+tests/Unit/AbstractApiTest.php	AbstractApiTest::testGetEndpointRegion	ported	crates/core/tests/unit/abstract_api_test.rs::testGetEndpointRegion
+tests/Unit/AwsError/ChainAwsErrorFactoryTest.php	ChainAwsErrorFactoryTest::testCloudFormationXmlError	ported	crates/core/tests/unit/aws_error/chain_aws_error_factory_test.rs::testCloudFormationXmlError
+tests/Unit/AwsError/ChainAwsErrorFactoryTest.php	ChainAwsErrorFactoryTest::testDynamoDbError	ported	crates/core/tests/unit/aws_error/chain_aws_error_factory_test.rs::testDynamoDbError
+tests/Unit/AwsError/ChainAwsErrorFactoryTest.php	ChainAwsErrorFactoryTest::testLambdaJsonError	ported	crates/core/tests/unit/aws_error/chain_aws_error_factory_test.rs::testLambdaJsonError
+tests/Unit/AwsError/ChainAwsErrorFactoryTest.php	ChainAwsErrorFactoryTest::testRestJsonError	ported	crates/core/tests/unit/aws_error/chain_aws_error_factory_test.rs::testRestJsonError
+tests/Unit/AwsError/ChainAwsErrorFactoryTest.php	ChainAwsErrorFactoryTest::testRestXmlError	ported	crates/core/tests/unit/aws_error/chain_aws_error_factory_test.rs::testRestXmlError
+tests/Unit/AwsError/JsonRestAwsErrorFactoryTest.php	JsonRestAwsErrorFactoryTest::testLambdaJsonError	ported	crates/core/tests/unit/aws_error/json_rest_aws_error_factory_test.rs::testLambdaJsonError
+tests/Unit/AwsError/JsonRestAwsErrorFactoryTest.php	JsonRestAwsErrorFactoryTest::testRestJsonError	ported	crates/core/tests/unit/aws_error/json_rest_aws_error_factory_test.rs::testRestJsonError
+tests/Unit/AwsError/JsonRpcAwsErrorFactoryTest.php	JsonRpcAwsErrorFactoryTest::testCreateFromContent	ported	crates/core/tests/unit/aws_error/json_rpc_aws_error_factory_test.rs::testCreateFromContent
+tests/Unit/AwsError/JsonRpcAwsErrorFactoryTest.php	JsonRpcAwsErrorFactoryTest::testDynamoDbError	ported	crates/core/tests/unit/aws_error/json_rpc_aws_error_factory_test.rs::testDynamoDbError
+tests/Unit/AwsError/XmlAwsErrorFactoryTest.php	XmlAwsErrorFactoryTest::testCloudFormationXmlError	ported	crates/core/tests/unit/aws_error/xml_aws_error_factory_test.rs::testCloudFormationXmlError
+tests/Unit/AwsError/XmlAwsErrorFactoryTest.php	XmlAwsErrorFactoryTest::testCreateFromContent	ported	crates/core/tests/unit/aws_error/xml_aws_error_factory_test.rs::testCreateFromContent
+tests/Unit/ConfigurationTest.php	ConfigurationTest::testCreate	ported	crates/core/tests/unit/configuration_test.rs::testCreate
+tests/Unit/ConfigurationTest.php	ConfigurationTest::testIsDefault	ported	crates/core/tests/unit/configuration_test.rs::testIsDefault
+tests/Unit/ConfigurationTest.php	ConfigurationTest::testIsDefaultWhenPassingNull	ported	crates/core/tests/unit/configuration_test.rs::testIsDefaultWhenPassingNull
+tests/Unit/ConfigurationTest.php	ConfigurationTest::testRegionFromIniFiles	ported	crates/core/tests/unit/configuration_test.rs::testRegionFromIniFiles
+tests/Unit/Credentials/DateFromResultTest.php	DateFromResultTest::testWithNoDate	ported	crates/core/tests/unit/credentials/date_from_result_test.rs::testWithNoDate
+tests/Unit/Credentials/DateFromResultTest.php	DateFromResultTest::testWithValidDate	ported	crates/core/tests/unit/credentials/date_from_result_test.rs::testWithValidDate
+tests/Unit/EndpointDiscovery/EndpointCacheTest.php	EndpointCacheTest::testAddEndpoints	pending	
+tests/Unit/Exception/Http/ClientExceptionTest.php	ClientExceptionTest::testException	ported	crates/core/tests/unit/exception/http/client_exception_test.rs::testException
+tests/Unit/Input/AssumeRoleRequestTest.php	AssumeRoleRequestTest::testRequest	ported	crates/core/tests/unit/input/assume_role_request_test.rs::testRequest
+tests/Unit/Input/AssumeRoleWithWebIdentityRequestTest.php	AssumeRoleWithWebIdentityRequestTest::testRequest	ported	crates/core/tests/unit/input/assume_role_with_web_identity_request_test.rs::testRequest
+tests/Unit/Input/GetCallerIdentityRequestTest.php	GetCallerIdentityRequestTest::testRequest	ported	crates/core/tests/unit/input/get_caller_identity_request_test.rs::testRequest
+tests/Unit/Result/AssumeRoleResponseTest.php	AssumeRoleResponseTest::testAssumeRoleResponse	ported	crates/core/tests/unit/result/assume_role_response_test.rs::testAssumeRoleResponse
+tests/Unit/Result/AssumeRoleWithWebIdentityResponseTest.php	AssumeRoleWithWebIdentityResponseTest::testAssumeRoleWithWebIdentityResponse	ported	crates/core/tests/unit/result/assume_role_with_web_identity_response_test.rs::testAssumeRoleWithWebIdentityResponse
+tests/Unit/Result/GetCallerIdentityResponseTest.php	GetCallerIdentityResponseTest::testGetCallerIdentityResponse	ported	crates/core/tests/unit/result/get_caller_identity_response_test.rs::testGetCallerIdentityResponse
+tests/Unit/ResultTest.php	ResultTest::testPopulateResultXml	ported	crates/core/tests/unit/result_test.rs::testPopulateResultXml
+tests/Unit/ResultTest.php	ResultTest::testThrowExceptionDestruct	ported	crates/core/tests/unit/result_test.rs::testThrowExceptionDestruct
+tests/Unit/ResultTest.php	ResultTest::testThrowExceptionOnlyOnce	ported	crates/core/tests/unit/result_test.rs::testThrowExceptionOnlyOnce
+tests/Unit/ResultTest.php	ResultTest::testWait	ported	crates/core/tests/unit/result_test.rs::testWait
+tests/Unit/ResultTest.php	ResultTest::testWaitWithBody	ported	crates/core/tests/unit/result_test.rs::testWaitWithBody
+tests/Unit/ResultTest.php	ResultTest::testWaitWithBodyAfterManuallyResolve	ported	crates/core/tests/unit/result_test.rs::testWaitWithBodyAfterManuallyResolve
+tests/Unit/ResultTest.php	ResultTest::testWaitWithExceptionOnDestruct	ported	crates/core/tests/unit/result_test.rs::testWaitWithExceptionOnDestruct
+tests/Unit/ResultTest.php	ResultTest::testWaitWithMixException	ported	crates/core/tests/unit/result_test.rs::testWaitWithMixException
+tests/Unit/Signer/SignerV4Test.php	SignerV4Test::testPresign	ported	crates/core/tests/unit/signer/signer_v4_test.rs::testPresign
+tests/Unit/Signer/SignerV4Test.php	SignerV4Test::testPresignWithCustomMetadata	ported	crates/core/tests/unit/signer/signer_v4_test.rs::testPresignWithCustomMetadata
+tests/Unit/Signer/SignerV4Test.php	SignerV4Test::testSign	ported	crates/core/tests/unit/signer/signer_v4_test.rs::testSign
+tests/Unit/Signer/SignerV4Test.php	SignerV4Test::testSignWithCustomMetadata	ported	crates/core/tests/unit/signer/signer_v4_test.rs::testSignWithCustomMetadata
+tests/Unit/Signer/SignerV4Test.php	SignerV4Test::testSignsRequests	ported	crates/core/tests/unit/signer/signer_v4_test.rs::testSignsRequests
+tests/Unit/Signer/SignerV4Test.php	SignerV4Test::testSignsRequestsWithArrayInQueryParams	ported	crates/core/tests/unit/signer/signer_v4_test.rs::testSignsRequestsWithArrayInQueryParams
+tests/Unit/Stream/CallableStreamTest.php	CallableStreamTest::testChunk	pending	
+tests/Unit/Stream/CallableStreamTest.php	CallableStreamTest::testLength	pending	
+tests/Unit/Stream/CallableStreamTest.php	CallableStreamTest::testStringify	pending	
+tests/Unit/Stream/FixedSizeStreamTest.php	FixedSizeStreamTest::testChunk	pending	
+tests/Unit/Stream/FixedSizeStreamTest.php	FixedSizeStreamTest::testDecoratingFixedSize	pending	
+tests/Unit/Stream/FixedSizeStreamTest.php	FixedSizeStreamTest::testLength	pending	
+tests/Unit/Stream/FixedSizeStreamTest.php	FixedSizeStreamTest::testStringify	pending	
+tests/Unit/Stream/IterableStreamTest.php	IterableStreamTest::testChunk	pending	
+tests/Unit/Stream/IterableStreamTest.php	IterableStreamTest::testLength	pending	
+tests/Unit/Stream/IterableStreamTest.php	IterableStreamTest::testStringify	pending	
+tests/Unit/Stream/ResourceStreamTest.php	ResourceStreamTest::testChunk	pending	
+tests/Unit/Stream/ResourceStreamTest.php	ResourceStreamTest::testLength	pending	
+tests/Unit/Stream/ResourceStreamTest.php	ResourceStreamTest::testStringify	pending	
+tests/Unit/Stream/RewindableStreamTest.php	RewindableStreamTest::testChunk	pending	
+tests/Unit/Stream/RewindableStreamTest.php	RewindableStreamTest::testLength	pending	
+tests/Unit/Stream/RewindableStreamTest.php	RewindableStreamTest::testNoRewind	pending	
+tests/Unit/Stream/RewindableStreamTest.php	RewindableStreamTest::testStringify	pending	
+tests/Unit/Stream/StringStreamTest.php	StringStreamTest::testChunk	ported	crates/core/tests/unit/stream/string_stream_test.rs::testChunk
+tests/Unit/Stream/StringStreamTest.php	StringStreamTest::testLength	ported	crates/core/tests/unit/stream/string_stream_test.rs::testLength
+tests/Unit/Stream/StringStreamTest.php	StringStreamTest::testStringify	ported	crates/core/tests/unit/stream/string_stream_test.rs::testStringify
+tests/Unit/StsClientTest.php	StsClientTest::testAssumeRole	ported	crates/core/tests/unit/sts_client_test.rs::testAssumeRole
+tests/Unit/StsClientTest.php	StsClientTest::testAssumeRoleWithWebIdentity	ported	crates/core/tests/unit/sts_client_test.rs::testAssumeRoleWithWebIdentity
+tests/Unit/StsClientTest.php	StsClientTest::testGetCallerIdentity	ported	crates/core/tests/unit/sts_client_test.rs::testGetCallerIdentity
+tests/Unit/Test/ResultMockFactoryTest.php	ResultMockFactoryTest::testCallToResolveDontFail	ported	crates/core/tests/unit/test/result_mock_factory_test.rs::testCallToResolveDontFail
+tests/Unit/Test/ResultMockFactoryTest.php	ResultMockFactoryTest::testCreate	ported	crates/core/tests/unit/test/result_mock_factory_test.rs::testCreate
+tests/Unit/Test/ResultMockFactoryTest.php	ResultMockFactoryTest::testCreateAndFillEmptyParams	ported	crates/core/tests/unit/test/result_mock_factory_test.rs::testCreateAndFillEmptyParams
+tests/Unit/Test/ResultMockFactoryTest.php	ResultMockFactoryTest::testCreateFailing	ported	crates/core/tests/unit/test/result_mock_factory_test.rs::testCreateFailing
+tests/Unit/Test/ResultMockFactoryTest.php	ResultMockFactoryTest::testCreateFailingWithAdditionalTypeContent	ported	crates/core/tests/unit/test/result_mock_factory_test.rs::testCreateFailingWithAdditionalTypeContent
+tests/Unit/Test/ResultMockFactoryTest.php	ResultMockFactoryTest::testCreateWithInvalidClass	n/a: only results implement MockableResult, so a non-result class does not compile	
+tests/Unit/Test/ResultMockFactoryTest.php	ResultMockFactoryTest::testCreateWithInvalidParameters	n/a: the data is the result's own Rust struct, so an unknown property does not compile	
+tests/Unit/Test/ResultMockFactoryTest.php	ResultMockFactoryTest::testCreateWithResult	ported	crates/core/tests/unit/test/result_mock_factory_test.rs::testCreateWithResult

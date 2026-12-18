@@ -1,0 +1,4 @@
+async-aws/core	1.30.0	dc0c26832e44db34466dd68d450293d573e732d1	https://github.com/async-aws/core.git
+async-aws/sqs	2.9.0	2571a09f41040d38210ae2910396a8314989e12e	https://github.com/async-aws/sqs.git
+async-aws/ses	1.17.0	8cf52ad5b8d432c996dacb07cf57d50bee56d875	https://github.com/async-aws/ses.git
+async-aws/sns	1.12.1	b9bfac35b1d4e8c9e668e08119381fafd8785a82	https://github.com/async-aws/sns.git

@@ -1,0 +1,50 @@
+//! Shared test helpers: mocked responses and the client of the client
+//! tests.
+//!
+//! Upstream: none
+
+use async_aws_core::Shared;
+use async_aws_core::configuration::Configuration;
+use async_aws_core::credentials::NullProvider;
+use async_aws_core::response::Response;
+use async_aws_core::test::SimpleMockedResponse;
+use async_aws_sqs::SqsClient;
+use php_value::PhpArray;
+use psr_log::NullLogger;
+use symfony_http_client::contracts::HttpClientInterface as _;
+use symfony_http_client::mock_http_client::{MockHttpClient, ResponseFactory};
+
+/// `new Response($client->request('POST', 'http://localhost'), $client,
+/// new NullLogger())` for a client that answers with `content`.
+pub fn response(content: &str) -> Response {
+    let mocked = SimpleMockedResponse::new(content, &[], 200);
+    let client = Shared::new(MockHttpClient::new(
+        ResponseFactory::response(mocked.mock()),
+        None,
+    ));
+    let http_response = client
+        .request("POST", b"http://localhost", PhpArray::new())
+        .unwrap();
+    Response::new(
+        http_response,
+        client,
+        Shared::new(NullLogger),
+        None,
+        false,
+        Vec::new(),
+    )
+}
+
+/// `new SqsClient([], new NullProvider(), new MockHttpClient())`.
+pub fn client() -> SqsClient {
+    SqsClient::new(
+        Configuration::create(&PhpArray::new()).unwrap(),
+        Some(Box::new(NullProvider)),
+        Some(Shared::new(MockHttpClient::new(
+            ResponseFactory::None,
+            None,
+        ))),
+        None,
+    )
+    .unwrap()
+}
