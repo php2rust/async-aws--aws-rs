@@ -1,0 +1,27 @@
+# async-aws/ses at 8cf52ad5b8d432c996dacb07cf57d50bee56d875: upstream test	method	status	rust test
+tests/Integration/SesClientTest.php	SesClientTest::testCreateEmailIdentity	pending	
+tests/Integration/SesClientTest.php	SesClientTest::testDeleteSuppressedDestination	pending	
+tests/Integration/SesClientTest.php	SesClientTest::testGetEmailIdentity	pending	
+tests/Integration/SesClientTest.php	SesClientTest::testGetSuppressedDestination	pending	
+tests/Integration/SesClientTest.php	SesClientTest::testPutEmailIdentityDkimSigningAttributes	pending	
+tests/Integration/SesClientTest.php	SesClientTest::testSendEmail	pending	
+tests/Unit/Input/CreateEmailIdentityRequestTest.php	CreateEmailIdentityRequestTest::testRequest	pending	
+tests/Unit/Input/DeleteSuppressedDestinationRequestTest.php	DeleteSuppressedDestinationRequestTest::testRequest	pending	
+tests/Unit/Input/GetEmailIdentityRequestTest.php	GetEmailIdentityRequestTest::testRequest	pending	
+tests/Unit/Input/GetSuppressedDestinationRequestTest.php	GetSuppressedDestinationRequestTest::testRequest	pending	
+tests/Unit/Input/PutEmailIdentityDkimSigningAttributesRequestTest.php	PutEmailIdentityDkimSigningAttributesRequestTest::testRequest	pending	
+tests/Unit/Input/SendEmailRequestTest.php	SendEmailRequestTest::testRequest	pending	
+tests/Unit/Result/CreateEmailIdentityResponseTest.php	CreateEmailIdentityResponseTest::testCreateEmailIdentityResponse	pending	
+tests/Unit/Result/DeleteSuppressedDestinationResponseTest.php	DeleteSuppressedDestinationResponseTest::testDeleteSuppressedDestinationResponse	pending	
+tests/Unit/Result/GetEmailIdentityResponseTest.php	GetEmailIdentityResponseTest::testGetEmailIdentityResponse	pending	
+tests/Unit/Result/GetSuppressedDestinationResponseTest.php	GetSuppressedDestinationResponseTest::testGetSuppressedDestinationResponse	pending	
+tests/Unit/Result/PutEmailIdentityDkimSigningAttributesResponseTest.php	PutEmailIdentityDkimSigningAttributesResponseTest::testPutEmailIdentityDkimSigningAttributesResponse	pending	
+tests/Unit/Result/SendEmailResponseTest.php	SendEmailResponseTest::testSendEmailResponse	pending	
+tests/Unit/SesClientTest.php	SesClientTest::testCreateEmailIdentity	pending	
+tests/Unit/SesClientTest.php	SesClientTest::testGetEmailIdentity	pending	
+tests/Unit/SesClientTest.php	SesClientTest::testGetSuppressedDestination	pending	
+tests/Unit/SesClientTest.php	SesClientTest::testPutEmailIdentityDkimSigningAttributes	pending	
+tests/Unit/SesClientTest.php	SesClientTest::testSendEmail	pending	
+tests/Unit/SesClientTest.php	SesClientTest::testSendMessage	pending	
+tests/Unit/SesClientTest.php	SesClientTest::testSendThrowsForErrorResponse	pending	
+tests/Unit/SesClientTest.php	SesClientTest::testSignService	pending	

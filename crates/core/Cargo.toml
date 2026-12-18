@@ -1,0 +1,29 @@
+[package]
+name = "async-aws-core"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Port of async-aws/core: the AWS client base, signer, credentials, results and waiters"
+# The integration tests build as one binary (tests/main.rs).
+autotests = false
+
+[[test]]
+name = "main"
+path = "tests/main.rs"
+
+[dependencies]
+# AWS Signature Version 4: hash('sha256') and hash_hmac('sha256').
+hmac = "0.13.0"
+php-date = { workspace = true }
+php-dom = { workspace = true }
+php-value = { workspace = true }
+psr-log = { workspace = true }
+sha2 = { version = "0.11.2", default-features = false }
+symfony-http-client = { workspace = true }
+
+[dev-dependencies]
+rstest = { version = "0.26.1", default-features = false }
+
+[lints]
+workspace = true
