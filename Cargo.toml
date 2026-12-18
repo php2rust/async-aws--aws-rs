@@ -13,12 +13,9 @@ psr-log = { git = "https://github.com/php2rust/php-fig--log-rs", rev = "c57d9716
 # symfony/http-client (php2rust/symfony--symfony-rs at the merge of its
 # PR 677). symfony-rs, which uses these crates, patches this source to its
 # own path, so both sides share one copy of the client types.
+async-aws-core = { path = "crates/core" }
 symfony-http-client = { git = "https://github.com/php2rust/symfony--symfony-rs", rev = "6dbb41220d9f8bb4c2b73c7e39bec6263a7cd1d5" }
 
-# Lints for every member (`[lints] workspace = true`), the same rule set as
-# symfony-rs and php2rust-compatibility-tools, plus the Google Rust style
-# guide's lints (https://google.github.io/styleguide/rustguide.html) shared
-# with php2rust.io-api; `#section` names the guide section.
 # One compatibility-tools rev for the whole build, the same as
 # symfony--symfony-rs: its git crates (symfony-http-client and what it
 # pulls in) pin their own rev, and this patch makes Cargo build one copy.
@@ -31,6 +28,10 @@ php2rust-regex = { git = "https://github.com/php2rust/compatibility-tools-rs", r
 php2rust-dom = { git = "https://github.com/php2rust/compatibility-tools-rs", rev = "9901e8ade9308fb26146d49bac903d3589fb0499" }
 php2rust-date = { git = "https://github.com/php2rust/compatibility-tools-rs", rev = "9901e8ade9308fb26146d49bac903d3589fb0499" }
 
+# Lints for every member (`[lints] workspace = true`), the same rule set as
+# symfony-rs and php2rust-compatibility-tools, plus the Google Rust style
+# guide's lints (https://google.github.io/styleguide/rustguide.html) shared
+# with php2rust.io-api; `#section` names the guide section.
 [workspace.lints.rust]
 # #when-and-how-to-write-documentation
 missing_docs = "warn"

@@ -1,0 +1,404 @@
+//! `SqsClient`: the Amazon SQS operations Symfony's Messenger transport
+//! uses.
+//!
+//! Upstream: async-aws/sqs src/SqsClient.php
+
+use async_aws_core::abstract_api::{AbstractApi, ApiDefinition, EndpointMetadata};
+use async_aws_core::aws_error::{AwsErrorFactoryInterface, JsonRpcAwsErrorFactory};
+use async_aws_core::configuration::{Configuration, DEFAULT_REGION};
+use async_aws_core::credentials::CredentialProvider;
+use async_aws_core::exception::{HttpExceptionClass, Result};
+use async_aws_core::input::Input;
+use async_aws_core::request_context::RequestContext;
+use async_aws_core::response::Response;
+use async_aws_core::result::{LazyResult, MockableResult as _, ResultBase};
+use async_aws_core::{Shared, SharedHttpClient, SharedLogger};
+
+use crate::exception::{
+    INVALID_ADDRESS, INVALID_ATTRIBUTE_NAME, INVALID_ATTRIBUTE_VALUE, INVALID_ID_FORMAT,
+    INVALID_MESSAGE_CONTENTS, INVALID_SECURITY, KMS_ACCESS_DENIED, KMS_DISABLED,
+    KMS_INVALID_KEY_USAGE, KMS_INVALID_STATE, KMS_NOT_FOUND, KMS_OPT_IN_REQUIRED, KMS_THROTTLED,
+    MESSAGE_NOT_INFLIGHT, OVER_LIMIT, PURGE_QUEUE_IN_PROGRESS, QUEUE_DELETED_RECENTLY,
+    QUEUE_DOES_NOT_EXIST, QUEUE_NAME_EXISTS, RECEIPT_HANDLE_IS_INVALID, REQUEST_THROTTLED,
+    UNSUPPORTED_OPERATION,
+};
+use crate::input::{
+    ChangeMessageVisibilityRequest, CreateQueueRequest, DeleteMessageRequest,
+    GetQueueAttributesRequest, GetQueueUrlRequest, PurgeQueueRequest, ReceiveMessageRequest,
+    SendMessageRequest,
+};
+use crate::result::{
+    CreateQueueResult, GetQueueAttributesResult, GetQueueUrlResult, QueueExistsWaiter,
+    ReceiveMessageResult, SendMessageResult,
+};
+
+/// An operation's exception mapping: AWS error code => class.
+type Mapping = Vec<(&'static str, HttpExceptionClass)>;
+
+/// The KMS errors of `ReceiveMessage` and `SendMessage`.
+const KMS: [(&str, HttpExceptionClass); 7] = [
+    ("KmsAccessDenied", KMS_ACCESS_DENIED),
+    ("KmsDisabled", KMS_DISABLED),
+    ("KmsInvalidKeyUsage", KMS_INVALID_KEY_USAGE),
+    ("KmsInvalidState", KMS_INVALID_STATE),
+    ("KmsNotFound", KMS_NOT_FOUND),
+    ("KmsOptInRequired", KMS_OPT_IN_REQUIRED),
+    ("KmsThrottled", KMS_THROTTLED),
+];
+
+/// The SQS endpoints and error format.
+struct SqsDefinition;
+
+impl ApiDefinition for SqsDefinition {
+    fn class(&self) -> &'static str {
+        "AsyncAws\\Sqs\\SqsClient"
+    }
+
+    fn service_code(&self) -> &'static str {
+        "sqs"
+    }
+
+    fn get_aws_error_factory(&self) -> Shared<dyn AwsErrorFactoryInterface> {
+        Shared::new(JsonRpcAwsErrorFactory)
+    }
+
+    fn get_endpoint_metadata(&self, region: Option<&str>) -> Result<EndpointMetadata> {
+        let region = region.unwrap_or(DEFAULT_REGION);
+        let (endpoint, sign_region) = match region {
+            "cn-north-1" | "cn-northwest-1" => {
+                (format!("https://sqs.{region}.amazonaws.com.cn"), region)
+            }
+            "eusc-de-east-1" => ("https://sqs.eusc-de-east-1.amazonaws.eu".to_owned(), region),
+            "fips-ca-central-1" => (
+                "https://sqs-fips.ca-central-1.amazonaws.com".to_owned(),
+                "ca-central-1",
+            ),
+            "fips-ca-west-1" => (
+                "https://sqs-fips.ca-west-1.amazonaws.com".to_owned(),
+                "ca-west-1",
+            ),
+            "fips-us-east-1" => (
+                "https://sqs-fips.us-east-1.amazonaws.com".to_owned(),
+                "us-east-1",
+            ),
+            "fips-us-east-2" => (
+                "https://sqs-fips.us-east-2.amazonaws.com".to_owned(),
+                "us-east-2",
+            ),
+            "fips-us-west-1" => (
+                "https://sqs-fips.us-west-1.amazonaws.com".to_owned(),
+                "us-west-1",
+            ),
+            "fips-us-west-2" => (
+                "https://sqs-fips.us-west-2.amazonaws.com".to_owned(),
+                "us-west-2",
+            ),
+            "fips-us-gov-east-1" => (
+                "https://sqs.us-gov-east-1.amazonaws.com".to_owned(),
+                "us-gov-east-1",
+            ),
+            "fips-us-gov-west-1" => (
+                "https://sqs.us-gov-west-1.amazonaws.com".to_owned(),
+                "us-gov-west-1",
+            ),
+            "eu-isoe-west-1" => (
+                "https://sqs.eu-isoe-west-1.cloud.adc-e.uk".to_owned(),
+                region,
+            ),
+            "us-isob-west-1" => (
+                "https://sqs.us-isob-west-1.sc2s.sgov.gov".to_owned(),
+                region,
+            ),
+            "fips-us-iso-east-1" | "us-iso-east-1" => (
+                "https://sqs.us-iso-east-1.c2s.ic.gov".to_owned(),
+                "us-iso-east-1",
+            ),
+            "fips-us-iso-west-1" | "us-iso-west-1" => (
+                "https://sqs.us-iso-west-1.c2s.ic.gov".to_owned(),
+                "us-iso-west-1",
+            ),
+            "fips-us-isob-east-1" | "us-isob-east-1" => (
+                "https://sqs.us-isob-east-1.sc2s.sgov.gov".to_owned(),
+                "us-isob-east-1",
+            ),
+            "fips-us-isof-east-1" | "us-isof-east-1" => (
+                "https://sqs.us-isof-east-1.csp.hci.ic.gov".to_owned(),
+                "us-isof-east-1",
+            ),
+            "fips-us-isof-south-1" | "us-isof-south-1" => (
+                "https://sqs.us-isof-south-1.csp.hci.ic.gov".to_owned(),
+                "us-isof-south-1",
+            ),
+            _ => (format!("https://sqs.{region}.amazonaws.com"), region),
+        };
+        Ok(EndpointMetadata {
+            endpoint,
+            sign_region: sign_region.to_owned(),
+            sign_service: "sqs".to_owned(),
+            sign_versions: vec!["v4".to_owned()],
+        })
+    }
+}
+
+/// `SqsClient`. Clones share the client, as PHP passes it by handle.
+#[derive(Clone)]
+pub struct SqsClient {
+    api: Shared<AbstractApi>,
+}
+
+impl SqsClient {
+    /// `new SqsClient($configuration, $credentialProvider, $httpClient,
+    /// $logger)`.
+    ///
+    /// # Errors
+    ///
+    /// What `AbstractApi`'s constructor throws.
+    pub fn new(
+        configuration: Configuration,
+        credential_provider: Option<Box<dyn CredentialProvider>>,
+        http_client: Option<SharedHttpClient>,
+        logger: Option<SharedLogger>,
+    ) -> Result<Self> {
+        Ok(Self {
+            api: Shared::new(AbstractApi::new(
+                configuration,
+                credential_provider,
+                http_client,
+                logger,
+                Box::new(SqsDefinition),
+            )?),
+        })
+    }
+
+    /// The `AbstractApi` part.
+    #[must_use]
+    pub fn api(&self) -> &AbstractApi {
+        &self.api
+    }
+
+    /// `getConfiguration()`.
+    #[must_use]
+    pub fn get_configuration(&self) -> &Configuration {
+        self.api.get_configuration()
+    }
+
+    fn send(&self, input: &dyn Input, operation: &str, mapping: Mapping) -> Result<Response> {
+        self.api.get_response(
+            input.request()?,
+            Some(RequestContext {
+                operation: Some(operation.to_owned()),
+                region: input.get_region().map(str::to_owned),
+                exception_mapping: mapping,
+                ..RequestContext::default()
+            }),
+        )
+    }
+
+    /// `changeMessageVisibility($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn change_message_visibility(
+        &self,
+        input: &ChangeMessageVisibilityRequest,
+    ) -> Result<ResultBase> {
+        let response = self.send(
+            input,
+            "ChangeMessageVisibility",
+            vec![
+                ("InvalidAddress", INVALID_ADDRESS),
+                ("InvalidSecurity", INVALID_SECURITY),
+                ("MessageNotInflight", MESSAGE_NOT_INFLIGHT),
+                ("QueueDoesNotExist", QUEUE_DOES_NOT_EXIST),
+                ("ReceiptHandleIsInvalid", RECEIPT_HANDLE_IS_INVALID),
+                ("RequestThrottled", REQUEST_THROTTLED),
+                ("UnsupportedOperation", UNSUPPORTED_OPERATION),
+            ],
+        )?;
+        Ok(ResultBase::new(response))
+    }
+
+    /// `createQueue($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn create_queue(&self, input: &CreateQueueRequest) -> Result<CreateQueueResult> {
+        let response = self.send(
+            input,
+            "CreateQueue",
+            vec![
+                ("InvalidAddress", INVALID_ADDRESS),
+                ("InvalidAttributeName", INVALID_ATTRIBUTE_NAME),
+                ("InvalidAttributeValue", INVALID_ATTRIBUTE_VALUE),
+                ("InvalidSecurity", INVALID_SECURITY),
+                ("QueueDeletedRecently", QUEUE_DELETED_RECENTLY),
+                ("QueueNameExists", QUEUE_NAME_EXISTS),
+                ("RequestThrottled", REQUEST_THROTTLED),
+                ("UnsupportedOperation", UNSUPPORTED_OPERATION),
+            ],
+        )?;
+        Ok(CreateQueueResult::from_lazy(LazyResult::new(response)))
+    }
+
+    /// `deleteMessage($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn delete_message(&self, input: &DeleteMessageRequest) -> Result<ResultBase> {
+        let response = self.send(
+            input,
+            "DeleteMessage",
+            vec![
+                ("InvalidAddress", INVALID_ADDRESS),
+                ("InvalidIdFormat", INVALID_ID_FORMAT),
+                ("InvalidSecurity", INVALID_SECURITY),
+                ("QueueDoesNotExist", QUEUE_DOES_NOT_EXIST),
+                ("ReceiptHandleIsInvalid", RECEIPT_HANDLE_IS_INVALID),
+                ("RequestThrottled", REQUEST_THROTTLED),
+                ("UnsupportedOperation", UNSUPPORTED_OPERATION),
+            ],
+        )?;
+        Ok(ResultBase::new(response))
+    }
+
+    /// `getQueueAttributes($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn get_queue_attributes(
+        &self,
+        input: &GetQueueAttributesRequest,
+    ) -> Result<GetQueueAttributesResult> {
+        let response = self.send(
+            input,
+            "GetQueueAttributes",
+            vec![
+                ("InvalidAddress", INVALID_ADDRESS),
+                ("InvalidAttributeName", INVALID_ATTRIBUTE_NAME),
+                ("InvalidSecurity", INVALID_SECURITY),
+                ("QueueDoesNotExist", QUEUE_DOES_NOT_EXIST),
+                ("RequestThrottled", REQUEST_THROTTLED),
+                ("UnsupportedOperation", UNSUPPORTED_OPERATION),
+            ],
+        )?;
+        Ok(GetQueueAttributesResult::from_lazy(LazyResult::new(
+            response,
+        )))
+    }
+
+    /// The response of `getQueueUrl()`, which `queueExists()` and its
+    /// waiter read too.
+    pub(crate) fn get_queue_url_response(&self, input: &GetQueueUrlRequest) -> Result<Response> {
+        self.send(
+            input,
+            "GetQueueUrl",
+            vec![
+                ("InvalidAddress", INVALID_ADDRESS),
+                ("InvalidSecurity", INVALID_SECURITY),
+                ("QueueDoesNotExist", QUEUE_DOES_NOT_EXIST),
+                ("RequestThrottled", REQUEST_THROTTLED),
+                ("UnsupportedOperation", UNSUPPORTED_OPERATION),
+            ],
+        )
+    }
+
+    /// `getQueueUrl($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn get_queue_url(&self, input: &GetQueueUrlRequest) -> Result<GetQueueUrlResult> {
+        let response = self.get_queue_url_response(input)?;
+        Ok(GetQueueUrlResult::from_lazy(LazyResult::new(response)))
+    }
+
+    /// `purgeQueue($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn purge_queue(&self, input: &PurgeQueueRequest) -> Result<ResultBase> {
+        let response = self.send(
+            input,
+            "PurgeQueue",
+            vec![
+                ("InvalidAddress", INVALID_ADDRESS),
+                ("InvalidSecurity", INVALID_SECURITY),
+                ("PurgeQueueInProgress", PURGE_QUEUE_IN_PROGRESS),
+                ("QueueDoesNotExist", QUEUE_DOES_NOT_EXIST),
+                ("RequestThrottled", REQUEST_THROTTLED),
+                ("UnsupportedOperation", UNSUPPORTED_OPERATION),
+            ],
+        )?;
+        Ok(ResultBase::new(response))
+    }
+
+    /// `queueExists($input)`: a waiter on `GetQueueUrl`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn queue_exists(&self, input: &GetQueueUrlRequest) -> Result<QueueExistsWaiter> {
+        let response = self.get_queue_url_response(input)?;
+        Ok(QueueExistsWaiter::new(
+            response,
+            self.clone(),
+            input.clone(),
+        ))
+    }
+
+    /// `receiveMessage($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn receive_message(&self, input: &ReceiveMessageRequest) -> Result<ReceiveMessageResult> {
+        let mut mapping: Mapping = vec![
+            ("InvalidAddress", INVALID_ADDRESS),
+            ("InvalidSecurity", INVALID_SECURITY),
+        ];
+        mapping.extend(KMS);
+        mapping.extend([
+            ("OverLimit", OVER_LIMIT),
+            ("QueueDoesNotExist", QUEUE_DOES_NOT_EXIST),
+            ("RequestThrottled", REQUEST_THROTTLED),
+            ("UnsupportedOperation", UNSUPPORTED_OPERATION),
+        ]);
+        let response = self.send(input, "ReceiveMessage", mapping)?;
+        Ok(ReceiveMessageResult::from_lazy(LazyResult::new(response)))
+    }
+
+    /// `sendMessage($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn send_message(&self, input: &SendMessageRequest) -> Result<SendMessageResult> {
+        let mut mapping: Mapping = vec![
+            ("InvalidAddress", INVALID_ADDRESS),
+            ("InvalidMessageContents", INVALID_MESSAGE_CONTENTS),
+            ("InvalidSecurity", INVALID_SECURITY),
+        ];
+        mapping.extend(KMS);
+        mapping.extend([
+            ("QueueDoesNotExist", QUEUE_DOES_NOT_EXIST),
+            ("RequestThrottled", REQUEST_THROTTLED),
+            ("UnsupportedOperation", UNSUPPORTED_OPERATION),
+        ]);
+        let response = self.send(input, "SendMessage", mapping)?;
+        Ok(SendMessageResult::from_lazy(LazyResult::new(response)))
+    }
+}

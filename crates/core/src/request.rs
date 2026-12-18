@@ -3,11 +3,11 @@
 //!
 //! Upstream: async-aws/core src/Request.php src/HttpClient/BuildHttpQueryTrait.php
 
-use php_value::{Key, PhpArray, Value, url, vars};
+use php_value::{Key, PhpArray, Value, json, url, vars};
 
 use crate::exception::{Error, Result};
-use crate::php;
 use crate::stream::RequestStream;
+use crate::{php, stream};
 
 /// A query parameter's value: one string, or a list of them.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -326,4 +326,50 @@ pub fn query_from_array(array: &PhpArray) -> Query {
             (key, value)
         })
         .collect()
+}
+
+/// What the generated JSON inputs build: `json_encode($payload,
+/// JSON_THROW_ON_ERROR)`, or `{}` for an empty payload.
+///
+/// # Errors
+///
+/// A `RuntimeException` when the payload does not encode (`\JsonException`).
+pub fn json_body(payload: &PhpArray) -> Result<String> {
+    if payload.is_empty() {
+        return Ok("{}".to_owned());
+    }
+    json::encode(
+        &Value::Array(payload.clone()),
+        json::JSON_THROW_ON_ERROR,
+        512,
+    )
+    .ok()
+    .and_then(|encoded| encoded.json)
+    .ok_or_else(|| Error::runtime("The request body does not encode as JSON."))
+}
+
+/// `new Request('POST', '/', [], $headers, StreamFactory::create($body))`
+/// of an `application/x-amz-json-1.0` operation: the `X-Amz-Target` header
+/// names it.
+///
+/// # Errors
+///
+/// What [`json_body`] gives.
+pub fn json_rpc_request(target: &str, payload: &PhpArray) -> Result<Request> {
+    let body = json_body(payload)?;
+    Ok(Request::new(
+        "POST",
+        "/",
+        Vec::new(),
+        vec![
+            (
+                "Content-Type".to_owned(),
+                "application/x-amz-json-1.0".to_owned(),
+            ),
+            ("X-Amz-Target".to_owned(), target.to_owned()),
+            ("Accept".to_owned(), "application/json".to_owned()),
+        ],
+        stream::create(Some(body.as_bytes())),
+        "",
+    ))
 }
