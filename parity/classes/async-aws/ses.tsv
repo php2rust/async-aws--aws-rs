@@ -11,48 +11,48 @@ src/Enum/MailFromDomainStatus.php	MailFromDomainStatus	18	pending
 src/Enum/SuppressionListReason.php	SuppressionListReason	14	pending	
 src/Enum/VerificationError.php	VerificationError	30	pending	
 src/Enum/VerificationStatus.php	VerificationStatus	20	pending	
-src/Exception/AccountSuspendedException.php	AccountSuspendedException	5	pending	
-src/Exception/AlreadyExistsException.php	AlreadyExistsException	5	pending	
-src/Exception/BadRequestException.php	BadRequestException	5	pending	
-src/Exception/ConcurrentModificationException.php	ConcurrentModificationException	5	pending	
-src/Exception/LimitExceededException.php	LimitExceededException	5	pending	
-src/Exception/MailFromDomainNotVerifiedException.php	MailFromDomainNotVerifiedException	5	pending	
-src/Exception/MessageRejectedException.php	MessageRejectedException	5	pending	
-src/Exception/NotFoundException.php	NotFoundException	5	pending	
-src/Exception/SendingPausedException.php	SendingPausedException	5	pending	
-src/Exception/TooManyRequestsException.php	TooManyRequestsException	5	pending	
+src/Exception/AccountSuspendedException.php	AccountSuspendedException	5	ported	crates/ses/src/exception.rs
+src/Exception/AlreadyExistsException.php	AlreadyExistsException	5	ported	crates/ses/src/exception.rs
+src/Exception/BadRequestException.php	BadRequestException	5	ported	crates/ses/src/exception.rs
+src/Exception/ConcurrentModificationException.php	ConcurrentModificationException	5	ported	crates/ses/src/exception.rs
+src/Exception/LimitExceededException.php	LimitExceededException	5	ported	crates/ses/src/exception.rs
+src/Exception/MailFromDomainNotVerifiedException.php	MailFromDomainNotVerifiedException	5	ported	crates/ses/src/exception.rs
+src/Exception/MessageRejectedException.php	MessageRejectedException	5	ported	crates/ses/src/exception.rs
+src/Exception/NotFoundException.php	NotFoundException	5	ported	crates/ses/src/exception.rs
+src/Exception/SendingPausedException.php	SendingPausedException	5	ported	crates/ses/src/exception.rs
+src/Exception/TooManyRequestsException.php	TooManyRequestsException	5	ported	crates/ses/src/exception.rs
 src/Input/CreateEmailIdentityRequest.php	CreateEmailIdentityRequest	97	pending	
 src/Input/DeleteSuppressedDestinationRequest.php	DeleteSuppressedDestinationRequest	57	pending	
 src/Input/GetEmailIdentityRequest.php	GetEmailIdentityRequest	43	pending	
 src/Input/GetSuppressedDestinationRequest.php	GetSuppressedDestinationRequest	57	pending	
 src/Input/PutEmailIdentityDkimSigningAttributesRequest.php	PutEmailIdentityDkimSigningAttributesRequest	83	pending	
-src/Input/SendEmailRequest.php	SendEmailRequest	231	pending	
+src/Input/SendEmailRequest.php	SendEmailRequest	231	ported	crates/ses/src/input.rs
 src/Result/CreateEmailIdentityResponse.php	CreateEmailIdentityResponse	60	pending	
 src/Result/DeleteSuppressedDestinationResponse.php	DeleteSuppressedDestinationResponse	5	pending	
 src/Result/GetEmailIdentityResponse.php	GetEmailIdentityResponse	165	pending	
 src/Result/GetSuppressedDestinationResponse.php	GetSuppressedDestinationResponse	37	pending	
 src/Result/PutEmailIdentityDkimSigningAttributesResponse.php	PutEmailIdentityDkimSigningAttributesResponse	43	pending	
-src/Result/SendEmailResponse.php	SendEmailResponse	17	pending	
-src/SesClient.php	SesClient	196	pending	
+src/Result/SendEmailResponse.php	SendEmailResponse	17	ported	crates/ses/src/result.rs
+src/SesClient.php	SesClient	196	ported	crates/ses/src/ses_client.rs
 src/ValueObject/Attachment.php	Attachment	90	pending	
-src/ValueObject/Body.php	Body	34	pending	
+src/ValueObject/Body.php	Body	34	ported	crates/ses/src/value_object.rs
 src/ValueObject/ConfigurationOverrides.php	ConfigurationOverrides	25	pending	
-src/ValueObject/Content.php	Content	38	pending	
-src/ValueObject/Destination.php	Destination	58	pending	
+src/ValueObject/Content.php	Content	38	ported	crates/ses/src/value_object.rs
+src/ValueObject/Destination.php	Destination	58	ported	crates/ses/src/value_object.rs
 src/ValueObject/DkimAttributes.php	DkimAttributes	62	pending	
 src/ValueObject/DkimSigningAttributes.php	DkimSigningAttributes	61	pending	
-src/ValueObject/EmailContent.php	EmailContent	43	pending	
+src/ValueObject/EmailContent.php	EmailContent	43	ported	crates/ses/src/value_object.rs
 src/ValueObject/EmailTemplateContent.php	EmailTemplateContent	43	pending	
-src/ValueObject/ListManagementOptions.php	ListManagementOptions	38	pending	
+src/ValueObject/ListManagementOptions.php	ListManagementOptions	38	ported	crates/ses/src/value_object.rs
 src/ValueObject/MailFromAttributes.php	MailFromAttributes	36	pending	
-src/ValueObject/Message.php	Message	65	pending	
-src/ValueObject/MessageHeader.php	MessageHeader	37	pending	
-src/ValueObject/MessageTag.php	MessageTag	37	pending	
-src/ValueObject/RawMessage.php	RawMessage	29	pending	
+src/ValueObject/Message.php	Message	65	ported	crates/ses/src/value_object.rs
+src/ValueObject/MessageHeader.php	MessageHeader	37	ported	crates/ses/src/value_object.rs
+src/ValueObject/MessageTag.php	MessageTag	37	ported	crates/ses/src/value_object.rs
+src/ValueObject/RawMessage.php	RawMessage	29	ported	crates/ses/src/value_object.rs
 src/ValueObject/SOARecord.php	SOARecord	29	pending	
 src/ValueObject/SuppressedDestination.php	SuppressedDestination	47	pending	
 src/ValueObject/SuppressedDestinationAttributes.php	SuppressedDestinationAttributes	23	pending	
 src/ValueObject/Tag.php	Tag	37	pending	
-src/ValueObject/Template.php	Template	80	pending	
+src/ValueObject/Template.php	Template	80	ported	crates/ses/src/value_object.rs
 src/ValueObject/TrackingConfigurationOverrides.php	TrackingConfigurationOverrides	42	pending	
 src/ValueObject/VerificationInfo.php	VerificationInfo	36	pending	

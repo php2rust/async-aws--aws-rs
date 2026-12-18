@@ -1,0 +1,25 @@
+[package]
+name = "async-aws-ses"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Port of async-aws/ses: the SES v2 SendEmail operation Symfony's Amazon mailer uses"
+# The integration tests build as one binary (tests/main.rs).
+autotests = false
+
+[[test]]
+name = "main"
+path = "tests/main.rs"
+
+[dependencies]
+async-aws-core = { workspace = true }
+php-value = { workspace = true }
+
+[dev-dependencies]
+psr-log = { workspace = true }
+rstest = { version = "0.26.1", default-features = false }
+symfony-http-client = { workspace = true }
+
+[lints]
+workspace = true
