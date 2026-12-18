@@ -1,0 +1,73 @@
+# async-aws/dynamo-db at ebb95e60093ad77b55a5b9ed19ca71ca39071553: upstream test	method	status	rust test
+tests/Integration/DynamoDbClientTest.php	DynamoDbClientTest::testBatchGetItem	pending	
+tests/Integration/DynamoDbClientTest.php	DynamoDbClientTest::testBatchWriteItem	pending	
+tests/Integration/DynamoDbClientTest.php	DynamoDbClientTest::testCreateTable	pending	
+tests/Integration/DynamoDbClientTest.php	DynamoDbClientTest::testDeleteItem	pending	
+tests/Integration/DynamoDbClientTest.php	DynamoDbClientTest::testDeleteTable	pending	
+tests/Integration/DynamoDbClientTest.php	DynamoDbClientTest::testDescribeTable	pending	
+tests/Integration/DynamoDbClientTest.php	DynamoDbClientTest::testDiscoveredEndpoint	pending	
+tests/Integration/DynamoDbClientTest.php	DynamoDbClientTest::testExecuteStatement	pending	
+tests/Integration/DynamoDbClientTest.php	DynamoDbClientTest::testGetItem	pending	
+tests/Integration/DynamoDbClientTest.php	DynamoDbClientTest::testListTables	pending	
+tests/Integration/DynamoDbClientTest.php	DynamoDbClientTest::testPutItem	pending	
+tests/Integration/DynamoDbClientTest.php	DynamoDbClientTest::testQuery	pending	
+tests/Integration/DynamoDbClientTest.php	DynamoDbClientTest::testScan	pending	
+tests/Integration/DynamoDbClientTest.php	DynamoDbClientTest::testTableExists	pending	
+tests/Integration/DynamoDbClientTest.php	DynamoDbClientTest::testTableNotExists	pending	
+tests/Integration/DynamoDbClientTest.php	DynamoDbClientTest::testTransactWriteItems	pending	
+tests/Integration/DynamoDbClientTest.php	DynamoDbClientTest::testUpdateItem	pending	
+tests/Integration/DynamoDbClientTest.php	DynamoDbClientTest::testUpdateItemWithList	pending	
+tests/Integration/DynamoDbClientTest.php	DynamoDbClientTest::testUpdateTable	pending	
+tests/Integration/DynamoDbClientTest.php	DynamoDbClientTest::testUpdateTimeToLive	pending	
+tests/Unit/DynamoDbClientTest.php	DynamoDbClientTest::testBatchGetItem	pending	
+tests/Unit/DynamoDbClientTest.php	DynamoDbClientTest::testBatchWriteItem	pending	
+tests/Unit/DynamoDbClientTest.php	DynamoDbClientTest::testCreateTable	ported	crates/dynamo-db/tests/unit/dynamo_db_client_test.rs::testCreateTable
+tests/Unit/DynamoDbClientTest.php	DynamoDbClientTest::testDeleteItem	ported	crates/dynamo-db/tests/unit/dynamo_db_client_test.rs::testDeleteItem
+tests/Unit/DynamoDbClientTest.php	DynamoDbClientTest::testDeleteTable	pending	
+tests/Unit/DynamoDbClientTest.php	DynamoDbClientTest::testDescribeTable	ported	crates/dynamo-db/tests/unit/dynamo_db_client_test.rs::testDescribeTable
+tests/Unit/DynamoDbClientTest.php	DynamoDbClientTest::testExecuteStatement	pending	
+tests/Unit/DynamoDbClientTest.php	DynamoDbClientTest::testGetItem	ported	crates/dynamo-db/tests/unit/dynamo_db_client_test.rs::testGetItem
+tests/Unit/DynamoDbClientTest.php	DynamoDbClientTest::testListTables	pending	
+tests/Unit/DynamoDbClientTest.php	DynamoDbClientTest::testPutItem	ported	crates/dynamo-db/tests/unit/dynamo_db_client_test.rs::testPutItem
+tests/Unit/DynamoDbClientTest.php	DynamoDbClientTest::testQuery	pending	
+tests/Unit/DynamoDbClientTest.php	DynamoDbClientTest::testScan	pending	
+tests/Unit/DynamoDbClientTest.php	DynamoDbClientTest::testTableExists	ported	crates/dynamo-db/tests/unit/dynamo_db_client_test.rs::testTableExists
+tests/Unit/DynamoDbClientTest.php	DynamoDbClientTest::testTableNotExists	pending	
+tests/Unit/DynamoDbClientTest.php	DynamoDbClientTest::testTransactWriteItems	pending	
+tests/Unit/DynamoDbClientTest.php	DynamoDbClientTest::testUpdateItem	pending	
+tests/Unit/DynamoDbClientTest.php	DynamoDbClientTest::testUpdateTable	pending	
+tests/Unit/DynamoDbClientTest.php	DynamoDbClientTest::testUpdateTimeToLive	pending	
+tests/Unit/Input/BatchGetItemInputTest.php	BatchGetItemInputTest::testRequest	pending	
+tests/Unit/Input/BatchWriteItemInputTest.php	BatchWriteItemInputTest::testRequest	pending	
+tests/Unit/Input/CreateTableInputTest.php	CreateTableInputTest::testRequest	ported	crates/dynamo-db/tests/unit/input/create_table_input_test.rs::testRequest
+tests/Unit/Input/DeleteItemInputTest.php	DeleteItemInputTest::testRequest	ported	crates/dynamo-db/tests/unit/input/delete_item_input_test.rs::testRequest
+tests/Unit/Input/DeleteTableInputTest.php	DeleteTableInputTest::testRequest	pending	
+tests/Unit/Input/DescribeEndpointsRequestTest.php	DescribeEndpointsRequestTest::testRequest	pending	
+tests/Unit/Input/DescribeTableInputTest.php	DescribeTableInputTest::testRequest	ported	crates/dynamo-db/tests/unit/input/describe_table_input_test.rs::testRequest
+tests/Unit/Input/ExecuteStatementInputTest.php	ExecuteStatementInputTest::testRequest	pending	
+tests/Unit/Input/GetItemInputTest.php	GetItemInputTest::testRequest	ported	crates/dynamo-db/tests/unit/input/get_item_input_test.rs::testRequest
+tests/Unit/Input/ListTablesInputTest.php	ListTablesInputTest::testRequest	pending	
+tests/Unit/Input/PutItemInputTest.php	PutItemInputTest::testRequest	ported	crates/dynamo-db/tests/unit/input/put_item_input_test.rs::testRequest
+tests/Unit/Input/QueryInputTest.php	QueryInputTest::testRequest	pending	
+tests/Unit/Input/ScanInputTest.php	ScanInputTest::testRequest	pending	
+tests/Unit/Input/TransactWriteItemsInputTest.php	TransactWriteItemsInputTest::testRequest	pending	
+tests/Unit/Input/UpdateItemInputTest.php	UpdateItemInputTest::testRequest	pending	
+tests/Unit/Input/UpdateTableInputTest.php	UpdateTableInputTest::testRequest	pending	
+tests/Unit/Input/UpdateTimeToLiveInputTest.php	UpdateTimeToLiveInputTest::testRequest	pending	
+tests/Unit/Result/BatchGetItemOutputTest.php	BatchGetItemOutputTest::testBatchGetItemOutput	pending	
+tests/Unit/Result/BatchWriteItemOutputTest.php	BatchWriteItemOutputTest::testBatchWriteItemOutput	pending	
+tests/Unit/Result/CreateTableOutputTest.php	CreateTableOutputTest::testCreateTableOutput	ported	crates/dynamo-db/tests/unit/result/create_table_output_test.rs::testCreateTableOutput
+tests/Unit/Result/DeleteItemOutputTest.php	DeleteItemOutputTest::testDeleteItemOutput	ported	crates/dynamo-db/tests/unit/result/delete_item_output_test.rs::testDeleteItemOutput
+tests/Unit/Result/DeleteTableOutputTest.php	DeleteTableOutputTest::testDeleteTableOutput	pending	
+tests/Unit/Result/DescribeEndpointsResponseTest.php	DescribeEndpointsResponseTest::testDescribeEndpointsResponse	pending	
+tests/Unit/Result/DescribeTableOutputTest.php	DescribeTableOutputTest::testDescribeTableOutput	ported	crates/dynamo-db/tests/unit/result/describe_table_output_test.rs::testDescribeTableOutput
+tests/Unit/Result/ExecuteStatementOutputTest.php	ExecuteStatementOutputTest::testExecuteStatementOutput	pending	
+tests/Unit/Result/GetItemOutputTest.php	GetItemOutputTest::testGetItemOutput	ported	crates/dynamo-db/tests/unit/result/get_item_output_test.rs::testGetItemOutput
+tests/Unit/Result/ListTablesOutputTest.php	ListTablesOutputTest::testListTablesOutput	pending	
+tests/Unit/Result/PutItemOutputTest.php	PutItemOutputTest::testPutItemOutput	ported	crates/dynamo-db/tests/unit/result/put_item_output_test.rs::testPutItemOutput
+tests/Unit/Result/QueryOutputTest.php	QueryOutputTest::testQueryOutput	pending	
+tests/Unit/Result/ScanOutputTest.php	ScanOutputTest::testScanOutput	pending	
+tests/Unit/Result/TransactWriteItemsOutputTest.php	TransactWriteItemsOutputTest::testTransactWriteItemsOutput	pending	
+tests/Unit/Result/UpdateItemOutputTest.php	UpdateItemOutputTest::testUpdateItemOutput	pending	
+tests/Unit/Result/UpdateTableOutputTest.php	UpdateTableOutputTest::testUpdateTableOutput	pending	
+tests/Unit/Result/UpdateTimeToLiveOutputTest.php	UpdateTimeToLiveOutputTest::testUpdateTimeToLiveOutput	pending	

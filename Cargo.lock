@@ -82,6 +82,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "async-aws-dynamo-db"
+version = "0.1.0"
+dependencies = [
+ "async-aws-core",
+ "php2rust-date",
+ "php2rust-value",
+ "psr-log",
+ "rstest",
+ "symfony-http-client",
+]
+
+[[package]]
 name = "async-aws-ses"
 version = "0.1.0"
 dependencies = [
