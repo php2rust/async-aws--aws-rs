@@ -2,6 +2,7 @@
 
 use php2rs_async_aws_dynamo_db::input::BatchGetItemInput;
 use php2rs_async_aws_dynamo_db::result::BatchGetItemOutput;
+use php2rs_async_aws_dynamo_db::value_object::KeysAndAttributes;
 
 use crate::support::{client, entry, response};
 
@@ -85,10 +86,7 @@ fn testBatchGetItemOutput() {
     );
     assert_eq!(
         result.get_unprocessed_keys().unwrap(),
-        [] as [(
-            std::string::String,
-            php2rs_async_aws_dynamo_db::value_object::KeysAndAttributes
-        ); 0]
+        [] as [(String, KeysAndAttributes); 0]
     );
     let responses = result.get_responses().unwrap();
     assert!(responses.iter().any(|(name, _)| name == "Forum"));

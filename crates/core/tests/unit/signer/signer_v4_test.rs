@@ -2,6 +2,7 @@
 
 use std::collections::BTreeMap;
 
+use php2rs_async_aws_core::Shared;
 use php2rs_async_aws_core::credentials::Credentials;
 use php2rs_async_aws_core::request::{QueryValue, Request};
 use php2rs_async_aws_core::request_context::RequestContext;
@@ -26,7 +27,7 @@ fn request(headers: &[(&str, &str)]) -> Request {
             .iter()
             .map(|(name, value)| ((*name).to_owned(), (*value).to_owned()))
             .collect(),
-        Box::new(StringStream::create("body")),
+        Shared::new(StringStream::create("body")),
         "",
     );
     request
@@ -155,7 +156,7 @@ fn snapshot(request: &mut Request) -> Snapshot {
         method: request.get_method().to_owned(),
         uri: request.get_uri().to_owned(),
         headers: request.get_headers().iter().cloned().collect(),
-        body: request.get_body().stringify(),
+        body: request.get_body().stringify().unwrap(),
         query: request.get_query().iter().cloned().collect(),
         endpoint,
     }
@@ -189,7 +190,7 @@ fn parse_request(raw: &str, query_params: &[(&str, &str)]) -> Request {
         "/",
         Vec::new(),
         headers,
-        Box::new(StringStream::create(body)),
+        Shared::new(StringStream::create(body)),
         "",
     );
     request

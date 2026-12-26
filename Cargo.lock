@@ -1557,6 +1557,7 @@ name = "php2rs-async-aws-core"
 version = "0.1.0+1.30.0"
 dependencies = [
  "hmac",
+ "php2rs-async-aws-sqs",
  "php2rs-compatibility-tools",
  "php2rs-php-fig-cache",
  "php2rs-php-fig-log",

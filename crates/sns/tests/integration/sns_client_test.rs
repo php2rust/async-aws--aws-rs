@@ -9,7 +9,9 @@ use php2rs_async_aws_sns::input::{
     CreateTopicInput, DeleteTopicInput, ListSubscriptionsByTopicInput, ListTopicsInput,
     PublishBatchInput, PublishInput, SubscribeInput, UnsubscribeInput,
 };
-use php2rs_async_aws_sns::value_object::{PublishBatchRequestEntry, Subscription, Tag, Topic};
+use php2rs_async_aws_sns::value_object::{
+    BatchResultErrorEntry, PublishBatchRequestEntry, Subscription, Tag, Topic,
+};
 use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 
 /// `getClient()`, or `None` without a server.
@@ -188,7 +190,7 @@ fn testPublishBatch() {
     let result = fixture.client.publish_batch(&input).unwrap();
     assert_eq!(
         result.get_failed().unwrap(),
-        [] as [php2rs_async_aws_sns::value_object::BatchResultErrorEntry; 0]
+        [] as [BatchResultErrorEntry; 0]
     );
     let successful = result.get_successful().unwrap();
     assert_eq!(successful.len(), 1);

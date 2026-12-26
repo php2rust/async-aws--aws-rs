@@ -1,5 +1,4 @@
-//! Rust port of `async-aws/sns`: the Amazon SNS client, with the `Publish`
-//! operation Symfony's Amazon SNS notifier uses.
+//! Rust port of `async-aws/sns`: the client of Amazon SNS, with all its operations.
 //!
 //! Upstream: none
 
@@ -10,3 +9,7 @@ pub mod sns_client;
 pub mod value_object;
 
 pub use crate::sns_client::SnsClient;
+
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct Readme;

@@ -19,25 +19,31 @@ they are not intended to be installed in an existing PHP application as
 package substitutes. Supported behavior is limited to each project's
 documented scope.
 
-An unofficial Rust port of the [AsyncAws](https://github.com/async-aws/aws) packages that Symfony's Amazon bridges use: async-aws/core 1.30.0 (configuration, credential providers, Signature V4, the HTTP layer, results, waiters, the STS client and the test helpers) and the operations of async-aws/sqs 2.9.0 (Amazon SQS Messenger transport), async-aws/ses 1.17.0 (`SendEmail`, Amazon mailer) and async-aws/sns 1.12.1 (`Publish`, Amazon SNS notifier) and async-aws/dynamo-db 3.12.0 (`PutItem`, `DeleteItem`, `GetItem`, `CreateTable`, `DescribeTable` and the `tableExists` waiter, DynamoDB lock store). Each Composer package is one crate (`crates/core`, `crates/sqs`, `crates/ses`, `crates/sns`, `crates/dynamo-db`). The upstream revisions are pinned in `parity/packages.tsv`; `parity/classes/` lists every upstream file and whether it is ported.
+An unofficial Rust port of five [AsyncAws](https://github.com/async-aws/aws)
+packages: the core and the clients of Amazon SQS, SES, SNS and DynamoDB, with
+all their operations. Symfony's Amazon bridges and Monolog use them.
 
-## Status
+## Crates
 
-| Package | Tests | Ported | n/a | Pending |
-|---|---:|---:|---:|---:|
-| async-aws/core | 84 | 52 | 2 | 30 |
-| async-aws/sqs | 68 | 21 | 0 | 47 |
-| async-aws/ses | 26 | 6 | 0 | 20 |
-| async-aws/sns | 37 | 3 | 0 | 34 |
-| async-aws/dynamo-db | 72 | 16 | 0 | 56 |
-| **Total** | 287 | 98 | 2 | 187 |
+| Crate | Ports | Status | Differences |
+|---|---|---|---|
+| [`php2rs-async-aws-core`](crates/core) | [async-aws/core](https://github.com/async-aws/core) 1.30.0 | 89 of 91 source files; 81 tests ported, 3 `n/a` | [16](crates/core/docs/differences.md) |
+| [`php2rs-async-aws-sqs`](crates/sqs) | [async-aws/sqs](https://github.com/async-aws/sqs) 2.9.0 | all 75 source files; 63 tests ported, 5 `n/a` | [5](crates/sqs/docs/differences.md) |
+| [`php2rs-async-aws-ses`](crates/ses) | [async-aws/ses](https://github.com/async-aws/ses) 1.17.0 | all 57 source files; 20 tests ported, 6 `n/a` | [4](crates/ses/docs/differences.md) |
+| [`php2rs-async-aws-sns`](crates/sns) | [async-aws/sns](https://github.com/async-aws/sns) 1.12.1 | all 54 source files; 35 tests ported, 2 `n/a` | [4](crates/sns/docs/differences.md) |
+| [`php2rs-async-aws-dynamo-db`](crates/dynamo-db) | [async-aws/dynamo-db](https://github.com/async-aws/dynamo-db) 3.12.0 | all 143 source files; 72 tests ported, 0 `n/a` | [5](crates/dynamo-db/docs/differences.md) |
 
-Only the parts the Symfony bridges use are ported. The pending tests are the operations the bridges do not call, the integration tests (they need a LocalStack server), endpoint discovery and the stream types other than `StringStream`. DynamoDB's `TableDescription` keeps the table fields only (no index, replica, restore, encryption, archival, warm throughput or vector index descriptions), and `CreateTableInput` has no `VectorIndexes`. The 2 n/a tests check that `ResultMockFactory` rejects an unknown class or parameter, which the Rust types make a compile-time error.
+`old-names/` has the crates `async-aws-core`, `async-aws-sqs`, `async-aws-ses`, `async-aws-sns` and `async-aws-dynamo-db`. They only forward to the new names. No crate is published.
+
+Single sign-on (SSO) profiles do not work: the packages async-aws/sso and
+async-aws/sso-oidc have no port. The upstream revisions are in
+`parity/packages.tsv`; `parity/classes/` lists every upstream file.
 
 ## Contract notes
 
 - Inputs and value objects are structs with public `Option` fields (required value-object fields are plain fields); build them with `..Default::default()`.
 - A result is lazy, as upstream: `info()`, `resolve()` and the getters send the request when it has not been sent. Upstream's destructor that throws for an unresolved failed result is `destruct()`.
+- A result with pages gives iterators that fetch the next pages: `get_x(current_page_only)` and `get_iterator()`.
 - PHP passes clients by handle: `SqsClient`, `SesClient`, `SnsClient` and `DynamoDbClient` are cheap clones of one shared client.
 
 ## Checks
@@ -55,6 +61,16 @@ script tests and the sources, parity and classes checks. It reuses
 are listed at the end. The configuration tests read `AWS_*` environment
 variables, so run the checks without AWS credentials in the environment.
 
+Some tests need a server for SQS, SNS, STS and DynamoDB. Start one, and give
+its address; without the address these tests do nothing:
+
+```sh
+docker run -d -p 4566:4566 -e SERVICES=sqs,sns,sts,dynamodb localstack/localstack:3.0.0
+export ASYNC_AWS_TEST_ENDPOINT=http://localhost:4566
+```
+
 ## License
 
 MIT, as upstream: see `LICENSE` and `LICENSE-UPSTREAM`.
+
+Not affiliated with or endorsed by the AsyncAws project or Amazon Web Services.

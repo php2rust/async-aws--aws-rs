@@ -30,6 +30,8 @@ symfony-cache-contracts = { workspace = true }
 symfony-http-client = { workspace = true }
 
 [dev-dependencies]
+# Waiter tests and AwsClientFactory tests with a service client.
+php2rs-async-aws-sqs = { path = "../sqs" }
 rstest = { version = "0.26.1", default-features = false }
 
 [lints]

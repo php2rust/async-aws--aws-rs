@@ -1,4 +1,4 @@
-//! The SES value objects `SendEmail` sends.
+//! The SES value objects.
 //!
 //! Upstream: async-aws/ses src/ValueObject/Body.php src/ValueObject/Content.php src/ValueObject/Destination.php src/ValueObject/ListManagementOptions.php src/ValueObject/MessageHeader.php src/ValueObject/MessageTag.php src/ValueObject/RawMessage.php
 

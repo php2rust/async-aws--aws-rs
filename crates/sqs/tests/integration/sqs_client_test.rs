@@ -13,8 +13,8 @@ use php2rs_async_aws_sqs::input::{
     SendMessageBatchRequest, SendMessageRequest,
 };
 use php2rs_async_aws_sqs::value_object::{
-    ChangeMessageVisibilityBatchRequestEntry, DeleteMessageBatchRequestEntry,
-    MessageAttributeValue, SendMessageBatchRequestEntry,
+    BatchResultErrorEntry, ChangeMessageVisibilityBatchRequestEntry,
+    DeleteMessageBatchRequestEntry, MessageAttributeValue, SendMessageBatchRequestEntry,
 };
 use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 
@@ -375,7 +375,7 @@ fn testSendMessageBatch() {
     let result = queue.client.send_message_batch(&input).unwrap();
     assert_eq!(
         result.get_failed().unwrap(),
-        [] as [php2rs_async_aws_sqs::value_object::BatchResultErrorEntry; 0]
+        [] as [BatchResultErrorEntry; 0]
     );
     let successful = result.get_successful().unwrap();
     assert_eq!(successful.len(), 1);

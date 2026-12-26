@@ -1,5 +1,4 @@
-//! `SqsClient`: the Amazon SQS operations Symfony's Messenger transport
-//! uses.
+//! `SqsClient`: the operations of Amazon SQS.
 //!
 //! Upstream: async-aws/sqs src/SqsClient.php
 

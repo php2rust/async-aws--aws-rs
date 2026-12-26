@@ -16,7 +16,7 @@ fn testLength(#[case] content: &str, #[case] expected: Option<usize>) {
 #[case::d0("Hello world", "Hello world")]
 fn testStringify(#[case] content: &str, #[case] expected: &str) {
     let stream = StringStream::create(content);
-    assert_eq!(expected.as_bytes(), stream.stringify());
+    assert_eq!(expected.as_bytes(), stream.stringify().unwrap());
 }
 
 #[rstest]
@@ -27,5 +27,6 @@ fn testChunk(#[case] content: &str, #[case] expected: &[&str]) {
         .iter()
         .map(|chunk| chunk.as_bytes().to_vec())
         .collect();
-    assert_eq!(expected, stream.chunks());
+    let chunks: Vec<_> = stream.chunks().map(Result::unwrap).collect();
+    assert_eq!(expected, chunks);
 }

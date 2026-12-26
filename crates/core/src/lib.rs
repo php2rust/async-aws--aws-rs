@@ -82,3 +82,7 @@ pub fn retrying_http_client(
 ) -> Result<SharedHttpClient> {
     http_client::retryable_client(None, Some(logger.clone()), Some(aws_error_factory.clone()))
 }
+
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct Readme;

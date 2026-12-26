@@ -128,7 +128,7 @@ fn testSendMessage() {
             Some(Value::String(body)) => body.as_bytes().to_vec(),
             _ => Vec::new(),
         };
-        let body = stream::create(Some(&body)).stringify();
+        let body = stream::create(Some(&body)).stringify().unwrap();
         let content = json::decode_assoc(&body, 512, false).unwrap();
         assert_eq!(
             path(&content, &["Content", "Simple", "Subject", "Data"]),

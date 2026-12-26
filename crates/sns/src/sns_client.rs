@@ -1,5 +1,4 @@
-//! `SnsClient`: the Amazon SNS `Publish` operation Symfony's Amazon SNS
-//! notifier uses.
+//! `SnsClient`: the operations of Amazon SNS.
 //!
 //! Upstream: async-aws/sns src/SnsClient.php
 

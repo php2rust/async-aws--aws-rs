@@ -11,5 +11,7 @@
 )]
 
 mod http_client;
+mod integration;
+mod port;
 mod support;
 mod unit;

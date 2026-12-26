@@ -1,4 +1,4 @@
-//! The `DynamoDB` value objects the ported operations send and read.
+//! The `DynamoDB` value objects.
 //!
 //! The required fields of a PHP value object (its constructor throws
 //! `Missing required field "X".`) are plain fields here, so that a value

@@ -2,13 +2,13 @@
 src/Enum/MessageSystemAttributeName.php	MessageSystemAttributeName	30	ported	crates/sqs/src/enums.rs
 src/Enum/MessageSystemAttributeNameForSends.php	MessageSystemAttributeNameForSends	11	ported	crates/sqs/src/enums.rs
 src/Enum/QueueAttributeName.php	QueueAttributeName	54	ported	crates/sqs/src/enums.rs
-src/Exception/BatchEntryIdsNotDistinctException.php	BatchEntryIdsNotDistinctException	5	pending	
-src/Exception/BatchRequestTooLongException.php	BatchRequestTooLongException	5	pending	
-src/Exception/EmptyBatchRequestException.php	EmptyBatchRequestException	5	pending	
+src/Exception/BatchEntryIdsNotDistinctException.php	BatchEntryIdsNotDistinctException	5	ported	crates/sqs/src/exception.rs
+src/Exception/BatchRequestTooLongException.php	BatchRequestTooLongException	5	ported	crates/sqs/src/exception.rs
+src/Exception/EmptyBatchRequestException.php	EmptyBatchRequestException	5	ported	crates/sqs/src/exception.rs
 src/Exception/InvalidAddressException.php	InvalidAddressException	5	ported	crates/sqs/src/exception.rs
 src/Exception/InvalidAttributeNameException.php	InvalidAttributeNameException	5	ported	crates/sqs/src/exception.rs
 src/Exception/InvalidAttributeValueException.php	InvalidAttributeValueException	5	ported	crates/sqs/src/exception.rs
-src/Exception/InvalidBatchEntryIdException.php	InvalidBatchEntryIdException	5	pending	
+src/Exception/InvalidBatchEntryIdException.php	InvalidBatchEntryIdException	5	ported	crates/sqs/src/exception.rs
 src/Exception/InvalidIdFormatException.php	InvalidIdFormatException	5	ported	crates/sqs/src/exception.rs
 src/Exception/InvalidMessageContentsException.php	InvalidMessageContentsException	5	ported	crates/sqs/src/exception.rs
 src/Exception/InvalidSecurityException.php	InvalidSecurityException	5	ported	crates/sqs/src/exception.rs
@@ -27,50 +27,50 @@ src/Exception/QueueDoesNotExistException.php	QueueDoesNotExistException	5	ported
 src/Exception/QueueNameExistsException.php	QueueNameExistsException	5	ported	crates/sqs/src/exception.rs
 src/Exception/ReceiptHandleIsInvalidException.php	ReceiptHandleIsInvalidException	5	ported	crates/sqs/src/exception.rs
 src/Exception/RequestThrottledException.php	RequestThrottledException	5	ported	crates/sqs/src/exception.rs
-src/Exception/ResourceNotFoundException.php	ResourceNotFoundException	5	pending	
-src/Exception/TooManyEntriesInBatchRequestException.php	TooManyEntriesInBatchRequestException	5	pending	
+src/Exception/ResourceNotFoundException.php	ResourceNotFoundException	5	ported	crates/sqs/src/exception.rs
+src/Exception/TooManyEntriesInBatchRequestException.php	TooManyEntriesInBatchRequestException	5	ported	crates/sqs/src/exception.rs
 src/Exception/UnsupportedOperationException.php	UnsupportedOperationException	5	ported	crates/sqs/src/exception.rs
-src/Input/AddPermissionRequest.php	AddPermissionRequest	104	pending	
-src/Input/CancelMessageMoveTaskRequest.php	CancelMessageMoveTaskRequest	49	pending	
-src/Input/ChangeMessageVisibilityBatchRequest.php	ChangeMessageVisibilityBatchRequest	70	pending	
+src/Input/AddPermissionRequest.php	AddPermissionRequest	104	ported	crates/sqs/src/input/add_permission_request.rs
+src/Input/CancelMessageMoveTaskRequest.php	CancelMessageMoveTaskRequest	49	ported	crates/sqs/src/input/cancel_message_move_task_request.rs
+src/Input/ChangeMessageVisibilityBatchRequest.php	ChangeMessageVisibilityBatchRequest	70	ported	crates/sqs/src/input/change_message_visibility_batch_request.rs
 src/Input/ChangeMessageVisibilityRequest.php	ChangeMessageVisibilityRequest	79	ported	crates/sqs/src/input.rs
 src/Input/CreateQueueRequest.php	CreateQueueRequest	95	ported	crates/sqs/src/input.rs
-src/Input/DeleteMessageBatchRequest.php	DeleteMessageBatchRequest	70	pending	
+src/Input/DeleteMessageBatchRequest.php	DeleteMessageBatchRequest	70	ported	crates/sqs/src/input/delete_message_batch_request.rs
 src/Input/DeleteMessageRequest.php	DeleteMessageRequest	64	ported	crates/sqs/src/input.rs
-src/Input/DeleteQueueRequest.php	DeleteQueueRequest	49	pending	
+src/Input/DeleteQueueRequest.php	DeleteQueueRequest	49	ported	crates/sqs/src/input/delete_queue_request.rs
 src/Input/GetQueueAttributesRequest.php	GetQueueAttributesRequest	72	ported	crates/sqs/src/input.rs
 src/Input/GetQueueUrlRequest.php	GetQueueUrlRequest	63	ported	crates/sqs/src/input.rs
-src/Input/ListDeadLetterSourceQueuesRequest.php	ListDeadLetterSourceQueuesRequest	77	pending	
-src/Input/ListMessageMoveTasksRequest.php	ListMessageMoveTasksRequest	63	pending	
-src/Input/ListQueuesRequest.php	ListQueuesRequest	75	pending	
+src/Input/ListDeadLetterSourceQueuesRequest.php	ListDeadLetterSourceQueuesRequest	77	ported	crates/sqs/src/input/list_dead_letter_source_queues_request.rs
+src/Input/ListMessageMoveTasksRequest.php	ListMessageMoveTasksRequest	63	ported	crates/sqs/src/input/list_message_move_tasks_request.rs
+src/Input/ListQueuesRequest.php	ListQueuesRequest	75	ported	crates/sqs/src/input/list_queues_request.rs
 src/Input/PurgeQueueRequest.php	PurgeQueueRequest	49	ported	crates/sqs/src/input.rs
 src/Input/ReceiveMessageRequest.php	ReceiveMessageRequest	172	ported	crates/sqs/src/input.rs
-src/Input/SendMessageBatchRequest.php	SendMessageBatchRequest	70	pending	
+src/Input/SendMessageBatchRequest.php	SendMessageBatchRequest	70	ported	crates/sqs/src/input/send_message_batch_request.rs
 src/Input/SendMessageRequest.php	SendMessageRequest	164	ported	crates/sqs/src/input.rs
-src/Input/StartMessageMoveTaskRequest.php	StartMessageMoveTaskRequest	77	pending	
-src/Result/CancelMessageMoveTaskResult.php	CancelMessageMoveTaskResult	17	pending	
-src/Result/ChangeMessageVisibilityBatchResult.php	ChangeMessageVisibilityBatchResult	57	pending	
+src/Input/StartMessageMoveTaskRequest.php	StartMessageMoveTaskRequest	77	ported	crates/sqs/src/input/start_message_move_task_request.rs
+src/Result/CancelMessageMoveTaskResult.php	CancelMessageMoveTaskResult	17	ported	crates/sqs/src/result/cancel_message_move_task_result.rs
+src/Result/ChangeMessageVisibilityBatchResult.php	ChangeMessageVisibilityBatchResult	57	ported	crates/sqs/src/result/change_message_visibility_batch_result.rs
 src/Result/CreateQueueResult.php	CreateQueueResult	17	ported	crates/sqs/src/result.rs
-src/Result/DeleteMessageBatchResult.php	DeleteMessageBatchResult	57	pending	
+src/Result/DeleteMessageBatchResult.php	DeleteMessageBatchResult	57	ported	crates/sqs/src/result/delete_message_batch_result.rs
 src/Result/GetQueueAttributesResult.php	GetQueueAttributesResult	30	ported	crates/sqs/src/result.rs
 src/Result/GetQueueUrlResult.php	GetQueueUrlResult	17	ported	crates/sqs/src/result.rs
-src/Result/ListDeadLetterSourceQueuesResult.php	ListDeadLetterSourceQueuesResult	69	pending	
-src/Result/ListMessageMoveTasksResult.php	ListMessageMoveTasksResult	40	pending	
-src/Result/ListQueuesResult.php	ListQueuesResult	69	pending	
+src/Result/ListDeadLetterSourceQueuesResult.php	ListDeadLetterSourceQueuesResult	69	ported	crates/sqs/src/result/list_dead_letter_source_queues_result.rs
+src/Result/ListMessageMoveTasksResult.php	ListMessageMoveTasksResult	40	ported	crates/sqs/src/result/list_message_move_tasks_result.rs
+src/Result/ListQueuesResult.php	ListQueuesResult	69	ported	crates/sqs/src/result/list_queues_result.rs
 src/Result/QueueExistsWaiter.php	QueueExistsWaiter	32	ported	crates/sqs/src/result.rs
 src/Result/ReceiveMessageResult.php	ReceiveMessageResult	92	ported	crates/sqs/src/result.rs
-src/Result/SendMessageBatchResult.php	SendMessageBatchResult	62	pending	
+src/Result/SendMessageBatchResult.php	SendMessageBatchResult	62	ported	crates/sqs/src/result/send_message_batch_result.rs
 src/Result/SendMessageResult.php	SendMessageResult	45	ported	crates/sqs/src/result.rs
-src/Result/StartMessageMoveTaskResult.php	StartMessageMoveTaskResult	17	pending	
+src/Result/StartMessageMoveTaskResult.php	StartMessageMoveTaskResult	17	ported	crates/sqs/src/result/start_message_move_task_result.rs
 src/SqsClient.php	SqsClient	509	ported	crates/sqs/src/sqs_client.rs
-src/ValueObject/BatchResultErrorEntry.php	BatchResultErrorEntry	40	pending	
-src/ValueObject/ChangeMessageVisibilityBatchRequestEntry.php	ChangeMessageVisibilityBatchRequestEntry	46	pending	
-src/ValueObject/ChangeMessageVisibilityBatchResultEntry.php	ChangeMessageVisibilityBatchResultEntry	22	pending	
-src/ValueObject/DeleteMessageBatchRequestEntry.php	DeleteMessageBatchRequestEntry	37	pending	
-src/ValueObject/DeleteMessageBatchResultEntry.php	DeleteMessageBatchResultEntry	22	pending	
-src/ValueObject/ListMessageMoveTasksResultEntry.php	ListMessageMoveTasksResultEntry	65	pending	
+src/ValueObject/BatchResultErrorEntry.php	BatchResultErrorEntry	40	ported	crates/sqs/src/value_object/batch_result_error_entry.rs
+src/ValueObject/ChangeMessageVisibilityBatchRequestEntry.php	ChangeMessageVisibilityBatchRequestEntry	46	ported	crates/sqs/src/value_object/change_message_visibility_batch_request_entry.rs
+src/ValueObject/ChangeMessageVisibilityBatchResultEntry.php	ChangeMessageVisibilityBatchResultEntry	22	ported	crates/sqs/src/value_object/change_message_visibility_batch_result_entry.rs
+src/ValueObject/DeleteMessageBatchRequestEntry.php	DeleteMessageBatchRequestEntry	37	ported	crates/sqs/src/value_object/delete_message_batch_request_entry.rs
+src/ValueObject/DeleteMessageBatchResultEntry.php	DeleteMessageBatchResultEntry	22	ported	crates/sqs/src/value_object/delete_message_batch_result_entry.rs
+src/ValueObject/ListMessageMoveTasksResultEntry.php	ListMessageMoveTasksResultEntry	65	ported	crates/sqs/src/value_object/list_message_move_tasks_result_entry.rs
 src/ValueObject/Message.php	Message	54	ported	crates/sqs/src/value_object.rs
 src/ValueObject/MessageAttributeValue.php	MessageAttributeValue	75	ported	crates/sqs/src/value_object.rs
 src/ValueObject/MessageSystemAttributeValue.php	MessageSystemAttributeValue	75	ported	crates/sqs/src/value_object.rs
-src/ValueObject/SendMessageBatchRequestEntry.php	SendMessageBatchRequestEntry	100	pending	
-src/ValueObject/SendMessageBatchResultEntry.php	SendMessageBatchResultEntry	52	pending	
+src/ValueObject/SendMessageBatchRequestEntry.php	SendMessageBatchRequestEntry	100	ported	crates/sqs/src/value_object/send_message_batch_request_entry.rs
+src/ValueObject/SendMessageBatchResultEntry.php	SendMessageBatchResultEntry	52	ported	crates/sqs/src/value_object/send_message_batch_result_entry.rs

@@ -1,5 +1,4 @@
-//! `SesClient`: the Amazon SES v2 `SendEmail` operation Symfony's Amazon
-//! mailer uses.
+//! `SesClient`: the operations of Amazon SES v2.
 //!
 //! Upstream: async-aws/ses src/SesClient.php
 

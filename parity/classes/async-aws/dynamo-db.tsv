@@ -1,32 +1,32 @@
 # async-aws/dynamo-db at ebb95e60093ad77b55a5b9ed19ca71ca39071553: upstream file	classes	code lines	status	rust files
 src/DynamoDbClient.php	DynamoDbClient	448	ported	crates/dynamo-db/src/dynamo_db_client.rs
-src/Enum/AttributeAction.php	AttributeAction	15	pending	
+src/Enum/AttributeAction.php	AttributeAction	15	ported	crates/dynamo-db/src/enums.rs
 src/Enum/BillingMode.php	BillingMode	14	ported	crates/dynamo-db/src/enums.rs
 src/Enum/ComparisonOperator.php	ComparisonOperator	35	ported	crates/dynamo-db/src/enums.rs
 src/Enum/ConditionalOperator.php	ConditionalOperator	13	ported	crates/dynamo-db/src/enums.rs
 src/Enum/GlobalTableSettingsReplicationMode.php	GlobalTableSettingsReplicationMode	16	ported	crates/dynamo-db/src/enums.rs
-src/Enum/IndexStatus.php	IndexStatus	18	pending	
+src/Enum/IndexStatus.php	IndexStatus	18	ported	crates/dynamo-db/src/enums.rs
 src/Enum/KeyType.php	KeyType	14	ported	crates/dynamo-db/src/enums.rs
 src/Enum/MultiRegionConsistency.php	MultiRegionConsistency	14	ported	crates/dynamo-db/src/enums.rs
 src/Enum/ProjectionType.php	ProjectionType	16	ported	crates/dynamo-db/src/enums.rs
-src/Enum/ReplicaStatus.php	ReplicaStatus	30	pending	
+src/Enum/ReplicaStatus.php	ReplicaStatus	30	ported	crates/dynamo-db/src/enums.rs
 src/Enum/ReturnConsumedCapacity.php	ReturnConsumedCapacity	15	ported	crates/dynamo-db/src/enums.rs
 src/Enum/ReturnItemCollectionMetrics.php	ReturnItemCollectionMetrics	13	ported	crates/dynamo-db/src/enums.rs
 src/Enum/ReturnValue.php	ReturnValue	19	ported	crates/dynamo-db/src/enums.rs
 src/Enum/ReturnValuesOnConditionCheckFailure.php	ReturnValuesOnConditionCheckFailure	13	ported	crates/dynamo-db/src/enums.rs
-src/Enum/SSEStatus.php	SSEStatus	20	pending	
+src/Enum/SSEStatus.php	SSEStatus	20	ported	crates/dynamo-db/src/enums.rs
 src/Enum/SSEType.php	SSEType	14	ported	crates/dynamo-db/src/enums.rs
 src/Enum/ScalarAttributeType.php	ScalarAttributeType	16	ported	crates/dynamo-db/src/enums.rs
-src/Enum/SearchSchemaElementType.php	SearchSchemaElementType	14	pending	
-src/Enum/Select.php	Select	17	pending	
+src/Enum/SearchSchemaElementType.php	SearchSchemaElementType	14	ported	crates/dynamo-db/src/enums.rs
+src/Enum/Select.php	Select	17	ported	crates/dynamo-db/src/enums.rs
 src/Enum/StreamViewType.php	StreamViewType	18	ported	crates/dynamo-db/src/enums.rs
 src/Enum/TableClass.php	TableClass	14	ported	crates/dynamo-db/src/enums.rs
 src/Enum/TableStatus.php	TableStatus	26	ported	crates/dynamo-db/src/enums.rs
-src/Enum/VectorDistanceFunction.php	VectorDistanceFunction	16	pending	
-src/Enum/WitnessStatus.php	WitnessStatus	16	pending	
+src/Enum/VectorDistanceFunction.php	VectorDistanceFunction	16	ported	crates/dynamo-db/src/enums.rs
+src/Enum/WitnessStatus.php	WitnessStatus	16	ported	crates/dynamo-db/src/enums.rs
 src/Exception/ConditionalCheckFailedException.php	ConditionalCheckFailedException	89	ported	crates/dynamo-db/src/exception.rs
-src/Exception/DuplicateItemException.php	DuplicateItemException	5	pending	
-src/Exception/IdempotentParameterMismatchException.php	IdempotentParameterMismatchException	5	pending	
+src/Exception/DuplicateItemException.php	DuplicateItemException	5	ported	crates/dynamo-db/src/exception.rs
+src/Exception/IdempotentParameterMismatchException.php	IdempotentParameterMismatchException	5	ported	crates/dynamo-db/src/exception.rs
 src/Exception/InternalServerErrorException.php	InternalServerErrorException	5	ported	crates/dynamo-db/src/exception.rs
 src/Exception/ItemCollectionSizeLimitExceededException.php	ItemCollectionSizeLimitExceededException	5	ported	crates/dynamo-db/src/exception.rs
 src/Exception/LimitExceededException.php	LimitExceededException	5	ported	crates/dynamo-db/src/exception.rs
@@ -36,109 +36,109 @@ src/Exception/RequestLimitExceededException.php	RequestLimitExceededException	32
 src/Exception/ResourceInUseException.php	ResourceInUseException	5	ported	crates/dynamo-db/src/exception.rs
 src/Exception/ResourceNotFoundException.php	ResourceNotFoundException	5	ported	crates/dynamo-db/src/exception.rs
 src/Exception/ThrottlingException.php	ThrottlingException	32	ported	crates/dynamo-db/src/exception.rs
-src/Exception/TransactionCanceledException.php	TransactionCanceledException	106	pending	
+src/Exception/TransactionCanceledException.php	TransactionCanceledException	106	ported	crates/dynamo-db/src/exception.rs
 src/Exception/TransactionConflictException.php	TransactionConflictException	5	ported	crates/dynamo-db/src/exception.rs
-src/Exception/TransactionInProgressException.php	TransactionInProgressException	5	pending	
-src/Input/BatchGetItemInput.php	BatchGetItemInput	80	pending	
-src/Input/BatchWriteItemInput.php	BatchWriteItemInput	103	pending	
+src/Exception/TransactionInProgressException.php	TransactionInProgressException	5	ported	crates/dynamo-db/src/exception.rs
+src/Input/BatchGetItemInput.php	BatchGetItemInput	80	ported	crates/dynamo-db/src/input/batch_get_item_input.rs
+src/Input/BatchWriteItemInput.php	BatchWriteItemInput	103	ported	crates/dynamo-db/src/input/batch_write_item_input.rs
 src/Input/CreateTableInput.php	CreateTableInput	340	ported	crates/dynamo-db/src/input.rs
 src/Input/DeleteItemInput.php	DeleteItemInput	255	ported	crates/dynamo-db/src/input.rs
-src/Input/DeleteTableInput.php	DeleteTableInput	49	pending	
-src/Input/DescribeEndpointsRequest.php	DescribeEndpointsRequest	33	pending	
+src/Input/DeleteTableInput.php	DeleteTableInput	49	ported	crates/dynamo-db/src/input/delete_table_input.rs
+src/Input/DescribeEndpointsRequest.php	DescribeEndpointsRequest	33	ported	crates/dynamo-db/src/input/describe_endpoints_request.rs
 src/Input/DescribeTableInput.php	DescribeTableInput	49	ported	crates/dynamo-db/src/input.rs
-src/Input/ExecuteStatementInput.php	ExecuteStatementInput	147	pending	
+src/Input/ExecuteStatementInput.php	ExecuteStatementInput	147	ported	crates/dynamo-db/src/input/execute_statement_input.rs
 src/Input/GetItemInput.php	GetItemInput	163	ported	crates/dynamo-db/src/input.rs
-src/Input/ListTablesInput.php	ListTablesInput	61	pending	
+src/Input/ListTablesInput.php	ListTablesInput	61	ported	crates/dynamo-db/src/input/list_tables_input.rs
 src/Input/PutItemInput.php	PutItemInput	255	ported	crates/dynamo-db/src/input.rs
-src/Input/QueryInput.php	QueryInput	347	pending	
-src/Input/ScanInput.php	ScanInput	321	pending	
-src/Input/TransactWriteItemsInput.php	TransactWriteItemsInput	106	pending	
-src/Input/UpdateItemInput.php	UpdateItemInput	296	pending	
-src/Input/UpdateTableInput.php	UpdateTableInput	310	pending	
-src/Input/UpdateTimeToLiveInput.php	UpdateTimeToLiveInput	65	pending	
-src/Result/BatchGetItemOutput.php	BatchGetItemOutput	263	pending	
-src/Result/BatchWriteItemOutput.php	BatchWriteItemOutput	248	pending	
+src/Input/QueryInput.php	QueryInput	347	ported	crates/dynamo-db/src/input/query_input.rs
+src/Input/ScanInput.php	ScanInput	321	ported	crates/dynamo-db/src/input/scan_input.rs
+src/Input/TransactWriteItemsInput.php	TransactWriteItemsInput	106	ported	crates/dynamo-db/src/input/transact_write_items_input.rs
+src/Input/UpdateItemInput.php	UpdateItemInput	296	ported	crates/dynamo-db/src/input/update_item_input.rs
+src/Input/UpdateTableInput.php	UpdateTableInput	310	ported	crates/dynamo-db/src/input/update_table_input.rs
+src/Input/UpdateTimeToLiveInput.php	UpdateTimeToLiveInput	65	ported	crates/dynamo-db/src/input/update_time_to_live_input.rs
+src/Result/BatchGetItemOutput.php	BatchGetItemOutput	263	ported	crates/dynamo-db/src/result/batch_get_item_output.rs
+src/Result/BatchWriteItemOutput.php	BatchWriteItemOutput	248	ported	crates/dynamo-db/src/result/batch_write_item_output.rs
 src/Result/CreateTableOutput.php	CreateTableOutput	377	ported	crates/dynamo-db/src/result.rs
 src/Result/DeleteItemOutput.php	DeleteItemOutput	178	ported	crates/dynamo-db/src/result.rs
-src/Result/DeleteTableOutput.php	DeleteTableOutput	377	pending	
-src/Result/DescribeEndpointsResponse.php	DescribeEndpointsResponse	33	pending	
+src/Result/DeleteTableOutput.php	DeleteTableOutput	377	ported	crates/dynamo-db/src/result/delete_table_output.rs
+src/Result/DescribeEndpointsResponse.php	DescribeEndpointsResponse	33	ported	crates/dynamo-db/src/result/describe_endpoints_response.rs
 src/Result/DescribeTableOutput.php	DescribeTableOutput	377	ported	crates/dynamo-db/src/result.rs
-src/Result/ExecuteStatementOutput.php	ExecuteStatementOutput	174	pending	
+src/Result/ExecuteStatementOutput.php	ExecuteStatementOutput	174	ported	crates/dynamo-db/src/result/execute_statement_output.rs
 src/Result/GetItemOutput.php	GetItemOutput	144	ported	crates/dynamo-db/src/result.rs
-src/Result/ListTablesOutput.php	ListTablesOutput	69	pending	
+src/Result/ListTablesOutput.php	ListTablesOutput	69	ported	crates/dynamo-db/src/result/list_tables_output.rs
 src/Result/PutItemOutput.php	PutItemOutput	178	ported	crates/dynamo-db/src/result.rs
-src/Result/QueryOutput.php	QueryOutput	215	pending	
-src/Result/ScanOutput.php	ScanOutput	215	pending	
+src/Result/QueryOutput.php	QueryOutput	215	ported	crates/dynamo-db/src/result/query_output.rs
+src/Result/ScanOutput.php	ScanOutput	215	ported	crates/dynamo-db/src/result/scan_output.rs
 src/Result/TableExistsWaiter.php	TableExistsWaiter	35	ported	crates/dynamo-db/src/result.rs
-src/Result/TableNotExistsWaiter.php	TableNotExistsWaiter	29	pending	
-src/Result/TransactWriteItemsOutput.php	TransactWriteItemsOutput	187	pending	
-src/Result/UpdateItemOutput.php	UpdateItemOutput	178	pending	
-src/Result/UpdateTableOutput.php	UpdateTableOutput	377	pending	
-src/Result/UpdateTimeToLiveOutput.php	UpdateTimeToLiveOutput	25	pending	
-src/ValueObject/ArchivalSummary.php	ArchivalSummary	29	pending	
+src/Result/TableNotExistsWaiter.php	TableNotExistsWaiter	29	ported	crates/dynamo-db/src/result.rs
+src/Result/TransactWriteItemsOutput.php	TransactWriteItemsOutput	187	ported	crates/dynamo-db/src/result/transact_write_items_output.rs
+src/Result/UpdateItemOutput.php	UpdateItemOutput	178	ported	crates/dynamo-db/src/result/update_item_output.rs
+src/Result/UpdateTableOutput.php	UpdateTableOutput	377	ported	crates/dynamo-db/src/result/update_table_output.rs
+src/Result/UpdateTimeToLiveOutput.php	UpdateTimeToLiveOutput	25	ported	crates/dynamo-db/src/result/update_time_to_live_output.rs
+src/ValueObject/ArchivalSummary.php	ArchivalSummary	29	ported	crates/dynamo-db/src/value_object/archival_summary.rs
 src/ValueObject/AttributeDefinition.php	AttributeDefinition	41	ported	crates/dynamo-db/src/value_object.rs
 src/ValueObject/AttributeValue.php	AttributeValue	133	ported	crates/dynamo-db/src/value_object.rs
-src/ValueObject/AttributeValueUpdate.php	AttributeValueUpdate	39	pending	
+src/ValueObject/AttributeValueUpdate.php	AttributeValueUpdate	39	ported	crates/dynamo-db/src/value_object/attribute_value_update.rs
 src/ValueObject/BillingModeSummary.php	BillingModeSummary	24	ported	crates/dynamo-db/src/value_object.rs
-src/ValueObject/CancellationReason.php	CancellationReason	29	pending	
+src/ValueObject/CancellationReason.php	CancellationReason	29	ported	crates/dynamo-db/src/value_object/cancellation_reason.rs
 src/ValueObject/Capacity.php	Capacity	29	ported	crates/dynamo-db/src/value_object.rs
-src/ValueObject/Condition.php	Condition	47	pending	
-src/ValueObject/ConditionCheck.php	ConditionCheck	97	pending	
+src/ValueObject/Condition.php	Condition	47	ported	crates/dynamo-db/src/value_object/condition.rs
+src/ValueObject/ConditionCheck.php	ConditionCheck	97	ported	crates/dynamo-db/src/value_object/condition_check.rs
 src/ValueObject/ConsumedCapacity.php	ConsumedCapacity	59	ported	crates/dynamo-db/src/value_object.rs
-src/ValueObject/CreateGlobalSecondaryIndexAction.php	CreateGlobalSecondaryIndexAction	77	pending	
-src/ValueObject/CreateGlobalTableWitnessGroupMemberAction.php	CreateGlobalTableWitnessGroupMemberAction	29	pending	
-src/ValueObject/CreateReplicationGroupMemberAction.php	CreateReplicationGroupMemberAction	83	pending	
-src/ValueObject/CreateVectorIndexAction.php	CreateVectorIndexAction	79	pending	
-src/ValueObject/Delete.php	Delete	98	pending	
-src/ValueObject/DeleteGlobalSecondaryIndexAction.php	DeleteGlobalSecondaryIndexAction	29	pending	
-src/ValueObject/DeleteGlobalTableWitnessGroupMemberAction.php	DeleteGlobalTableWitnessGroupMemberAction	29	pending	
-src/ValueObject/DeleteReplicationGroupMemberAction.php	DeleteReplicationGroupMemberAction	29	pending	
-src/ValueObject/DeleteRequest.php	DeleteRequest	36	pending	
-src/ValueObject/DeleteVectorIndexAction.php	DeleteVectorIndexAction	29	pending	
-src/ValueObject/Endpoint.php	Endpoint	29	pending	
+src/ValueObject/CreateGlobalSecondaryIndexAction.php	CreateGlobalSecondaryIndexAction	77	ported	crates/dynamo-db/src/value_object/create_global_secondary_index_action.rs
+src/ValueObject/CreateGlobalTableWitnessGroupMemberAction.php	CreateGlobalTableWitnessGroupMemberAction	29	ported	crates/dynamo-db/src/value_object/create_global_table_witness_group_member_action.rs
+src/ValueObject/CreateReplicationGroupMemberAction.php	CreateReplicationGroupMemberAction	83	ported	crates/dynamo-db/src/value_object/create_replication_group_member_action.rs
+src/ValueObject/CreateVectorIndexAction.php	CreateVectorIndexAction	79	ported	crates/dynamo-db/src/value_object/create_vector_index_action.rs
+src/ValueObject/Delete.php	Delete	98	ported	crates/dynamo-db/src/value_object/delete.rs
+src/ValueObject/DeleteGlobalSecondaryIndexAction.php	DeleteGlobalSecondaryIndexAction	29	ported	crates/dynamo-db/src/value_object/delete_global_secondary_index_action.rs
+src/ValueObject/DeleteGlobalTableWitnessGroupMemberAction.php	DeleteGlobalTableWitnessGroupMemberAction	29	ported	crates/dynamo-db/src/value_object/delete_global_table_witness_group_member_action.rs
+src/ValueObject/DeleteReplicationGroupMemberAction.php	DeleteReplicationGroupMemberAction	29	ported	crates/dynamo-db/src/value_object/delete_replication_group_member_action.rs
+src/ValueObject/DeleteRequest.php	DeleteRequest	36	ported	crates/dynamo-db/src/value_object/delete_request.rs
+src/ValueObject/DeleteVectorIndexAction.php	DeleteVectorIndexAction	29	ported	crates/dynamo-db/src/value_object/delete_vector_index_action.rs
+src/ValueObject/Endpoint.php	Endpoint	29	ported	crates/dynamo-db/src/value_object/endpoint.rs
 src/ValueObject/ExpectedAttributeValue.php	ExpectedAttributeValue	62	ported	crates/dynamo-db/src/value_object.rs
 src/ValueObject/GlobalSecondaryIndex.php	GlobalSecondaryIndex	77	ported	crates/dynamo-db/src/value_object.rs
-src/ValueObject/GlobalSecondaryIndexDescription.php	GlobalSecondaryIndexDescription	78	pending	
-src/ValueObject/GlobalSecondaryIndexUpdate.php	GlobalSecondaryIndexUpdate	43	pending	
-src/ValueObject/GlobalSecondaryIndexWarmThroughputDescription.php	GlobalSecondaryIndexWarmThroughputDescription	30	pending	
-src/ValueObject/GlobalTableWitnessDescription.php	GlobalTableWitnessDescription	24	pending	
-src/ValueObject/GlobalTableWitnessGroupUpdate.php	GlobalTableWitnessGroupUpdate	34	pending	
+src/ValueObject/GlobalSecondaryIndexDescription.php	GlobalSecondaryIndexDescription	78	ported	crates/dynamo-db/src/value_object/global_secondary_index_description.rs
+src/ValueObject/GlobalSecondaryIndexUpdate.php	GlobalSecondaryIndexUpdate	43	ported	crates/dynamo-db/src/value_object/global_secondary_index_update.rs
+src/ValueObject/GlobalSecondaryIndexWarmThroughputDescription.php	GlobalSecondaryIndexWarmThroughputDescription	30	ported	crates/dynamo-db/src/value_object/global_secondary_index_warm_throughput_description.rs
+src/ValueObject/GlobalTableWitnessDescription.php	GlobalTableWitnessDescription	24	ported	crates/dynamo-db/src/value_object/global_table_witness_description.rs
+src/ValueObject/GlobalTableWitnessGroupUpdate.php	GlobalTableWitnessGroupUpdate	34	ported	crates/dynamo-db/src/value_object/global_table_witness_group_update.rs
 src/ValueObject/ItemCollectionMetrics.php	ItemCollectionMetrics	23	ported	crates/dynamo-db/src/value_object.rs
 src/ValueObject/KeySchemaElement.php	KeySchemaElement	41	ported	crates/dynamo-db/src/value_object.rs
-src/ValueObject/KeysAndAttributes.php	KeysAndAttributes	89	pending	
+src/ValueObject/KeysAndAttributes.php	KeysAndAttributes	89	ported	crates/dynamo-db/src/value_object/keys_and_attributes.rs
 src/ValueObject/LocalSecondaryIndex.php	LocalSecondaryIndex	50	ported	crates/dynamo-db/src/value_object.rs
-src/ValueObject/LocalSecondaryIndexDescription.php	LocalSecondaryIndexDescription	47	pending	
+src/ValueObject/LocalSecondaryIndexDescription.php	LocalSecondaryIndexDescription	47	ported	crates/dynamo-db/src/value_object/local_secondary_index_description.rs
 src/ValueObject/OnDemandThroughput.php	OnDemandThroughput	34	ported	crates/dynamo-db/src/value_object.rs
-src/ValueObject/OnDemandThroughputOverride.php	OnDemandThroughputOverride	25	pending	
+src/ValueObject/OnDemandThroughputOverride.php	OnDemandThroughputOverride	25	ported	crates/dynamo-db/src/value_object/on_demand_throughput_override.rs
 src/ValueObject/Projection.php	Projection	44	ported	crates/dynamo-db/src/value_object.rs
 src/ValueObject/ProvisionedThroughput.php	ProvisionedThroughput	37	ported	crates/dynamo-db/src/value_object.rs
 src/ValueObject/ProvisionedThroughputDescription.php	ProvisionedThroughputDescription	41	ported	crates/dynamo-db/src/value_object.rs
-src/ValueObject/ProvisionedThroughputOverride.php	ProvisionedThroughputOverride	25	pending	
-src/ValueObject/Put.php	Put	98	pending	
-src/ValueObject/PutRequest.php	PutRequest	36	pending	
-src/ValueObject/ReplicaDescription.php	ReplicaDescription	91	pending	
-src/ValueObject/ReplicaGlobalSecondaryIndex.php	ReplicaGlobalSecondaryIndex	47	pending	
-src/ValueObject/ReplicaGlobalSecondaryIndexDescription.php	ReplicaGlobalSecondaryIndexDescription	35	pending	
-src/ValueObject/ReplicationGroupUpdate.php	ReplicationGroupUpdate	43	pending	
-src/ValueObject/RestoreSummary.php	RestoreSummary	40	pending	
-src/ValueObject/SSEDescription.php	SSEDescription	37	pending	
+src/ValueObject/ProvisionedThroughputOverride.php	ProvisionedThroughputOverride	25	ported	crates/dynamo-db/src/value_object/provisioned_throughput_override.rs
+src/ValueObject/Put.php	Put	98	ported	crates/dynamo-db/src/value_object/put.rs
+src/ValueObject/PutRequest.php	PutRequest	36	ported	crates/dynamo-db/src/value_object/put_request.rs
+src/ValueObject/ReplicaDescription.php	ReplicaDescription	91	ported	crates/dynamo-db/src/value_object/replica_description.rs
+src/ValueObject/ReplicaGlobalSecondaryIndex.php	ReplicaGlobalSecondaryIndex	47	ported	crates/dynamo-db/src/value_object/replica_global_secondary_index.rs
+src/ValueObject/ReplicaGlobalSecondaryIndexDescription.php	ReplicaGlobalSecondaryIndexDescription	35	ported	crates/dynamo-db/src/value_object/replica_global_secondary_index_description.rs
+src/ValueObject/ReplicationGroupUpdate.php	ReplicationGroupUpdate	43	ported	crates/dynamo-db/src/value_object/replication_group_update.rs
+src/ValueObject/RestoreSummary.php	RestoreSummary	40	ported	crates/dynamo-db/src/value_object/restore_summary.rs
+src/ValueObject/SSEDescription.php	SSEDescription	37	ported	crates/dynamo-db/src/value_object/sse_description.rs
 src/ValueObject/SSESpecification.php	SSESpecification	48	ported	crates/dynamo-db/src/value_object.rs
-src/ValueObject/SearchSchemaElement.php	SearchSchemaElement	41	pending	
+src/ValueObject/SearchSchemaElement.php	SearchSchemaElement	41	ported	crates/dynamo-db/src/value_object/search_schema_element.rs
 src/ValueObject/StreamSpecification.php	StreamSpecification	42	ported	crates/dynamo-db/src/value_object.rs
-src/ValueObject/TableClassSummary.php	TableClassSummary	24	pending	
-src/ValueObject/TableDescription.php	TableDescription	188	ported	crates/dynamo-db/src/value_object.rs
-src/ValueObject/TableWarmThroughputDescription.php	TableWarmThroughputDescription	30	pending	
+src/ValueObject/TableClassSummary.php	TableClassSummary	24	ported	crates/dynamo-db/src/value_object/table_class_summary.rs
+src/ValueObject/TableDescription.php	TableDescription	188	ported	crates/dynamo-db/src/value_object/table_description.rs
+src/ValueObject/TableWarmThroughputDescription.php	TableWarmThroughputDescription	30	ported	crates/dynamo-db/src/value_object/table_warm_throughput_description.rs
 src/ValueObject/Tag.php	Tag	37	ported	crates/dynamo-db/src/value_object.rs
-src/ValueObject/ThrottlingReason.php	ThrottlingReason	23	pending	
-src/ValueObject/TimeToLiveSpecification.php	TimeToLiveSpecification	37	pending	
-src/ValueObject/TransactWriteItem.php	TransactWriteItem	52	pending	
-src/ValueObject/Update.php	Update	106	pending	
-src/ValueObject/UpdateGlobalSecondaryIndexAction.php	UpdateGlobalSecondaryIndexAction	56	pending	
-src/ValueObject/UpdateReplicationGroupMemberAction.php	UpdateReplicationGroupMemberAction	83	pending	
-src/ValueObject/VectorAttributeDefinition.php	VectorAttributeDefinition	29	pending	
+src/ValueObject/ThrottlingReason.php	ThrottlingReason	23	ported	crates/dynamo-db/src/value_object/throttling_reason.rs
+src/ValueObject/TimeToLiveSpecification.php	TimeToLiveSpecification	37	ported	crates/dynamo-db/src/value_object/time_to_live_specification.rs
+src/ValueObject/TransactWriteItem.php	TransactWriteItem	52	ported	crates/dynamo-db/src/value_object/transact_write_item.rs
+src/ValueObject/Update.php	Update	106	ported	crates/dynamo-db/src/value_object/update.rs
+src/ValueObject/UpdateGlobalSecondaryIndexAction.php	UpdateGlobalSecondaryIndexAction	56	ported	crates/dynamo-db/src/value_object/update_global_secondary_index_action.rs
+src/ValueObject/UpdateReplicationGroupMemberAction.php	UpdateReplicationGroupMemberAction	83	ported	crates/dynamo-db/src/value_object/update_replication_group_member_action.rs
+src/ValueObject/VectorAttributeDefinition.php	VectorAttributeDefinition	29	ported	crates/dynamo-db/src/value_object/vector_attribute_definition.rs
 src/ValueObject/VectorCapacity.php	VectorCapacity	23	ported	crates/dynamo-db/src/value_object.rs
-src/ValueObject/VectorIndex.php	VectorIndex	79	pending	
-src/ValueObject/VectorIndexDescription.php	VectorIndexDescription	79	pending	
-src/ValueObject/VectorIndexUpdate.php	VectorIndexUpdate	34	pending	
+src/ValueObject/VectorIndex.php	VectorIndex	79	ported	crates/dynamo-db/src/value_object/vector_index.rs
+src/ValueObject/VectorIndexDescription.php	VectorIndexDescription	79	ported	crates/dynamo-db/src/value_object/vector_index_description.rs
+src/ValueObject/VectorIndexUpdate.php	VectorIndexUpdate	34	ported	crates/dynamo-db/src/value_object/vector_index_update.rs
 src/ValueObject/WarmThroughput.php	WarmThroughput	34	ported	crates/dynamo-db/src/value_object.rs
-src/ValueObject/WriteRequest.php	WriteRequest	34	pending	
+src/ValueObject/WriteRequest.php	WriteRequest	34	ported	crates/dynamo-db/src/value_object/write_request.rs

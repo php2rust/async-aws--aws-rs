@@ -71,10 +71,7 @@ fn testBatchGetItem() {
     result.base().resolve(None).unwrap();
     assert_eq!(
         result.get_unprocessed_keys().unwrap(),
-        [] as [(
-            std::string::String,
-            php2rs_async_aws_dynamo_db::value_object::KeysAndAttributes
-        ); 0]
+        [] as [(String, KeysAndAttributes); 0]
     );
     let responses = result.get_responses().unwrap();
     let thread_result = entry(&responses, &table.name);

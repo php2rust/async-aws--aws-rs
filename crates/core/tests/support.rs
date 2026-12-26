@@ -6,6 +6,7 @@
 use std::sync::{Mutex, MutexGuard};
 
 use php2rs_async_aws_core::Shared;
+use php2rs_async_aws_core::endpoint_discovery::EndpointInterface;
 use php2rs_async_aws_core::response::Response;
 use php2rs_async_aws_core::test::SimpleMockedResponse;
 use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
@@ -65,4 +66,22 @@ static SERVER: Mutex<()> = Mutex::new(());
 /// Serializes the tests that read or change `$_SERVER`.
 pub fn server_lock() -> MutexGuard<'static, ()> {
     SERVER.lock().unwrap()
+}
+
+/// `getEndpoint($address, $ttl)`: an endpoint of a service.
+struct Endpoint(&'static str, i64);
+
+impl EndpointInterface for Endpoint {
+    fn get_address(&self) -> &str {
+        self.0
+    }
+
+    fn get_cache_period_in_minutes(&self) -> i64 {
+        self.1
+    }
+}
+
+/// A boxed [`Endpoint`].
+pub fn endpoint(address: &'static str, minutes: i64) -> Box<dyn EndpointInterface> {
+    Box::new(Endpoint(address, minutes))
 }
