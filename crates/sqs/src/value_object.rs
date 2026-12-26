@@ -2,7 +2,24 @@
 //!
 //! Upstream: async-aws/sqs src/ValueObject/Message.php src/ValueObject/MessageAttributeValue.php src/ValueObject/MessageSystemAttributeValue.php
 
-use php_value::{Key, PhpArray, Value, base64};
+mod batch_result_error_entry;
+mod change_message_visibility_batch_request_entry;
+mod change_message_visibility_batch_result_entry;
+mod delete_message_batch_request_entry;
+mod delete_message_batch_result_entry;
+mod list_message_move_tasks_result_entry;
+mod send_message_batch_request_entry;
+mod send_message_batch_result_entry;
+
+pub use batch_result_error_entry::BatchResultErrorEntry;
+pub use change_message_visibility_batch_request_entry::ChangeMessageVisibilityBatchRequestEntry;
+pub use change_message_visibility_batch_result_entry::ChangeMessageVisibilityBatchResultEntry;
+pub use delete_message_batch_request_entry::DeleteMessageBatchRequestEntry;
+pub use delete_message_batch_result_entry::DeleteMessageBatchResultEntry;
+pub use list_message_move_tasks_result_entry::ListMessageMoveTasksResultEntry;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value, base64};
+pub use send_message_batch_request_entry::SendMessageBatchRequestEntry;
+pub use send_message_batch_result_entry::SendMessageBatchResultEntry;
 
 /// `MessageAttributeValue`: a typed message attribute (`String`,
 /// `Number`, `Binary` or a custom type), with a string or binary value.

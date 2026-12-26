@@ -1,7 +1,7 @@
 //! Upstream: async-aws/core tests/Unit/AwsError/XmlAwsErrorFactoryTest.php
 
-use async_aws_core::aws_error::{AwsErrorFactoryInterface as _, XmlAwsErrorFactory};
-use php_value::PhpArray;
+use php2rs_async_aws_core::aws_error::{AwsErrorFactoryInterface as _, XmlAwsErrorFactory};
+use php2rs_compatibility_tools::value::PhpArray;
 
 #[test]
 fn testCreateFromContent() {

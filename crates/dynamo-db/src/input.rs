@@ -1,14 +1,39 @@
 //! The inputs of the ported `DynamoDB` operations. Each builds an
 //! `application/x-amz-json-1.0` request whose `X-Amz-Target` names the
-//! operation. `CreateTableInput` does not port `VectorIndexes`.
+//! operation.
 //!
 //! Upstream: async-aws/dynamo-db src/Input/CreateTableInput.php src/Input/DeleteItemInput.php src/Input/DescribeTableInput.php src/Input/GetItemInput.php src/Input/PutItemInput.php
 
-use async_aws_core::exception::{Error, Result};
-use async_aws_core::input::Input;
-use async_aws_core::request::{Request, json_rpc_request};
-use php_value::object::StdClass;
-use php_value::{Key, PhpArray, Value};
+mod batch_get_item_input;
+mod batch_write_item_input;
+mod delete_table_input;
+mod describe_endpoints_request;
+mod execute_statement_input;
+mod list_tables_input;
+mod query_input;
+mod scan_input;
+mod transact_write_items_input;
+mod update_item_input;
+mod update_table_input;
+mod update_time_to_live_input;
+
+pub use batch_get_item_input::BatchGetItemInput;
+pub use batch_write_item_input::BatchWriteItemInput;
+pub use delete_table_input::DeleteTableInput;
+pub use describe_endpoints_request::DescribeEndpointsRequest;
+pub use execute_statement_input::ExecuteStatementInput;
+pub use list_tables_input::ListTablesInput;
+use php2rs_async_aws_core::exception::{Error, Result};
+use php2rs_async_aws_core::input::Input;
+use php2rs_async_aws_core::request::{Request, json_rpc_request};
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
+pub use query_input::QueryInput;
+pub use scan_input::ScanInput;
+pub use transact_write_items_input::TransactWriteItemsInput;
+pub use update_item_input::UpdateItemInput;
+pub use update_table_input::UpdateTableInput;
+pub use update_time_to_live_input::UpdateTimeToLiveInput;
 
 use crate::enums::{
     billing_mode, conditional_operator, global_table_settings_replication_mode,
@@ -18,8 +43,8 @@ use crate::enums::{
 use crate::value_object::{
     AttributeDefinition, AttributeMap, ExpectedAttributeValue, GlobalSecondaryIndex,
     KeySchemaElement, LocalSecondaryIndex, OnDemandThroughput, ProvisionedThroughput,
-    SseSpecification, StreamSpecification, Tag, WarmThroughput, attribute_map_body, body_list,
-    check_enum, string_list, string_map_body,
+    SseSpecification, StreamSpecification, Tag, VectorIndex, WarmThroughput, attribute_map_body,
+    body_list, check_enum, string_list, string_map_body,
 };
 
 /// The `X-Amz-Target` prefix of the `DynamoDB` operations.
@@ -111,11 +136,17 @@ pub struct CreateTableInput {
     pub global_table_source_arn: Option<String>,
     /// `GlobalTableSettingsReplicationMode`.
     pub global_table_settings_replication_mode: Option<String>,
+    /// `VectorIndexes`.
+    pub vector_indexes: Option<Vec<VectorIndex>>,
 }
 
 impl CreateTableInput {
     const CLASS: &'static str = "AsyncAws\\DynamoDb\\Input\\CreateTableInput";
 
+    #[expect(
+        clippy::too_many_lines,
+        reason = "one entry per field, in the order of the PHP method"
+    )]
     fn request_body(&self) -> Result<PhpArray> {
         let mut payload = PhpArray::new();
         if let Some(values) = &self.attribute_definitions {
@@ -216,6 +247,12 @@ impl CreateTableInput {
             Self::CLASS,
             "GlobalTableSettingsReplicationMode",
         )?;
+        if let Some(values) = &self.vector_indexes {
+            payload.insert(
+                Key::from("VectorIndexes"),
+                body_list(values, VectorIndex::request_body)?,
+            );
+        }
         Ok(payload)
     }
 }

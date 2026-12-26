@@ -1,8 +1,8 @@
 //! Upstream: async-aws/core tests/HttpClient/AwsRetryStrategyTest.php
 
-use async_aws_core::Shared;
-use async_aws_core::http_client::{AwsRetryStrategy, DEFAULT_RETRY_STATUS_CODES};
-use php_value::Value;
+use php2rs_async_aws_core::Shared;
+use php2rs_async_aws_core::http_client::{AwsRetryStrategy, DEFAULT_RETRY_STATUS_CODES};
+use php2rs_compatibility_tools::value::Value;
 use rstest::rstest;
 use symfony_http_client::contracts::HttpClientInterface;
 use symfony_http_client::mock_http_client::{MockHttpClient, ResponseFactory};

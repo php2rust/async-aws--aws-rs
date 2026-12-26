@@ -1,9 +1,9 @@
 //! Upstream: async-aws/sns tests/Unit/Input/PublishInputTest.php
 
-use async_aws_core::input::Input as _;
-use async_aws_core::test::test_case::assert_request_equals_http_request;
-use async_aws_sns::input::PublishInput;
-use async_aws_sns::value_object::MessageAttributeValue;
+use php2rs_async_aws_core::input::Input as _;
+use php2rs_async_aws_core::test::test_case::assert_request_equals_http_request;
+use php2rs_async_aws_sns::input::PublishInput;
+use php2rs_async_aws_sns::value_object::MessageAttributeValue;
 
 #[test]
 fn testRequest() {

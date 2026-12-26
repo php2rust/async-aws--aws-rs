@@ -5,8 +5,8 @@
 
 use std::net::IpAddr;
 
-use php_value::{PhpArray, Value, string, url};
-use psr_log::{ContextValue, NullLogger};
+use php2rs_compatibility_tools::value::{PhpArray, Value, string, url};
+use php2rs_php_fig_log::{ContextValue, NullLogger};
 
 use super::{
     CredentialProvider, Credentials, exception_context, metadata_credentials, token_file_content,

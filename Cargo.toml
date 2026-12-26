@@ -1,20 +1,20 @@
 [workspace]
-members = ["crates/*"]
+members = ["crates/*", "old-names/async-aws-core", "old-names/async-aws-sqs", "old-names/async-aws-ses", "old-names/async-aws-sns", "old-names/async-aws-dynamo-db"]
 resolver = "3"
 
 [workspace.dependencies]
 # PHP behaviour crates from php2rust/compatibility-tools. The php2rust
 # repositories name each other by `branch = "main"`, so a build has one copy
 # of each crate; Cargo.lock records the commits.
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
-php-date = { package = "php2rust-date", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
-php-dom = { package = "php2rust-dom", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
-# psr/log (php2rust/php-fig--log-rs).
-psr-log = { git = "https://github.com/php2rust/php-fig--log-rs", branch = "main" }
-# symfony/http-client (php2rust/symfony--symfony-rs at the merge of its
-# PR 677). symfony-rs, which uses these crates, patches this source to its
+php2rs-compatibility-tools = { version = "0.1.0", git = "https://github.com/php2rust/compatibility-tools", branch = "main", features = ["value", "date", "dom", "hash"] }
+# psr/cache and psr/log (php2rust/php-fig--cache-rs, php2rust/php-fig--log-rs).
+php2rs-php-fig-cache = { version = "0.1.0", git = "https://github.com/php2rust/php-fig--cache-rs", branch = "main" }
+php2rs-php-fig-log = { version = "0.1.0", git = "https://github.com/php2rust/php-fig--log-rs", branch = "main" }
+# symfony/http-client and symfony/cache-contracts
+# (php2rust/symfony--symfony-rs). symfony-rs, which uses these crates, patches this source to its
 # own path, so both sides share one copy of the client types.
-async-aws-core = { path = "crates/core" }
+php2rs-async-aws-core = { version = "0.1.0", path = "crates/core" }
+symfony-cache-contracts = { git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-http-client = { git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 
 # Lints for every member (`[lints] workspace = true`), the same rule set as

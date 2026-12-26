@@ -1,7 +1,7 @@
 //! Upstream: async-aws/sns tests/Unit/Result/PublishResponseTest.php
 
-use async_aws_core::result::MockableResult as _;
-use async_aws_sns::result::PublishResponse;
+use php2rs_async_aws_core::result::MockableResult as _;
+use php2rs_async_aws_sns::result::PublishResponse;
 
 use crate::support::response;
 

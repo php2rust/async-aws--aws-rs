@@ -1,38 +1,38 @@
 # async-aws/sns at b9bfac35b1d4e8c9e668e08119381fafd8785a82: upstream test	method	status	rust test
-tests/Integration/SnsClientTest.php	SnsClientTest::testCreatePlatformEndpoint	pending	
-tests/Integration/SnsClientTest.php	SnsClientTest::testCreateTopic	pending	
-tests/Integration/SnsClientTest.php	SnsClientTest::testDeleteEndpoint	pending	
-tests/Integration/SnsClientTest.php	SnsClientTest::testDeleteTopic	pending	
-tests/Integration/SnsClientTest.php	SnsClientTest::testListSubscriptionsByTopic	pending	
-tests/Integration/SnsClientTest.php	SnsClientTest::testListTopics	pending	
-tests/Integration/SnsClientTest.php	SnsClientTest::testPublish	pending	
-tests/Integration/SnsClientTest.php	SnsClientTest::testPublishBatch	pending	
-tests/Integration/SnsClientTest.php	SnsClientTest::testSubscribe	pending	
-tests/Integration/SnsClientTest.php	SnsClientTest::testUnsubscribe	pending	
-tests/Unit/Input/CreatePlatformEndpointInputTest.php	CreatePlatformEndpointInputTest::testRequest	pending	
-tests/Unit/Input/CreateTopicInputTest.php	CreateTopicInputTest::testRequest	pending	
-tests/Unit/Input/DeleteEndpointInputTest.php	DeleteEndpointInputTest::testRequest	pending	
-tests/Unit/Input/DeleteTopicInputTest.php	DeleteTopicInputTest::testRequest	pending	
-tests/Unit/Input/ListSubscriptionsByTopicInputTest.php	ListSubscriptionsByTopicInputTest::testRequest	pending	
-tests/Unit/Input/ListTopicsInputTest.php	ListTopicsInputTest::testRequest	pending	
-tests/Unit/Input/PublishBatchInputTest.php	PublishBatchInputTest::testRequest	pending	
+tests/Integration/SnsClientTest.php	SnsClientTest::testCreatePlatformEndpoint	n/a: upstream marks it incomplete: it needs a platform application	
+tests/Integration/SnsClientTest.php	SnsClientTest::testCreateTopic	ported	crates/sns/tests/integration/sns_client_test.rs::testCreateTopic
+tests/Integration/SnsClientTest.php	SnsClientTest::testDeleteEndpoint	n/a: upstream marks it incomplete: it needs an endpoint	
+tests/Integration/SnsClientTest.php	SnsClientTest::testDeleteTopic	ported	crates/sns/tests/integration/sns_client_test.rs::testDeleteTopic
+tests/Integration/SnsClientTest.php	SnsClientTest::testListSubscriptionsByTopic	ported	crates/sns/tests/integration/sns_client_test.rs::testListSubscriptionsByTopic
+tests/Integration/SnsClientTest.php	SnsClientTest::testListTopics	ported	crates/sns/tests/integration/sns_client_test.rs::testListTopics
+tests/Integration/SnsClientTest.php	SnsClientTest::testPublish	ported	crates/sns/tests/integration/sns_client_test.rs::testPublish
+tests/Integration/SnsClientTest.php	SnsClientTest::testPublishBatch	ported	crates/sns/tests/integration/sns_client_test.rs::testPublishBatch
+tests/Integration/SnsClientTest.php	SnsClientTest::testSubscribe	ported	crates/sns/tests/integration/sns_client_test.rs::testSubscribe
+tests/Integration/SnsClientTest.php	SnsClientTest::testUnsubscribe	ported	crates/sns/tests/integration/sns_client_test.rs::testUnsubscribe
+tests/Unit/Input/CreatePlatformEndpointInputTest.php	CreatePlatformEndpointInputTest::testRequest	ported	crates/sns/tests/unit/input/create_platform_endpoint_input_test.rs::testRequest
+tests/Unit/Input/CreateTopicInputTest.php	CreateTopicInputTest::testRequest	ported	crates/sns/tests/unit/input/create_topic_input_test.rs::testRequest
+tests/Unit/Input/DeleteEndpointInputTest.php	DeleteEndpointInputTest::testRequest	ported	crates/sns/tests/unit/input/delete_endpoint_input_test.rs::testRequest
+tests/Unit/Input/DeleteTopicInputTest.php	DeleteTopicInputTest::testRequest	ported	crates/sns/tests/unit/input/delete_topic_input_test.rs::testRequest
+tests/Unit/Input/ListSubscriptionsByTopicInputTest.php	ListSubscriptionsByTopicInputTest::testRequest	ported	crates/sns/tests/unit/input/list_subscriptions_by_topic_input_test.rs::testRequest
+tests/Unit/Input/ListTopicsInputTest.php	ListTopicsInputTest::testRequest	ported	crates/sns/tests/unit/input/list_topics_input_test.rs::testRequest
+tests/Unit/Input/PublishBatchInputTest.php	PublishBatchInputTest::testRequest	ported	crates/sns/tests/unit/input/publish_batch_input_test.rs::testRequest
 tests/Unit/Input/PublishInputTest.php	PublishInputTest::testRequest	ported	crates/sns/tests/unit/input/publish_input_test.rs::testRequest
-tests/Unit/Input/SubscribeInputTest.php	SubscribeInputTest::testRequest	pending	
-tests/Unit/Input/UnsubscribeInputTest.php	UnsubscribeInputTest::testRequest	pending	
-tests/Unit/Result/CreateEndpointResponseTest.php	CreateEndpointResponseTest::testCreateEndpointResponse	pending	
-tests/Unit/Result/CreateTopicResponseTest.php	CreateTopicResponseTest::testCreateTopicResponse	pending	
-tests/Unit/Result/ListSubscriptionsByTopicResponseTest.php	ListSubscriptionsByTopicResponseTest::testListSubscriptionsByTopicResponse	pending	
-tests/Unit/Result/ListTopicsResponseTest.php	ListTopicsResponseTest::testListTopicsResponse	pending	
-tests/Unit/Result/PublishBatchResponseTest.php	PublishBatchResponseTest::testPublishBatchResponse	pending	
+tests/Unit/Input/SubscribeInputTest.php	SubscribeInputTest::testRequest	ported	crates/sns/tests/unit/input/subscribe_input_test.rs::testRequest
+tests/Unit/Input/UnsubscribeInputTest.php	UnsubscribeInputTest::testRequest	ported	crates/sns/tests/unit/input/unsubscribe_input_test.rs::testRequest
+tests/Unit/Result/CreateEndpointResponseTest.php	CreateEndpointResponseTest::testCreateEndpointResponse	ported	crates/sns/tests/unit/result/create_endpoint_response_test.rs::testCreateEndpointResponse
+tests/Unit/Result/CreateTopicResponseTest.php	CreateTopicResponseTest::testCreateTopicResponse	ported	crates/sns/tests/unit/result/create_topic_response_test.rs::testCreateTopicResponse
+tests/Unit/Result/ListSubscriptionsByTopicResponseTest.php	ListSubscriptionsByTopicResponseTest::testListSubscriptionsByTopicResponse	ported	crates/sns/tests/unit/result/list_subscriptions_by_topic_response_test.rs::testListSubscriptionsByTopicResponse
+tests/Unit/Result/ListTopicsResponseTest.php	ListTopicsResponseTest::testListTopicsResponse	ported	crates/sns/tests/unit/result/list_topics_response_test.rs::testListTopicsResponse
+tests/Unit/Result/PublishBatchResponseTest.php	PublishBatchResponseTest::testPublishBatchResponse	ported	crates/sns/tests/unit/result/publish_batch_response_test.rs::testPublishBatchResponse
 tests/Unit/Result/PublishResponseTest.php	PublishResponseTest::testPublishResponse	ported	crates/sns/tests/unit/result/publish_response_test.rs::testPublishResponse
-tests/Unit/Result/SubscribeResponseTest.php	SubscribeResponseTest::testSubscribeResponse	pending	
-tests/Unit/SnsClientTest.php	SnsClientTest::testCreatePlatformEndpoint	pending	
-tests/Unit/SnsClientTest.php	SnsClientTest::testCreateTopic	pending	
-tests/Unit/SnsClientTest.php	SnsClientTest::testDeleteEndpoint	pending	
-tests/Unit/SnsClientTest.php	SnsClientTest::testDeleteTopic	pending	
-tests/Unit/SnsClientTest.php	SnsClientTest::testListSubscriptionsByTopic	pending	
-tests/Unit/SnsClientTest.php	SnsClientTest::testListTopics	pending	
+tests/Unit/Result/SubscribeResponseTest.php	SubscribeResponseTest::testSubscribeResponse	ported	crates/sns/tests/unit/result/subscribe_response_test.rs::testSubscribeResponse
+tests/Unit/SnsClientTest.php	SnsClientTest::testCreatePlatformEndpoint	ported	crates/sns/tests/unit/sns_client_test.rs::testCreatePlatformEndpoint
+tests/Unit/SnsClientTest.php	SnsClientTest::testCreateTopic	ported	crates/sns/tests/unit/sns_client_test.rs::testCreateTopic
+tests/Unit/SnsClientTest.php	SnsClientTest::testDeleteEndpoint	ported	crates/sns/tests/unit/sns_client_test.rs::testDeleteEndpoint
+tests/Unit/SnsClientTest.php	SnsClientTest::testDeleteTopic	ported	crates/sns/tests/unit/sns_client_test.rs::testDeleteTopic
+tests/Unit/SnsClientTest.php	SnsClientTest::testListSubscriptionsByTopic	ported	crates/sns/tests/unit/sns_client_test.rs::testListSubscriptionsByTopic
+tests/Unit/SnsClientTest.php	SnsClientTest::testListTopics	ported	crates/sns/tests/unit/sns_client_test.rs::testListTopics
 tests/Unit/SnsClientTest.php	SnsClientTest::testPublish	ported	crates/sns/tests/unit/sns_client_test.rs::testPublish
-tests/Unit/SnsClientTest.php	SnsClientTest::testPublishBatch	pending	
-tests/Unit/SnsClientTest.php	SnsClientTest::testSubscribe	pending	
-tests/Unit/SnsClientTest.php	SnsClientTest::testUnsubscribe	pending	
+tests/Unit/SnsClientTest.php	SnsClientTest::testPublishBatch	ported	crates/sns/tests/unit/sns_client_test.rs::testPublishBatch
+tests/Unit/SnsClientTest.php	SnsClientTest::testSubscribe	ported	crates/sns/tests/unit/sns_client_test.rs::testSubscribe
+tests/Unit/SnsClientTest.php	SnsClientTest::testUnsubscribe	ported	crates/sns/tests/unit/sns_client_test.rs::testUnsubscribe

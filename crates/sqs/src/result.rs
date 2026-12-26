@@ -3,42 +3,41 @@
 //!
 //! Upstream: async-aws/sqs src/Result/CreateQueueResult.php src/Result/GetQueueAttributesResult.php src/Result/GetQueueUrlResult.php src/Result/ReceiveMessageResult.php src/Result/SendMessageResult.php src/Result/QueueExistsWaiter.php
 
+mod cancel_message_move_task_result;
+mod change_message_visibility_batch_result;
+mod delete_message_batch_result;
+mod list_dead_letter_source_queues_result;
+mod list_message_move_tasks_result;
+mod list_queues_result;
+mod read;
+mod send_message_batch_result;
+mod start_message_move_task_result;
+
 use std::ops::Deref;
 
-use async_aws_core::exception::{HttpException, Result};
-use async_aws_core::php;
-use async_aws_core::response::Response;
-use async_aws_core::result::{LazyResult, MockableResult, ResultBase};
-use async_aws_core::waiter::{Waiter, WaiterDefinition, WaiterState};
-use php_value::{PhpArray, base64};
+pub use cancel_message_move_task_result::{CancelMessageMoveTaskData, CancelMessageMoveTaskResult};
+pub use change_message_visibility_batch_result::{
+    ChangeMessageVisibilityBatchData, ChangeMessageVisibilityBatchResult,
+};
+pub use delete_message_batch_result::{DeleteMessageBatchData, DeleteMessageBatchResult};
+pub use list_dead_letter_source_queues_result::{
+    ListDeadLetterSourceQueuesData, ListDeadLetterSourceQueuesResult,
+};
+pub use list_message_move_tasks_result::{ListMessageMoveTasksData, ListMessageMoveTasksResult};
+pub use list_queues_result::{ListQueuesData, ListQueuesResult};
+use php2rs_async_aws_core::exception::{HttpException, Result};
+use php2rs_async_aws_core::response::Response;
+use php2rs_async_aws_core::result::LazyResult;
+use php2rs_async_aws_core::waiter::{Waiter, WaiterDefinition, WaiterState};
+use php2rs_async_aws_core::{php, result_type};
+use php2rs_compatibility_tools::value::{PhpArray, base64};
+pub use send_message_batch_result::{SendMessageBatchData, SendMessageBatchResult};
+pub use start_message_move_task_result::{StartMessageMoveTaskData, StartMessageMoveTaskResult};
 
 use crate::enums::{message_system_attribute_name, queue_attribute_name};
 use crate::input::GetQueueUrlRequest;
 use crate::sqs_client::SqsClient;
 use crate::value_object::{Message, MessageAttributeValue};
-
-/// Implements the `Result` part and `MockableResult` of a result struct.
-macro_rules! result_type {
-    ($result:ident, $data:ident, $class:literal) => {
-        impl $result {
-            /// The `Result` part.
-            #[must_use]
-            pub const fn base(&self) -> &ResultBase {
-                self.0.base()
-            }
-        }
-
-        impl MockableResult for $result {
-            type Data = $data;
-
-            const CLASS: &'static str = $class;
-
-            fn from_lazy(lazy: LazyResult<$data>) -> Self {
-                Self(lazy)
-            }
-        }
-    };
-}
 
 /// `$data[$key]` as an array, or an empty one (`empty($data[$key]) ? []`).
 fn array_field(data: &PhpArray, key: &str) -> PhpArray {

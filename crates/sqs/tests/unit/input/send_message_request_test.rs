@@ -1,10 +1,10 @@
 //! Upstream: async-aws/sqs tests/Unit/Input/SendMessageRequestTest.php
 
-use async_aws_core::input::Input as _;
-use async_aws_core::test::test_case::assert_request_equals_http_request;
-use async_aws_sqs::enums::message_system_attribute_name_for_sends;
-use async_aws_sqs::input::SendMessageRequest;
-use async_aws_sqs::value_object::{MessageAttributeValue, MessageSystemAttributeValue};
+use php2rs_async_aws_core::input::Input as _;
+use php2rs_async_aws_core::test::test_case::assert_request_equals_http_request;
+use php2rs_async_aws_sqs::enums::message_system_attribute_name_for_sends;
+use php2rs_async_aws_sqs::input::SendMessageRequest;
+use php2rs_async_aws_sqs::value_object::{MessageAttributeValue, MessageSystemAttributeValue};
 
 #[test]
 fn testRequest() {

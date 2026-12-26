@@ -7,7 +7,8 @@
 
 use std::collections::BTreeMap;
 
-use php_value::{PhpArray, Value, json, url};
+use php2rs_compatibility_tools::value;
+use php2rs_compatibility_tools::value::{PhpArray, Value, json, url};
 
 use crate::request::{Request, build_http_query};
 
@@ -76,7 +77,7 @@ fn canonical_json(text: &str) -> Option<Value> {
         match value {
             Value::Array(array) => {
                 let is_list = array.keys().enumerate().all(|(index, key)| {
-                    *key == php_value::Key::Int(i64::try_from(index).unwrap_or(-1))
+                    *key == value::Key::Int(i64::try_from(index).unwrap_or(-1))
                 });
                 let mut entries: Vec<_> = array
                     .iter()
@@ -141,7 +142,9 @@ pub fn assert_request_equals_http_request(expected: &str, actual: &Request) {
         .collect();
     assert_eq!(expected_headers, actual_headers, "The headers differ.");
 
-    let actual_body = String::from_utf8_lossy(&actual.get_body().stringify()).into_owned();
+    let content = actual.get_body().stringify();
+    assert!(content.is_ok(), "The body cannot be read.");
+    let actual_body = String::from_utf8_lossy(&content.unwrap_or_default()).into_owned();
     match expected_headers.get("content-type").map(String::as_str) {
         Some("application/x-www-form-urlencoded") => {
             assert_http_form_equals_http_form(body.trim(), &actual_body);

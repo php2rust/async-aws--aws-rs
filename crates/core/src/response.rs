@@ -13,13 +13,15 @@
 use std::sync::{Mutex, MutexGuard};
 use std::{fmt, result};
 
-use php_value::{PhpArray, PhpString, Value, json, ops};
-use psr_log::{ContextValue, LogLevel, NullLogger};
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Value, json, ops};
+use php2rs_php_fig_log::{ContextValue, LogLevel, NullLogger};
 use symfony_http_client::contracts::Response as HttpResponse;
 use symfony_http_client::{Exception as HttpClientException, Kind};
 
 use crate::aws_error::{AwsErrorFactoryInterface, ChainAwsErrorFactory};
+use crate::endpoint_discovery::EndpointCache;
 use crate::exception::{Error, HttpException, HttpExceptionClass, HttpKind, Previous, Result};
+use crate::stream::ResponseBodyStream;
 use crate::{Shared, SharedHttpClient, SharedLogger, credentials, php};
 
 /// What resolving the response decided.
@@ -45,6 +47,8 @@ struct State {
     aws_error_factory: Shared<dyn AwsErrorFactoryInterface>,
     debug: bool,
     exception_mapping: Vec<(&'static str, HttpExceptionClass)>,
+    /// `$endpointCache`, and the endpoint of `$request`.
+    endpoint: Option<(Shared<Mutex<EndpointCache>>, String)>,
 }
 
 impl State {
@@ -71,6 +75,15 @@ impl State {
                 return;
             }
         };
+        if let Some(aws_error) = &aws_error
+            && let Some((cache, endpoint)) = &self.endpoint
+            && (status == 400 || aws_error.get_code() == Some("InvalidEndpointException"))
+            && let Ok(mut cache) = cache.lock()
+            && let Err(error) = cache.remove_endpoint(endpoint)
+        {
+            self.resolve_result = Resolve::Failed(error);
+            return;
+        }
         let mapped = |key: &str| {
             self.exception_mapping
                 .iter()
@@ -242,8 +255,8 @@ impl fmt::Debug for Response {
 
 impl Response {
     /// `new Response($response, $httpClient, $logger, $awsErrorFactory,
-    /// $endpointCache, $request, $debug, $exceptionMapping)`, without the
-    /// endpoint cache of the services that discover their endpoints.
+    /// $endpointCache, $request, $debug, $exceptionMapping)`. The endpoint
+    /// cache comes with [`forget_endpoint_on_error`](Self::forget_endpoint_on_error).
     #[must_use]
     pub fn new(
         response: HttpResponse,
@@ -265,7 +278,19 @@ impl Response {
                 .unwrap_or_else(|| Shared::new(ChainAwsErrorFactory::default())),
             debug,
             exception_mapping,
+            endpoint: None,
         })
+    }
+
+    /// `$endpointCache` and `$request`: when the service refuses the
+    /// request, the cache forgets the request's endpoint.
+    pub(crate) fn forget_endpoint_on_error(
+        &self,
+        cache: Shared<Mutex<EndpointCache>>,
+        endpoint: String,
+    ) -> Result<()> {
+        self.state()?.endpoint = Some((cache, endpoint));
+        Ok(())
     }
 
     /// A response already resolved as a success, with its body downloaded:
@@ -283,6 +308,7 @@ impl Response {
             aws_error_factory: Shared::new(ChainAwsErrorFactory::default()),
             debug: false,
             exception_mapping: Vec::new(),
+            endpoint: None,
         })
     }
 
@@ -477,6 +503,28 @@ impl Response {
         });
         state.body_downloaded = true;
         array
+    }
+
+    /// `toStream()`: the body while it arrives, after `resolve()`.
+    ///
+    /// # Errors
+    ///
+    /// The error of the response, or a `RuntimeException` when
+    /// [`wait`](Self::wait) already reads the body.
+    pub fn to_stream(&self) -> Result<ResponseBodyStream> {
+        let mut state = self.state()?;
+        state.resolve(None)?;
+        if state.stream_started {
+            return Err(Error::runtime(
+                "Can not create a ResultStream because the body started being downloaded. The body was started to be downloaded in Response::wait()",
+            ));
+        }
+        let stream = state
+            .http_client
+            .stream(vec![state.http_response.clone()], None);
+        state.body_downloaded = true;
+        drop(state);
+        Ok(ResponseBodyStream::new(stream))
     }
 
     /// `getStatusCode()`.

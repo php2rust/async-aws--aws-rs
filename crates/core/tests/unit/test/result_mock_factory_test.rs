@@ -4,11 +4,11 @@
 //! not compile in Rust: the data is the result's own struct, and only
 //! results implement `MockableResult`.
 
-use async_aws_core::exception::{HttpKind, Result};
-use async_aws_core::result::{LazyResult, MockableResult, ResultBase};
-use async_aws_core::sts::{AssumeRoleData, AssumeRoleResponse};
-use async_aws_core::test::ResultMockFactory;
-use php_value::Value;
+use php2rs_async_aws_core::exception::{HttpKind, Result};
+use php2rs_async_aws_core::result::{LazyResult, MockableResult, ResultBase};
+use php2rs_async_aws_core::sts::{AssumeRoleData, AssumeRoleResponse};
+use php2rs_async_aws_core::test::ResultMockFactory;
+use php2rs_compatibility_tools::value::Value;
 
 /// tests/Resources/ExampleResponse.php: a result with a property of each
 /// type.

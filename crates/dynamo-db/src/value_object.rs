@@ -1,17 +1,112 @@
-//! The `DynamoDB` value objects the ported operations send and read.
+//! The `DynamoDB` value objects.
 //!
 //! The required fields of a PHP value object (its constructor throws
 //! `Missing required field "X".`) are plain fields here, so that a value
-//! cannot be built without them. `TableDescription` keeps only the table
-//! fields; the index, replica, restore, encryption, archival, warm
-//! throughput and vector index descriptions are not ported.
+//! cannot be built without them.
 //!
-//! Upstream: async-aws/dynamo-db src/ValueObject/AttributeDefinition.php src/ValueObject/AttributeValue.php src/ValueObject/BillingModeSummary.php src/ValueObject/Capacity.php src/ValueObject/ConsumedCapacity.php src/ValueObject/ExpectedAttributeValue.php src/ValueObject/GlobalSecondaryIndex.php src/ValueObject/ItemCollectionMetrics.php src/ValueObject/KeySchemaElement.php src/ValueObject/LocalSecondaryIndex.php src/ValueObject/OnDemandThroughput.php src/ValueObject/Projection.php src/ValueObject/ProvisionedThroughput.php src/ValueObject/ProvisionedThroughputDescription.php src/ValueObject/SSESpecification.php src/ValueObject/StreamSpecification.php src/ValueObject/TableDescription.php src/ValueObject/Tag.php src/ValueObject/VectorCapacity.php src/ValueObject/WarmThroughput.php
+//! Upstream: async-aws/dynamo-db src/ValueObject/AttributeDefinition.php src/ValueObject/AttributeValue.php src/ValueObject/BillingModeSummary.php src/ValueObject/Capacity.php src/ValueObject/ConsumedCapacity.php src/ValueObject/ExpectedAttributeValue.php src/ValueObject/GlobalSecondaryIndex.php src/ValueObject/ItemCollectionMetrics.php src/ValueObject/KeySchemaElement.php src/ValueObject/LocalSecondaryIndex.php src/ValueObject/OnDemandThroughput.php src/ValueObject/Projection.php src/ValueObject/ProvisionedThroughput.php src/ValueObject/ProvisionedThroughputDescription.php src/ValueObject/SSESpecification.php src/ValueObject/StreamSpecification.php src/ValueObject/Tag.php src/ValueObject/VectorCapacity.php src/ValueObject/WarmThroughput.php
 
-use async_aws_core::exception::{Error, Result};
-use php_date::DateTimeImmutable;
-use php_value::object::StdClass;
-use php_value::{Key, PhpArray, Value, base64};
+mod archival_summary;
+mod attribute_value_update;
+mod cancellation_reason;
+mod condition;
+mod condition_check;
+mod create_global_secondary_index_action;
+mod create_global_table_witness_group_member_action;
+mod create_replication_group_member_action;
+mod create_vector_index_action;
+mod delete;
+mod delete_global_secondary_index_action;
+mod delete_global_table_witness_group_member_action;
+mod delete_replication_group_member_action;
+mod delete_request;
+mod delete_vector_index_action;
+mod endpoint;
+mod global_secondary_index_description;
+mod global_secondary_index_update;
+mod global_secondary_index_warm_throughput_description;
+mod global_table_witness_description;
+mod global_table_witness_group_update;
+mod keys_and_attributes;
+mod local_secondary_index_description;
+mod on_demand_throughput_override;
+mod provisioned_throughput_override;
+mod put;
+mod put_request;
+mod replica_description;
+mod replica_global_secondary_index;
+mod replica_global_secondary_index_description;
+mod replication_group_update;
+mod restore_summary;
+mod search_schema_element;
+mod sse_description;
+mod table_class_summary;
+mod table_description;
+mod table_warm_throughput_description;
+mod throttling_reason;
+mod time_to_live_specification;
+mod transact_write_item;
+mod update;
+mod update_global_secondary_index_action;
+mod update_replication_group_member_action;
+mod vector_attribute_definition;
+mod vector_index;
+mod vector_index_description;
+mod vector_index_update;
+mod write_request;
+
+pub use archival_summary::ArchivalSummary;
+pub use attribute_value_update::AttributeValueUpdate;
+pub use cancellation_reason::CancellationReason;
+pub use condition::Condition;
+pub use condition_check::ConditionCheck;
+pub use create_global_secondary_index_action::CreateGlobalSecondaryIndexAction;
+pub use create_global_table_witness_group_member_action::CreateGlobalTableWitnessGroupMemberAction;
+pub use create_replication_group_member_action::CreateReplicationGroupMemberAction;
+pub use create_vector_index_action::CreateVectorIndexAction;
+pub use delete::Delete;
+pub use delete_global_secondary_index_action::DeleteGlobalSecondaryIndexAction;
+pub use delete_global_table_witness_group_member_action::DeleteGlobalTableWitnessGroupMemberAction;
+pub use delete_replication_group_member_action::DeleteReplicationGroupMemberAction;
+pub use delete_request::DeleteRequest;
+pub use delete_vector_index_action::DeleteVectorIndexAction;
+pub use endpoint::Endpoint;
+pub use global_secondary_index_description::GlobalSecondaryIndexDescription;
+pub use global_secondary_index_update::GlobalSecondaryIndexUpdate;
+pub use global_secondary_index_warm_throughput_description::GlobalSecondaryIndexWarmThroughputDescription;
+pub use global_table_witness_description::GlobalTableWitnessDescription;
+pub use global_table_witness_group_update::GlobalTableWitnessGroupUpdate;
+pub use keys_and_attributes::KeysAndAttributes;
+pub use local_secondary_index_description::LocalSecondaryIndexDescription;
+pub use on_demand_throughput_override::OnDemandThroughputOverride;
+use php2rs_async_aws_core::exception::{Error, Result};
+use php2rs_compatibility_tools::date::DateTimeImmutable;
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value, base64};
+pub use provisioned_throughput_override::ProvisionedThroughputOverride;
+pub use put::Put;
+pub use put_request::PutRequest;
+pub use replica_description::ReplicaDescription;
+pub use replica_global_secondary_index::ReplicaGlobalSecondaryIndex;
+pub use replica_global_secondary_index_description::ReplicaGlobalSecondaryIndexDescription;
+pub use replication_group_update::ReplicationGroupUpdate;
+pub use restore_summary::RestoreSummary;
+pub use search_schema_element::SearchSchemaElement;
+pub use sse_description::SseDescription;
+pub use table_class_summary::TableClassSummary;
+pub use table_description::TableDescription;
+pub use table_warm_throughput_description::TableWarmThroughputDescription;
+pub use throttling_reason::ThrottlingReason;
+pub use time_to_live_specification::TimeToLiveSpecification;
+pub use transact_write_item::TransactWriteItem;
+pub use update::Update;
+pub use update_global_secondary_index_action::UpdateGlobalSecondaryIndexAction;
+pub use update_replication_group_member_action::UpdateReplicationGroupMemberAction;
+pub use vector_attribute_definition::VectorAttributeDefinition;
+pub use vector_index::VectorIndex;
+pub use vector_index_description::VectorIndexDescription;
+pub use vector_index_update::VectorIndexUpdate;
+pub use write_request::WriteRequest;
 
 use crate::enums::{
     comparison_operator, key_type, projection_type, scalar_attribute_type, sse_type,
@@ -383,6 +478,18 @@ impl Projection {
         }
         Ok(payload)
     }
+
+    /// `getNonKeyAttributes()`.
+    #[must_use]
+    pub fn get_non_key_attributes(&self) -> &[String] {
+        self.non_key_attributes.as_deref().unwrap_or_default()
+    }
+
+    /// `getProjectionType()`.
+    #[must_use]
+    pub fn get_projection_type(&self) -> Option<&str> {
+        self.projection_type.as_deref()
+    }
 }
 
 /// `LocalSecondaryIndex`.
@@ -413,6 +520,24 @@ impl LocalSecondaryIndex {
             Value::Array(self.projection.request_body()?),
         );
         Ok(payload)
+    }
+
+    /// `getIndexName()`.
+    #[must_use]
+    pub fn get_index_name(&self) -> &str {
+        &self.index_name
+    }
+
+    /// `getKeySchema()`.
+    #[must_use]
+    pub fn get_key_schema(&self) -> &[KeySchemaElement] {
+        &self.key_schema
+    }
+
+    /// `getProjection()`.
+    #[must_use]
+    pub const fn get_projection(&self) -> &Projection {
+        &self.projection
     }
 }
 
@@ -468,6 +593,42 @@ impl GlobalSecondaryIndex {
             );
         }
         Ok(payload)
+    }
+
+    /// `getIndexName()`.
+    #[must_use]
+    pub fn get_index_name(&self) -> &str {
+        &self.index_name
+    }
+
+    /// `getKeySchema()`.
+    #[must_use]
+    pub fn get_key_schema(&self) -> &[KeySchemaElement] {
+        &self.key_schema
+    }
+
+    /// `getOnDemandThroughput()`.
+    #[must_use]
+    pub const fn get_on_demand_throughput(&self) -> Option<&OnDemandThroughput> {
+        self.on_demand_throughput.as_ref()
+    }
+
+    /// `getProjection()`.
+    #[must_use]
+    pub const fn get_projection(&self) -> &Projection {
+        &self.projection
+    }
+
+    /// `getProvisionedThroughput()`.
+    #[must_use]
+    pub const fn get_provisioned_throughput(&self) -> Option<&ProvisionedThroughput> {
+        self.provisioned_throughput.as_ref()
+    }
+
+    /// `getWarmThroughput()`.
+    #[must_use]
+    pub const fn get_warm_throughput(&self) -> Option<&WarmThroughput> {
+        self.warm_throughput.as_ref()
     }
 }
 
@@ -531,6 +692,18 @@ impl OnDemandThroughput {
         }
         payload
     }
+
+    /// `getMaxReadRequestUnits()`.
+    #[must_use]
+    pub const fn get_max_read_request_units(&self) -> Option<i64> {
+        self.max_read_request_units
+    }
+
+    /// `getMaxWriteRequestUnits()`.
+    #[must_use]
+    pub const fn get_max_write_request_units(&self) -> Option<i64> {
+        self.max_write_request_units
+    }
 }
 
 /// `WarmThroughput`.
@@ -554,6 +727,18 @@ impl WarmThroughput {
             payload.insert(Key::from("WriteUnitsPerSecond"), Value::Int(value));
         }
         payload
+    }
+
+    /// `getReadUnitsPerSecond()`.
+    #[must_use]
+    pub const fn get_read_units_per_second(&self) -> Option<i64> {
+        self.read_units_per_second
+    }
+
+    /// `getWriteUnitsPerSecond()`.
+    #[must_use]
+    pub const fn get_write_units_per_second(&self) -> Option<i64> {
+        self.write_units_per_second
     }
 }
 
@@ -584,6 +769,18 @@ impl StreamSpecification {
             payload.insert(Key::from("StreamViewType"), Value::from(value.as_str()));
         }
         Ok(payload)
+    }
+
+    /// `getStreamEnabled()`.
+    #[must_use]
+    pub const fn get_stream_enabled(&self) -> bool {
+        self.stream_enabled
+    }
+
+    /// `getStreamViewType()`.
+    #[must_use]
+    pub fn get_stream_view_type(&self) -> Option<&str> {
+        self.stream_view_type.as_deref()
     }
 }
 
@@ -616,6 +813,24 @@ impl SseSpecification {
         }
         Ok(payload)
     }
+
+    /// `getEnabled()`.
+    #[must_use]
+    pub const fn get_enabled(&self) -> Option<bool> {
+        self.enabled
+    }
+
+    /// `getKMSMasterKeyId()`.
+    #[must_use]
+    pub fn get_kms_master_key_id(&self) -> Option<&str> {
+        self.kms_master_key_id.as_deref()
+    }
+
+    /// `getSSEType()`.
+    #[must_use]
+    pub fn get_sse_type(&self) -> Option<&str> {
+        self.sse_type.as_deref()
+    }
 }
 
 /// `Tag`.
@@ -635,6 +850,18 @@ impl Tag {
         payload.insert(Key::from("Key"), Value::from(self.key.as_str()));
         payload.insert(Key::from("Value"), Value::from(self.value.as_str()));
         payload
+    }
+
+    /// `getKey()`.
+    #[must_use]
+    pub fn get_key(&self) -> &str {
+        &self.key
+    }
+
+    /// `getValue()`.
+    #[must_use]
+    pub fn get_value(&self) -> &str {
+        &self.value
     }
 }
 
@@ -685,6 +912,30 @@ impl ExpectedAttributeValue {
         }
         Ok(payload)
     }
+
+    /// `getAttributeValueList()`.
+    #[must_use]
+    pub fn get_attribute_value_list(&self) -> &[AttributeValue] {
+        self.attribute_value_list.as_deref().unwrap_or_default()
+    }
+
+    /// `getComparisonOperator()`.
+    #[must_use]
+    pub fn get_comparison_operator(&self) -> Option<&str> {
+        self.comparison_operator.as_deref()
+    }
+
+    /// `getExists()`.
+    #[must_use]
+    pub const fn get_exists(&self) -> Option<bool> {
+        self.exists
+    }
+
+    /// `getValue()`.
+    #[must_use]
+    pub const fn get_value(&self) -> Option<&AttributeValue> {
+        self.value.as_ref()
+    }
 }
 
 /// `Capacity`.
@@ -702,6 +953,26 @@ pub struct Capacity {
     pub capacity_units: Option<f64>,
 }
 
+impl Capacity {
+    /// `getCapacityUnits()`.
+    #[must_use]
+    pub const fn get_capacity_units(&self) -> Option<f64> {
+        self.capacity_units
+    }
+
+    /// `getReadCapacityUnits()`.
+    #[must_use]
+    pub const fn get_read_capacity_units(&self) -> Option<f64> {
+        self.read_capacity_units
+    }
+
+    /// `getWriteCapacityUnits()`.
+    #[must_use]
+    pub const fn get_write_capacity_units(&self) -> Option<f64> {
+        self.write_capacity_units
+    }
+}
+
 /// `VectorCapacity`.
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub struct VectorCapacity {
@@ -709,6 +980,20 @@ pub struct VectorCapacity {
     pub vector_search_request_bytes: Option<f64>,
     /// `VectorWriteRequestBytes`.
     pub vector_write_request_bytes: Option<f64>,
+}
+
+impl VectorCapacity {
+    /// `getVectorSearchRequestBytes()`.
+    #[must_use]
+    pub const fn get_vector_search_request_bytes(&self) -> Option<f64> {
+        self.vector_search_request_bytes
+    }
+
+    /// `getVectorWriteRequestBytes()`.
+    #[must_use]
+    pub const fn get_vector_write_request_bytes(&self) -> Option<f64> {
+        self.vector_write_request_bytes
+    }
 }
 
 /// `ConsumedCapacity`.
@@ -744,6 +1029,42 @@ impl ConsumedCapacity {
     pub fn get_table_name(&self) -> Option<&str> {
         self.table_name.as_deref()
     }
+
+    /// `getGlobalSecondaryIndexes()`.
+    #[must_use]
+    pub fn get_global_secondary_indexes(&self) -> &[(String, Capacity)] {
+        self.global_secondary_indexes.as_deref().unwrap_or_default()
+    }
+
+    /// `getLocalSecondaryIndexes()`.
+    #[must_use]
+    pub fn get_local_secondary_indexes(&self) -> &[(String, Capacity)] {
+        self.local_secondary_indexes.as_deref().unwrap_or_default()
+    }
+
+    /// `getReadCapacityUnits()`.
+    #[must_use]
+    pub const fn get_read_capacity_units(&self) -> Option<f64> {
+        self.read_capacity_units
+    }
+
+    /// `getTable()`.
+    #[must_use]
+    pub const fn get_table(&self) -> Option<&Capacity> {
+        self.table.as_ref()
+    }
+
+    /// `getVectorIndexes()`.
+    #[must_use]
+    pub fn get_vector_indexes(&self) -> &[(String, VectorCapacity)] {
+        self.vector_indexes.as_deref().unwrap_or_default()
+    }
+
+    /// `getWriteCapacityUnits()`.
+    #[must_use]
+    pub const fn get_write_capacity_units(&self) -> Option<f64> {
+        self.write_capacity_units
+    }
 }
 
 /// `ItemCollectionMetrics`.
@@ -753,6 +1074,20 @@ pub struct ItemCollectionMetrics {
     pub item_collection_key: Option<AttributeMap>,
     /// `SizeEstimateRangeGB`.
     pub size_estimate_range_gb: Option<Vec<f64>>,
+}
+
+impl ItemCollectionMetrics {
+    /// `getItemCollectionKey()`.
+    #[must_use]
+    pub fn get_item_collection_key(&self) -> &[(String, AttributeValue)] {
+        self.item_collection_key.as_deref().unwrap_or_default()
+    }
+
+    /// `getSizeEstimateRangeGB()`.
+    #[must_use]
+    pub fn get_size_estimate_range_gb(&self) -> &[f64] {
+        self.size_estimate_range_gb.as_deref().unwrap_or_default()
+    }
 }
 
 /// `ProvisionedThroughputDescription`.
@@ -770,6 +1105,38 @@ pub struct ProvisionedThroughputDescription {
     pub write_capacity_units: Option<i64>,
 }
 
+impl ProvisionedThroughputDescription {
+    /// `getLastDecreaseDateTime()`.
+    #[must_use]
+    pub const fn get_last_decrease_date_time(&self) -> Option<&DateTimeImmutable> {
+        self.last_decrease_date_time.as_ref()
+    }
+
+    /// `getLastIncreaseDateTime()`.
+    #[must_use]
+    pub const fn get_last_increase_date_time(&self) -> Option<&DateTimeImmutable> {
+        self.last_increase_date_time.as_ref()
+    }
+
+    /// `getNumberOfDecreasesToday()`.
+    #[must_use]
+    pub const fn get_number_of_decreases_today(&self) -> Option<i64> {
+        self.number_of_decreases_today
+    }
+
+    /// `getReadCapacityUnits()`.
+    #[must_use]
+    pub const fn get_read_capacity_units(&self) -> Option<i64> {
+        self.read_capacity_units
+    }
+
+    /// `getWriteCapacityUnits()`.
+    #[must_use]
+    pub const fn get_write_capacity_units(&self) -> Option<i64> {
+        self.write_capacity_units
+    }
+}
+
 /// `BillingModeSummary`.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct BillingModeSummary {
@@ -779,78 +1146,16 @@ pub struct BillingModeSummary {
     pub last_update_to_pay_per_request_date_time: Option<DateTimeImmutable>,
 }
 
-/// `TableDescription`: the table fields (see the module documentation for
-/// what is not ported).
-#[derive(Debug, Clone, Default, PartialEq)]
-pub struct TableDescription {
-    /// `AttributeDefinitions`.
-    pub attribute_definitions: Option<Vec<AttributeDefinition>>,
-    /// `TableName`.
-    pub table_name: Option<String>,
-    /// `KeySchema`.
-    pub key_schema: Option<Vec<KeySchemaElement>>,
-    /// `TableStatus`: a `TableStatus`.
-    pub table_status: Option<String>,
-    /// `CreationDateTime`.
-    pub creation_date_time: Option<DateTimeImmutable>,
-    /// `ProvisionedThroughput`.
-    pub provisioned_throughput: Option<ProvisionedThroughputDescription>,
-    /// `TableSizeBytes`.
-    pub table_size_bytes: Option<i64>,
-    /// `ItemCount`.
-    pub item_count: Option<i64>,
-    /// `TableArn`.
-    pub table_arn: Option<String>,
-    /// `TableId`.
-    pub table_id: Option<String>,
-    /// `BillingModeSummary`.
-    pub billing_mode_summary: Option<BillingModeSummary>,
-    /// `StreamSpecification`.
-    pub stream_specification: Option<StreamSpecification>,
-    /// `LatestStreamLabel`.
-    pub latest_stream_label: Option<String>,
-    /// `LatestStreamArn`.
-    pub latest_stream_arn: Option<String>,
-    /// `GlobalTableVersion`.
-    pub global_table_version: Option<String>,
-    /// `GlobalTableSettingsReplicationMode`.
-    pub global_table_settings_replication_mode: Option<String>,
-    /// `DeletionProtectionEnabled`.
-    pub deletion_protection_enabled: Option<bool>,
-    /// `OnDemandThroughput`.
-    pub on_demand_throughput: Option<OnDemandThroughput>,
-    /// `MultiRegionConsistency`.
-    pub multi_region_consistency: Option<String>,
-}
-
-impl TableDescription {
-    /// `getAttributeDefinitions()`.
+impl BillingModeSummary {
+    /// `getBillingMode()`.
     #[must_use]
-    pub fn get_attribute_definitions(&self) -> &[AttributeDefinition] {
-        self.attribute_definitions.as_deref().unwrap_or_default()
+    pub fn get_billing_mode(&self) -> Option<&str> {
+        self.billing_mode.as_deref()
     }
 
-    /// `getCreationDateTime()`.
+    /// `getLastUpdateToPayPerRequestDateTime()`.
     #[must_use]
-    pub const fn get_creation_date_time(&self) -> Option<&DateTimeImmutable> {
-        self.creation_date_time.as_ref()
-    }
-
-    /// `getKeySchema()`.
-    #[must_use]
-    pub fn get_key_schema(&self) -> &[KeySchemaElement] {
-        self.key_schema.as_deref().unwrap_or_default()
-    }
-
-    /// `getTableName()`.
-    #[must_use]
-    pub fn get_table_name(&self) -> Option<&str> {
-        self.table_name.as_deref()
-    }
-
-    /// `getTableStatus()`.
-    #[must_use]
-    pub fn get_table_status(&self) -> Option<&str> {
-        self.table_status.as_deref()
+    pub const fn get_last_update_to_pay_per_request_date_time(&self) -> Option<&DateTimeImmutable> {
+        self.last_update_to_pay_per_request_date_time.as_ref()
     }
 }

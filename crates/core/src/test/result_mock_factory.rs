@@ -8,8 +8,8 @@
 //!
 //! Upstream: async-aws/core src/Test/ResultMockFactory.php
 
-use php_value::{Key, PhpArray, Value, json};
-use psr_log::NullLogger;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value, json};
+use php2rs_php_fig_log::NullLogger;
 use symfony_http_client::contracts::HttpClientInterface as _;
 use symfony_http_client::mock_http_client::{MockHttpClient, ResponseFactory};
 

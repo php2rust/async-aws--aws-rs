@@ -72,6 +72,7 @@ impl ResultBase {
 pub struct LazyResult<D> {
     base: ResultBase,
     data: OnceLock<D>,
+    mocked: bool,
 }
 
 impl<D> LazyResult<D> {
@@ -81,6 +82,7 @@ impl<D> LazyResult<D> {
         Self {
             base: ResultBase::new(response),
             data: OnceLock::new(),
+            mocked: false,
         }
     }
 
@@ -92,6 +94,7 @@ impl<D> LazyResult<D> {
         Self {
             base: ResultBase::new(response),
             data: lock,
+            mocked: true,
         }
     }
 
@@ -99,6 +102,12 @@ impl<D> LazyResult<D> {
     #[must_use]
     pub const fn base(&self) -> &ResultBase {
         &self.base
+    }
+
+    /// Whether [`Self::with_data`] made the result.
+    #[must_use]
+    pub const fn is_mocked(&self) -> bool {
+        self.mocked
     }
 
     /// `initialize()`: resolves the response and populates the data once.
@@ -138,4 +147,29 @@ impl MockableResult for ResultBase {
     fn from_lazy(lazy: LazyResult<()>) -> Self {
         lazy.base
     }
+}
+
+/// Implements the `Result` part and `MockableResult` of the result
+/// `struct $result(LazyResult<$data>)`.
+#[macro_export]
+macro_rules! result_type {
+    ($result:ident, $data:ty, $class:literal) => {
+        impl $result {
+            /// The `Result` part.
+            #[must_use]
+            pub const fn base(&self) -> &$crate::result::ResultBase {
+                self.0.base()
+            }
+        }
+
+        impl $crate::result::MockableResult for $result {
+            type Data = $data;
+
+            const CLASS: &'static str = $class;
+
+            fn from_lazy(lazy: $crate::result::LazyResult<$data>) -> Self {
+                Self(lazy)
+            }
+        }
+    };
 }

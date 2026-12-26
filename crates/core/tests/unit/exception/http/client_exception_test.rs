@@ -1,8 +1,8 @@
 //! Upstream: async-aws/core tests/Unit/Exception/Http/ClientExceptionTest.php
 
-use async_aws_core::aws_error::AwsError;
-use async_aws_core::exception::{HttpException, HttpExceptionClass, HttpKind};
-use async_aws_core::test::SimpleMockedResponse;
+use php2rs_async_aws_core::aws_error::AwsError;
+use php2rs_async_aws_core::exception::{HttpException, HttpExceptionClass, HttpKind};
+use php2rs_async_aws_core::test::SimpleMockedResponse;
 
 #[test]
 fn testException() {

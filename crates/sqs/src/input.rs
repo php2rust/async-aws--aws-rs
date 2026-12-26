@@ -4,11 +4,32 @@
 //!
 //! Upstream: async-aws/sqs src/Input/ChangeMessageVisibilityRequest.php src/Input/CreateQueueRequest.php src/Input/DeleteMessageRequest.php src/Input/GetQueueAttributesRequest.php src/Input/GetQueueUrlRequest.php src/Input/PurgeQueueRequest.php src/Input/ReceiveMessageRequest.php src/Input/SendMessageRequest.php
 
-use async_aws_core::exception::{Error, Result};
-use async_aws_core::input::Input;
-use async_aws_core::request::{Request, json_rpc_request};
-use php_value::object::StdClass;
-use php_value::{Key, PhpArray, Value};
+mod add_permission_request;
+mod cancel_message_move_task_request;
+mod change_message_visibility_batch_request;
+mod delete_message_batch_request;
+mod delete_queue_request;
+mod list_dead_letter_source_queues_request;
+mod list_message_move_tasks_request;
+mod list_queues_request;
+mod send_message_batch_request;
+mod start_message_move_task_request;
+
+pub use add_permission_request::AddPermissionRequest;
+pub use cancel_message_move_task_request::CancelMessageMoveTaskRequest;
+pub use change_message_visibility_batch_request::ChangeMessageVisibilityBatchRequest;
+pub use delete_message_batch_request::DeleteMessageBatchRequest;
+pub use delete_queue_request::DeleteQueueRequest;
+pub use list_dead_letter_source_queues_request::ListDeadLetterSourceQueuesRequest;
+pub use list_message_move_tasks_request::ListMessageMoveTasksRequest;
+pub use list_queues_request::ListQueuesRequest;
+use php2rs_async_aws_core::exception::{Error, Result};
+use php2rs_async_aws_core::input::Input;
+use php2rs_async_aws_core::request::{Request, json_rpc_request};
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
+pub use send_message_batch_request::SendMessageBatchRequest;
+pub use start_message_move_task_request::StartMessageMoveTaskRequest;
 
 use crate::enums::{
     message_system_attribute_name, message_system_attribute_name_for_sends, queue_attribute_name,

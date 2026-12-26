@@ -1,11 +1,18 @@
 //! Upstream: async-aws/core tests/Unit/AbstractApiTest.php
 
-use async_aws_core::abstract_api::{AbstractApi, ApiDefinition, EndpointMetadata};
-use async_aws_core::configuration::{Configuration, DEFAULT_REGION};
-use async_aws_core::exception::Result;
-use php_value::PhpArray;
+use php2rs_async_aws_core::abstract_api::{
+    AbstractApi, ApiDefinition, EndpointMetadata, Endpoints,
+};
+use php2rs_async_aws_core::configuration::{Configuration, DEFAULT_REGION};
+use php2rs_async_aws_core::exception::Result;
+use php2rs_async_aws_core::request::Request;
+use php2rs_async_aws_core::request_context::RequestContext;
+use php2rs_async_aws_core::{Shared, stream};
+use php2rs_compatibility_tools::value::PhpArray;
+use symfony_http_client::mock_http_client::{MockHttpClient, ResponseFactory, Returned};
+use symfony_http_client::response::mock_response::MockResponse;
 
-use crate::support::{assoc, s};
+use crate::support::{assoc, endpoint, s};
 
 /// `DummyApi`'s overrides.
 struct DummyApi;
@@ -27,6 +34,13 @@ impl ApiDefinition for DummyApi {
             sign_service: "foobar".to_owned(),
             sign_versions: vec!["v4".to_owned()],
         })
+    }
+
+    fn discover_endpoints(&self, _api: &AbstractApi, _region: Option<&str>) -> Result<Endpoints> {
+        Ok(vec![endpoint(
+            "https://foobar.discovered.amazonaws.com",
+            3600,
+        )])
     }
 }
 
@@ -72,4 +86,38 @@ fn testGetEndpointRegion() {
         "https://foobar.eu-central-1.amazonaws.com/some/path",
         endpoint
     );
+}
+
+#[test]
+fn testDiscoveredEndpoint() {
+    let http_client = Shared::new(MockHttpClient::new(
+        ResponseFactory::callback(|method, url, _options| {
+            assert_eq!("GET", method);
+            assert_eq!(b"https://foobar.discovered.amazonaws.com/foo", url);
+            Ok(Returned::from(MockResponse::new("", PhpArray::new())))
+        }),
+        None,
+    ));
+    let configuration = assoc([
+        ("region", s("eu-west-1")),
+        ("accessKeyId", s("key")),
+        ("accessKeySecret", s("secret")),
+    ]);
+    let api = AbstractApi::new(
+        Configuration::create(&configuration).unwrap(),
+        None,
+        Some(http_client.clone()),
+        None,
+        Box::new(DummyApi),
+    )
+    .unwrap();
+
+    let request = Request::new("GET", "/foo", vec![], vec![], stream::create(None), "");
+    let context = RequestContext {
+        requires_endpoint_discovery: true,
+        ..RequestContext::default()
+    };
+    let response = api.get_response(request, Some(context)).unwrap();
+    response.cancel().unwrap();
+    assert_eq!(1, http_client.get_requests_count());
 }

@@ -1,8 +1,8 @@
 //! Upstream: async-aws/dynamo-db tests/Unit/Result/GetItemOutputTest.php
 
-use async_aws_core::result::MockableResult as _;
-use async_aws_dynamo_db::result::GetItemOutput;
-use async_aws_dynamo_db::value_object::attribute;
+use php2rs_async_aws_core::result::MockableResult as _;
+use php2rs_async_aws_dynamo_db::result::GetItemOutput;
+use php2rs_async_aws_dynamo_db::value_object::attribute;
 
 use crate::support::response;
 

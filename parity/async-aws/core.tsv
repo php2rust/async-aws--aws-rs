@@ -1,17 +1,17 @@
 # async-aws/core at dc0c26832e44db34466dd68d450293d573e732d1: upstream test	method	status	rust test
 tests/HttpClient/AwsRetryStrategyTest.php	AwsRetryStrategyTest::testShouldRetry	ported	crates/core/tests/http_client/aws_retry_strategy_test.rs::testShouldRetry
-tests/Integration/ClientTest.php	ClientTest::testStreamToStream	pending	
-tests/Integration/StsClientTest.php	StsClientTest::testAssumeRole	pending	
-tests/Integration/StsClientTest.php	StsClientTest::testAssumeRoleWithWebIdentity	pending	
-tests/Integration/StsClientTest.php	StsClientTest::testCustomEndpointSignature	pending	
-tests/Integration/StsClientTest.php	StsClientTest::testGetCallerIdentity	pending	
-tests/Integration/StsClientTest.php	StsClientTest::testNonAwsRegion	pending	
-tests/Integration/StsClientTest.php	StsClientTest::testNonAwsRegionWithCustomEndpoint	pending	
-tests/Integration/WaiterTest.php	WaiterTest::testWaiterException	pending	
-tests/Integration/WaiterTest.php	WaiterTest::testWaiterThrowOnRetry	pending	
-tests/Integration/WaiterTest.php	WaiterTest::testWaiterThrowOnWait	pending	
-tests/Integration/WaiterTest.php	WaiterTest::testWaiterThrowOnce	pending	
-tests/Unit/AbstractApiTest.php	AbstractApiTest::testDiscoveredEndpoint	pending	
+tests/Integration/ClientTest.php	ClientTest::testStreamToStream	n/a: it needs the S3 client, a package that has no port	
+tests/Integration/StsClientTest.php	StsClientTest::testAssumeRole	ported	crates/core/tests/integration/sts_client_test.rs::testAssumeRole
+tests/Integration/StsClientTest.php	StsClientTest::testAssumeRoleWithWebIdentity	ported	crates/core/tests/integration/sts_client_test.rs::testAssumeRoleWithWebIdentity
+tests/Integration/StsClientTest.php	StsClientTest::testCustomEndpointSignature	ported	crates/core/tests/integration/sts_client_test.rs::testCustomEndpointSignature
+tests/Integration/StsClientTest.php	StsClientTest::testGetCallerIdentity	ported	crates/core/tests/integration/sts_client_test.rs::testGetCallerIdentity
+tests/Integration/StsClientTest.php	StsClientTest::testNonAwsRegion	ported	crates/core/tests/integration/sts_client_test.rs::testNonAwsRegion
+tests/Integration/StsClientTest.php	StsClientTest::testNonAwsRegionWithCustomEndpoint	ported	crates/core/tests/integration/sts_client_test.rs::testNonAwsRegionWithCustomEndpoint
+tests/Integration/WaiterTest.php	WaiterTest::testWaiterException	ported	crates/core/tests/integration/waiter_test.rs::testWaiterException
+tests/Integration/WaiterTest.php	WaiterTest::testWaiterThrowOnRetry	ported	crates/core/tests/integration/waiter_test.rs::testWaiterThrowOnRetry
+tests/Integration/WaiterTest.php	WaiterTest::testWaiterThrowOnWait	ported	crates/core/tests/integration/waiter_test.rs::testWaiterThrowOnWait
+tests/Integration/WaiterTest.php	WaiterTest::testWaiterThrowOnce	ported	crates/core/tests/integration/waiter_test.rs::testWaiterThrowOnce
+tests/Unit/AbstractApiTest.php	AbstractApiTest::testDiscoveredEndpoint	ported	crates/core/tests/unit/abstract_api_test.rs::testDiscoveredEndpoint
 tests/Unit/AbstractApiTest.php	AbstractApiTest::testGetEndpointRegion	ported	crates/core/tests/unit/abstract_api_test.rs::testGetEndpointRegion
 tests/Unit/AwsError/ChainAwsErrorFactoryTest.php	ChainAwsErrorFactoryTest::testCloudFormationXmlError	ported	crates/core/tests/unit/aws_error/chain_aws_error_factory_test.rs::testCloudFormationXmlError
 tests/Unit/AwsError/ChainAwsErrorFactoryTest.php	ChainAwsErrorFactoryTest::testDynamoDbError	ported	crates/core/tests/unit/aws_error/chain_aws_error_factory_test.rs::testDynamoDbError
@@ -30,7 +30,7 @@ tests/Unit/ConfigurationTest.php	ConfigurationTest::testIsDefaultWhenPassingNull
 tests/Unit/ConfigurationTest.php	ConfigurationTest::testRegionFromIniFiles	ported	crates/core/tests/unit/configuration_test.rs::testRegionFromIniFiles
 tests/Unit/Credentials/DateFromResultTest.php	DateFromResultTest::testWithNoDate	ported	crates/core/tests/unit/credentials/date_from_result_test.rs::testWithNoDate
 tests/Unit/Credentials/DateFromResultTest.php	DateFromResultTest::testWithValidDate	ported	crates/core/tests/unit/credentials/date_from_result_test.rs::testWithValidDate
-tests/Unit/EndpointDiscovery/EndpointCacheTest.php	EndpointCacheTest::testAddEndpoints	pending	
+tests/Unit/EndpointDiscovery/EndpointCacheTest.php	EndpointCacheTest::testAddEndpoints	ported	crates/core/tests/unit/endpoint_discovery/endpoint_cache_test.rs::testAddEndpoints
 tests/Unit/Exception/Http/ClientExceptionTest.php	ClientExceptionTest::testException	ported	crates/core/tests/unit/exception/http/client_exception_test.rs::testException
 tests/Unit/Input/AssumeRoleRequestTest.php	AssumeRoleRequestTest::testRequest	ported	crates/core/tests/unit/input/assume_role_request_test.rs::testRequest
 tests/Unit/Input/AssumeRoleWithWebIdentityRequestTest.php	AssumeRoleWithWebIdentityRequestTest::testRequest	ported	crates/core/tests/unit/input/assume_role_with_web_identity_request_test.rs::testRequest
@@ -52,23 +52,23 @@ tests/Unit/Signer/SignerV4Test.php	SignerV4Test::testSign	ported	crates/core/tes
 tests/Unit/Signer/SignerV4Test.php	SignerV4Test::testSignWithCustomMetadata	ported	crates/core/tests/unit/signer/signer_v4_test.rs::testSignWithCustomMetadata
 tests/Unit/Signer/SignerV4Test.php	SignerV4Test::testSignsRequests	ported	crates/core/tests/unit/signer/signer_v4_test.rs::testSignsRequests
 tests/Unit/Signer/SignerV4Test.php	SignerV4Test::testSignsRequestsWithArrayInQueryParams	ported	crates/core/tests/unit/signer/signer_v4_test.rs::testSignsRequestsWithArrayInQueryParams
-tests/Unit/Stream/CallableStreamTest.php	CallableStreamTest::testChunk	pending	
-tests/Unit/Stream/CallableStreamTest.php	CallableStreamTest::testLength	pending	
-tests/Unit/Stream/CallableStreamTest.php	CallableStreamTest::testStringify	pending	
-tests/Unit/Stream/FixedSizeStreamTest.php	FixedSizeStreamTest::testChunk	pending	
-tests/Unit/Stream/FixedSizeStreamTest.php	FixedSizeStreamTest::testDecoratingFixedSize	pending	
-tests/Unit/Stream/FixedSizeStreamTest.php	FixedSizeStreamTest::testLength	pending	
-tests/Unit/Stream/FixedSizeStreamTest.php	FixedSizeStreamTest::testStringify	pending	
-tests/Unit/Stream/IterableStreamTest.php	IterableStreamTest::testChunk	pending	
-tests/Unit/Stream/IterableStreamTest.php	IterableStreamTest::testLength	pending	
-tests/Unit/Stream/IterableStreamTest.php	IterableStreamTest::testStringify	pending	
-tests/Unit/Stream/ResourceStreamTest.php	ResourceStreamTest::testChunk	pending	
-tests/Unit/Stream/ResourceStreamTest.php	ResourceStreamTest::testLength	pending	
-tests/Unit/Stream/ResourceStreamTest.php	ResourceStreamTest::testStringify	pending	
-tests/Unit/Stream/RewindableStreamTest.php	RewindableStreamTest::testChunk	pending	
-tests/Unit/Stream/RewindableStreamTest.php	RewindableStreamTest::testLength	pending	
-tests/Unit/Stream/RewindableStreamTest.php	RewindableStreamTest::testNoRewind	pending	
-tests/Unit/Stream/RewindableStreamTest.php	RewindableStreamTest::testStringify	pending	
+tests/Unit/Stream/CallableStreamTest.php	CallableStreamTest::testChunk	ported	crates/core/tests/unit/stream/callable_stream_test.rs::testChunk
+tests/Unit/Stream/CallableStreamTest.php	CallableStreamTest::testLength	ported	crates/core/tests/unit/stream/callable_stream_test.rs::testLength
+tests/Unit/Stream/CallableStreamTest.php	CallableStreamTest::testStringify	ported	crates/core/tests/unit/stream/callable_stream_test.rs::testStringify
+tests/Unit/Stream/FixedSizeStreamTest.php	FixedSizeStreamTest::testChunk	ported	crates/core/tests/unit/stream/fixed_size_stream_test.rs::testChunk
+tests/Unit/Stream/FixedSizeStreamTest.php	FixedSizeStreamTest::testDecoratingFixedSize	ported	crates/core/tests/unit/stream/fixed_size_stream_test.rs::testDecoratingFixedSize
+tests/Unit/Stream/FixedSizeStreamTest.php	FixedSizeStreamTest::testLength	ported	crates/core/tests/unit/stream/fixed_size_stream_test.rs::testLength
+tests/Unit/Stream/FixedSizeStreamTest.php	FixedSizeStreamTest::testStringify	ported	crates/core/tests/unit/stream/fixed_size_stream_test.rs::testStringify
+tests/Unit/Stream/IterableStreamTest.php	IterableStreamTest::testChunk	ported	crates/core/tests/unit/stream/iterable_stream_test.rs::testChunk
+tests/Unit/Stream/IterableStreamTest.php	IterableStreamTest::testLength	ported	crates/core/tests/unit/stream/iterable_stream_test.rs::testLength
+tests/Unit/Stream/IterableStreamTest.php	IterableStreamTest::testStringify	ported	crates/core/tests/unit/stream/iterable_stream_test.rs::testStringify
+tests/Unit/Stream/ResourceStreamTest.php	ResourceStreamTest::testChunk	ported	crates/core/tests/unit/stream/resource_stream_test.rs::testChunk
+tests/Unit/Stream/ResourceStreamTest.php	ResourceStreamTest::testLength	ported	crates/core/tests/unit/stream/resource_stream_test.rs::testLength
+tests/Unit/Stream/ResourceStreamTest.php	ResourceStreamTest::testStringify	ported	crates/core/tests/unit/stream/resource_stream_test.rs::testStringify
+tests/Unit/Stream/RewindableStreamTest.php	RewindableStreamTest::testChunk	ported	crates/core/tests/unit/stream/rewindable_stream_test.rs::testChunk
+tests/Unit/Stream/RewindableStreamTest.php	RewindableStreamTest::testLength	ported	crates/core/tests/unit/stream/rewindable_stream_test.rs::testLength
+tests/Unit/Stream/RewindableStreamTest.php	RewindableStreamTest::testNoRewind	ported	crates/core/tests/unit/stream/rewindable_stream_test.rs::testNoRewind
+tests/Unit/Stream/RewindableStreamTest.php	RewindableStreamTest::testStringify	ported	crates/core/tests/unit/stream/rewindable_stream_test.rs::testStringify
 tests/Unit/Stream/StringStreamTest.php	StringStreamTest::testChunk	ported	crates/core/tests/unit/stream/string_stream_test.rs::testChunk
 tests/Unit/Stream/StringStreamTest.php	StringStreamTest::testLength	ported	crates/core/tests/unit/stream/string_stream_test.rs::testLength
 tests/Unit/Stream/StringStreamTest.php	StringStreamTest::testStringify	ported	crates/core/tests/unit/stream/string_stream_test.rs::testStringify

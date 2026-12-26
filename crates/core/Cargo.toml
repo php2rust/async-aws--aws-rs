@@ -1,11 +1,17 @@
 [package]
-name = "async-aws-core"
-version = "0.1.0"
+name = "php2rs-async-aws-core"
+# This crate's own version, then the version of async-aws/core it ports.
+version = "0.1.0+1.30.0"
 edition = "2024"
 license = "MIT"
+# Not published before the owner's decision.
 publish = false
-description = "Port of async-aws/core: the AWS client base, signer, credentials, results and waiters"
-# The integration tests build as one binary (tests/main.rs).
+description = "Port of async-aws/core to Rust, with the behaviour of the PHP package"
+repository = "https://github.com/php2rust/async-aws--aws-rs"
+homepage = "https://www.php2rust.io/"
+readme = "README.md"
+keywords = ["php", "php2rust", "aws", "async-aws", "sts"]
+include = ["/src", "/docs", "/README.md", "/LICENSE*"]
 autotests = false
 
 [[test]]
@@ -15,14 +21,17 @@ path = "tests/main.rs"
 [dependencies]
 # AWS Signature Version 4: hash('sha256') and hash_hmac('sha256').
 hmac = "0.13.0"
-php-date = { workspace = true }
-php-dom = { workspace = true }
-php-value = { workspace = true }
-psr-log = { workspace = true }
+php2rs-compatibility-tools = { workspace = true }
+# PsrCacheProvider and SymfonyCacheProvider.
+php2rs-php-fig-cache = { workspace = true }
+php2rs-php-fig-log = { workspace = true }
 sha2 = { version = "0.11.2", default-features = false }
+symfony-cache-contracts = { workspace = true }
 symfony-http-client = { workspace = true }
 
 [dev-dependencies]
+# Waiter tests and AwsClientFactory tests with a service client.
+php2rs-async-aws-sqs = { path = "../sqs" }
 rstest = { version = "0.26.1", default-features = false }
 
 [lints]

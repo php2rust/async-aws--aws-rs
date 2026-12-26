@@ -4,7 +4,7 @@
 //!
 //! Upstream: async-aws/core src/Configuration.php
 
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
 
 use crate::credentials::IniFileLoader;
 use crate::env_var;

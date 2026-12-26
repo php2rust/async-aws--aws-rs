@@ -2,9 +2,25 @@
 //!
 //! Upstream: async-aws/ses src/Result/SendEmailResponse.php
 
-use async_aws_core::exception::Result;
-use async_aws_core::php;
-use async_aws_core::result::{LazyResult, MockableResult, ResultBase};
+mod create_email_identity_response;
+mod delete_suppressed_destination_response;
+mod get_email_identity_response;
+mod get_suppressed_destination_response;
+mod put_email_identity_dkim_signing_attributes_response;
+mod read;
+
+pub use create_email_identity_response::{CreateEmailIdentityData, CreateEmailIdentityResponse};
+pub use delete_suppressed_destination_response::DeleteSuppressedDestinationResponse;
+pub use get_email_identity_response::{GetEmailIdentityData, GetEmailIdentityResponse};
+pub use get_suppressed_destination_response::{
+    GetSuppressedDestinationData, GetSuppressedDestinationResponse,
+};
+use php2rs_async_aws_core::exception::Result;
+use php2rs_async_aws_core::php;
+use php2rs_async_aws_core::result::{LazyResult, MockableResult, ResultBase};
+pub use put_email_identity_dkim_signing_attributes_response::{
+    PutEmailIdentityDkimSigningAttributesData, PutEmailIdentityDkimSigningAttributesResponse,
+};
 
 /// The fields of `SendEmailResponse`.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

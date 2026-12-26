@@ -1,16 +1,19 @@
 //! `AwsRetryStrategy`: Symfony's generic retry strategy, with the AWS
 //! status codes and the throttling error codes of a 400 or 403.
 //!
-//! Upstream: async-aws/core src/HttpClient/AwsRetryStrategy.php
+//! Upstream: async-aws/core src/HttpClient/AwsRetryStrategy.php src/HttpClient/AwsHttpClientFactory.php
 
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
 use symfony_http_client::Exception as HttpClientException;
 use symfony_http_client::response::AsyncContext;
 use symfony_http_client::retry::generic_retry_strategy::GenericRetryStrategy;
 use symfony_http_client::retry::retry_strategy_interface::RetryStrategyInterface;
+use symfony_http_client::retryable_http_client::RetryableHttpClient;
+use symfony_http_client::shared::DynClient;
 
-use crate::Shared;
 use crate::aws_error::{AwsErrorFactoryInterface, ChainAwsErrorFactory};
+use crate::exception::{Error, Result};
+use crate::{Shared, SharedHttpClient, SharedLogger};
 
 /// `AwsRetryStrategy::DEFAULT_RETRY_STATUS_CODES`.
 pub const DEFAULT_RETRY_STATUS_CODES: [i64; 10] = [0, 423, 425, 429, 500, 502, 503, 504, 507, 510];
@@ -106,4 +109,45 @@ impl RetryStrategyInterface for AwsRetryStrategy {
     fn class(&self) -> &'static str {
         "AsyncAws\\Core\\HttpClient\\AwsRetryStrategy"
     }
+}
+
+/// `AwsHttpClientFactory::createRetryableClient($httpClient, $logger)`: a
+/// client that sends a request again after the errors of
+/// [`AwsRetryStrategy`], 3 times at most.
+///
+/// # Errors
+///
+/// What the constructor of the HTTP client throws.
+pub fn create_retryable_client(
+    http_client: Option<SharedHttpClient>,
+    logger: Option<SharedLogger>,
+) -> Result<SharedHttpClient> {
+    retryable_client(http_client, logger, None)
+}
+
+pub(crate) fn retryable_client(
+    http_client: Option<SharedHttpClient>,
+    logger: Option<SharedLogger>,
+    aws_error_factory: Option<Shared<dyn AwsErrorFactoryInterface>>,
+) -> Result<SharedHttpClient> {
+    let http_client = match http_client {
+        Some(client) => client,
+        None => crate::default_http_client()?,
+    };
+    let strategy = AwsRetryStrategy::new(
+        &DEFAULT_RETRY_STATUS_CODES,
+        1000,
+        2.0,
+        0,
+        0.1,
+        aws_error_factory,
+    )
+    .map_err(Error::network)?;
+    let client = RetryableHttpClient::new(
+        DynClient(http_client),
+        Some(Shared::new(strategy)),
+        3,
+        logger,
+    );
+    Ok(Shared::new(client))
 }

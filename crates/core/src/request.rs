@@ -3,11 +3,11 @@
 //!
 //! Upstream: async-aws/core src/Request.php src/HttpClient/BuildHttpQueryTrait.php
 
-use php_value::{Key, PhpArray, Value, json, url, vars};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value, json, url, vars};
 
 use crate::exception::{Error, Result};
 use crate::stream::RequestStream;
-use crate::{php, stream};
+use crate::{Shared, php, stream};
 
 /// A query parameter's value: one string, or a list of them.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -85,7 +85,7 @@ pub struct Request {
     method: String,
     uri: String,
     headers: Vec<(String, String)>,
-    body: Box<dyn RequestStream>,
+    body: Shared<dyn RequestStream>,
     query_string: Option<String>,
     query: Query,
     endpoint: String,
@@ -100,7 +100,7 @@ impl Request {
         uri: impl Into<String>,
         query: Query,
         headers: Vec<(String, String)>,
-        body: Box<dyn RequestStream>,
+        body: Shared<dyn RequestStream>,
         host_prefix: impl Into<String>,
     ) -> Self {
         let mut request = Self {
@@ -187,8 +187,14 @@ impl Request {
         &*self.body
     }
 
+    /// `getBody()` as a handle, for a reader that keeps the body.
+    #[must_use]
+    pub fn body_handle(&self) -> Shared<dyn RequestStream> {
+        self.body.clone()
+    }
+
     /// `setBody($body)`.
-    pub fn set_body(&mut self, body: Box<dyn RequestStream>) {
+    pub fn set_body(&mut self, body: Shared<dyn RequestStream>) {
         self.body = body;
     }
 

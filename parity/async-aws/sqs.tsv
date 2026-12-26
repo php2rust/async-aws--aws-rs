@@ -1,69 +1,69 @@
 # async-aws/sqs at 2571a09f41040d38210ae2910396a8314989e12e: upstream test	method	status	rust test
-tests/Integration/SqsClientTest.php	SqsClientTest::testAddPermission	pending	
-tests/Integration/SqsClientTest.php	SqsClientTest::testCancelMessageMoveTask	pending	
-tests/Integration/SqsClientTest.php	SqsClientTest::testChangeMessageVisibility	pending	
-tests/Integration/SqsClientTest.php	SqsClientTest::testChangeMessageVisibilityBatch	pending	
-tests/Integration/SqsClientTest.php	SqsClientTest::testCreateQueue	pending	
-tests/Integration/SqsClientTest.php	SqsClientTest::testDeleteMessage	pending	
-tests/Integration/SqsClientTest.php	SqsClientTest::testDeleteMessageBatch	pending	
-tests/Integration/SqsClientTest.php	SqsClientTest::testDeleteQueue	pending	
-tests/Integration/SqsClientTest.php	SqsClientTest::testGetQueueAttributes	pending	
-tests/Integration/SqsClientTest.php	SqsClientTest::testGetQueueUrl	pending	
-tests/Integration/SqsClientTest.php	SqsClientTest::testListDeadLetterSourceQueues	pending	
-tests/Integration/SqsClientTest.php	SqsClientTest::testListMessageMoveTasks	pending	
-tests/Integration/SqsClientTest.php	SqsClientTest::testListQueues	pending	
-tests/Integration/SqsClientTest.php	SqsClientTest::testPurgeQueue	pending	
-tests/Integration/SqsClientTest.php	SqsClientTest::testQueueExists	pending	
-tests/Integration/SqsClientTest.php	SqsClientTest::testReceiveMessage	pending	
-tests/Integration/SqsClientTest.php	SqsClientTest::testSendMessage	pending	
-tests/Integration/SqsClientTest.php	SqsClientTest::testSendMessageBatch	pending	
-tests/Integration/SqsClientTest.php	SqsClientTest::testStartMessageMoveTask	pending	
-tests/Unit/Input/AddPermissionRequestTest.php	AddPermissionRequestTest::testRequest	pending	
-tests/Unit/Input/CancelMessageMoveTaskRequestTest.php	CancelMessageMoveTaskRequestTest::testRequest	pending	
-tests/Unit/Input/ChangeMessageVisibilityBatchRequestTest.php	ChangeMessageVisibilityBatchRequestTest::testRequest	pending	
+tests/Integration/SqsClientTest.php	SqsClientTest::testAddPermission	n/a: upstream skips it, and its values are placeholders that no server gives	
+tests/Integration/SqsClientTest.php	SqsClientTest::testCancelMessageMoveTask	n/a: upstream skips it, and its values are placeholders that no server gives	
+tests/Integration/SqsClientTest.php	SqsClientTest::testChangeMessageVisibility	ported	crates/sqs/tests/integration/sqs_client_test.rs::testChangeMessageVisibility
+tests/Integration/SqsClientTest.php	SqsClientTest::testChangeMessageVisibilityBatch	ported	crates/sqs/tests/integration/sqs_client_test.rs::testChangeMessageVisibilityBatch
+tests/Integration/SqsClientTest.php	SqsClientTest::testCreateQueue	ported	crates/sqs/tests/integration/sqs_client_test.rs::testCreateQueue
+tests/Integration/SqsClientTest.php	SqsClientTest::testDeleteMessage	ported	crates/sqs/tests/integration/sqs_client_test.rs::testDeleteMessage
+tests/Integration/SqsClientTest.php	SqsClientTest::testDeleteMessageBatch	ported	crates/sqs/tests/integration/sqs_client_test.rs::testDeleteMessageBatch
+tests/Integration/SqsClientTest.php	SqsClientTest::testDeleteQueue	ported	crates/sqs/tests/integration/sqs_client_test.rs::testDeleteQueue
+tests/Integration/SqsClientTest.php	SqsClientTest::testGetQueueAttributes	ported	crates/sqs/tests/integration/sqs_client_test.rs::testGetQueueAttributes
+tests/Integration/SqsClientTest.php	SqsClientTest::testGetQueueUrl	ported	crates/sqs/tests/integration/sqs_client_test.rs::testGetQueueUrl
+tests/Integration/SqsClientTest.php	SqsClientTest::testListDeadLetterSourceQueues	n/a: upstream skips it, and its values are placeholders that no server gives	
+tests/Integration/SqsClientTest.php	SqsClientTest::testListMessageMoveTasks	n/a: upstream skips it, and its values are placeholders that no server gives	
+tests/Integration/SqsClientTest.php	SqsClientTest::testListQueues	ported	crates/sqs/tests/integration/sqs_client_test.rs::testListQueues
+tests/Integration/SqsClientTest.php	SqsClientTest::testPurgeQueue	ported	crates/sqs/tests/integration/sqs_client_test.rs::testPurgeQueue
+tests/Integration/SqsClientTest.php	SqsClientTest::testQueueExists	ported	crates/sqs/tests/integration/sqs_client_test.rs::testQueueExists
+tests/Integration/SqsClientTest.php	SqsClientTest::testReceiveMessage	ported	crates/sqs/tests/integration/sqs_client_test.rs::testReceiveMessage
+tests/Integration/SqsClientTest.php	SqsClientTest::testSendMessage	ported	crates/sqs/tests/integration/sqs_client_test.rs::testSendMessage
+tests/Integration/SqsClientTest.php	SqsClientTest::testSendMessageBatch	ported	crates/sqs/tests/integration/sqs_client_test.rs::testSendMessageBatch
+tests/Integration/SqsClientTest.php	SqsClientTest::testStartMessageMoveTask	n/a: upstream skips it, and its values are placeholders that no server gives	
+tests/Unit/Input/AddPermissionRequestTest.php	AddPermissionRequestTest::testRequest	ported	crates/sqs/tests/unit/input/add_permission_request_test.rs::testRequest
+tests/Unit/Input/CancelMessageMoveTaskRequestTest.php	CancelMessageMoveTaskRequestTest::testRequest	ported	crates/sqs/tests/unit/input/cancel_message_move_task_request_test.rs::testRequest
+tests/Unit/Input/ChangeMessageVisibilityBatchRequestTest.php	ChangeMessageVisibilityBatchRequestTest::testRequest	ported	crates/sqs/tests/unit/input/change_message_visibility_batch_request_test.rs::testRequest
 tests/Unit/Input/ChangeMessageVisibilityRequestTest.php	ChangeMessageVisibilityRequestTest::testRequest	ported	crates/sqs/tests/unit/input/change_message_visibility_request_test.rs::testRequest
 tests/Unit/Input/CreateQueueRequestTest.php	CreateQueueRequestTest::testRequest	ported	crates/sqs/tests/unit/input/create_queue_request_test.rs::testRequest
-tests/Unit/Input/DeleteMessageBatchRequestTest.php	DeleteMessageBatchRequestTest::testRequest	pending	
+tests/Unit/Input/DeleteMessageBatchRequestTest.php	DeleteMessageBatchRequestTest::testRequest	ported	crates/sqs/tests/unit/input/delete_message_batch_request_test.rs::testRequest
 tests/Unit/Input/DeleteMessageRequestTest.php	DeleteMessageRequestTest::testRequest	ported	crates/sqs/tests/unit/input/delete_message_request_test.rs::testRequest
-tests/Unit/Input/DeleteQueueRequestTest.php	DeleteQueueRequestTest::testRequest	pending	
+tests/Unit/Input/DeleteQueueRequestTest.php	DeleteQueueRequestTest::testRequest	ported	crates/sqs/tests/unit/input/delete_queue_request_test.rs::testRequest
 tests/Unit/Input/GetQueueAttributesRequestTest.php	GetQueueAttributesRequestTest::testRequest	ported	crates/sqs/tests/unit/input/get_queue_attributes_request_test.rs::testRequest
 tests/Unit/Input/GetQueueUrlRequestTest.php	GetQueueUrlRequestTest::testRequest	ported	crates/sqs/tests/unit/input/get_queue_url_request_test.rs::testRequest
-tests/Unit/Input/ListDeadLetterSourceQueuesRequestTest.php	ListDeadLetterSourceQueuesRequestTest::testRequest	pending	
-tests/Unit/Input/ListMessageMoveTasksRequestTest.php	ListMessageMoveTasksRequestTest::testRequest	pending	
-tests/Unit/Input/ListQueuesRequestTest.php	ListQueuesRequestTest::testRequest	pending	
+tests/Unit/Input/ListDeadLetterSourceQueuesRequestTest.php	ListDeadLetterSourceQueuesRequestTest::testRequest	ported	crates/sqs/tests/unit/input/list_dead_letter_source_queues_request_test.rs::testRequest
+tests/Unit/Input/ListMessageMoveTasksRequestTest.php	ListMessageMoveTasksRequestTest::testRequest	ported	crates/sqs/tests/unit/input/list_message_move_tasks_request_test.rs::testRequest
+tests/Unit/Input/ListQueuesRequestTest.php	ListQueuesRequestTest::testRequest	ported	crates/sqs/tests/unit/input/list_queues_request_test.rs::testRequest
 tests/Unit/Input/PurgeQueueRequestTest.php	PurgeQueueRequestTest::testRequest	ported	crates/sqs/tests/unit/input/purge_queue_request_test.rs::testRequest
 tests/Unit/Input/ReceiveMessageRequestTest.php	ReceiveMessageRequestTest::testRequest	ported	crates/sqs/tests/unit/input/receive_message_request_test.rs::testRequest
-tests/Unit/Input/SendMessageBatchRequestTest.php	SendMessageBatchRequestTest::testRequest	pending	
+tests/Unit/Input/SendMessageBatchRequestTest.php	SendMessageBatchRequestTest::testRequest	ported	crates/sqs/tests/unit/input/send_message_batch_request_test.rs::testRequest
 tests/Unit/Input/SendMessageRequestTest.php	SendMessageRequestTest::testRequest	ported	crates/sqs/tests/unit/input/send_message_request_test.rs::testRequest
-tests/Unit/Input/StartMessageMoveTaskRequestTest.php	StartMessageMoveTaskRequestTest::testRequest	pending	
-tests/Unit/Result/CancelMessageMoveTaskResultTest.php	CancelMessageMoveTaskResultTest::testCancelMessageMoveTaskResult	pending	
-tests/Unit/Result/ChangeMessageVisibilityBatchResultTest.php	ChangeMessageVisibilityBatchResultTest::testChangeMessageVisibilityBatchResult	pending	
+tests/Unit/Input/StartMessageMoveTaskRequestTest.php	StartMessageMoveTaskRequestTest::testRequest	ported	crates/sqs/tests/unit/input/start_message_move_task_request_test.rs::testRequest
+tests/Unit/Result/CancelMessageMoveTaskResultTest.php	CancelMessageMoveTaskResultTest::testCancelMessageMoveTaskResult	ported	crates/sqs/tests/unit/result/cancel_message_move_task_result_test.rs::testCancelMessageMoveTaskResult
+tests/Unit/Result/ChangeMessageVisibilityBatchResultTest.php	ChangeMessageVisibilityBatchResultTest::testChangeMessageVisibilityBatchResult	ported	crates/sqs/tests/unit/result/change_message_visibility_batch_result_test.rs::testChangeMessageVisibilityBatchResult
 tests/Unit/Result/CreateQueueResultTest.php	CreateQueueResultTest::testCreateQueueResult	ported	crates/sqs/tests/unit/result/create_queue_result_test.rs::testCreateQueueResult
-tests/Unit/Result/DeleteMessageBatchResultTest.php	DeleteMessageBatchResultTest::testDeleteMessageBatchResult	pending	
+tests/Unit/Result/DeleteMessageBatchResultTest.php	DeleteMessageBatchResultTest::testDeleteMessageBatchResult	ported	crates/sqs/tests/unit/result/delete_message_batch_result_test.rs::testDeleteMessageBatchResult
 tests/Unit/Result/GetQueueAttributesResultTest.php	GetQueueAttributesResultTest::testGetQueueAttributesResult	ported	crates/sqs/tests/unit/result/get_queue_attributes_result_test.rs::testGetQueueAttributesResult
 tests/Unit/Result/GetQueueUrlResultTest.php	GetQueueUrlResultTest::testGetQueueUrlResult	ported	crates/sqs/tests/unit/result/get_queue_url_result_test.rs::testGetQueueUrlResult
-tests/Unit/Result/ListDeadLetterSourceQueuesResultTest.php	ListDeadLetterSourceQueuesResultTest::testListDeadLetterSourceQueuesResult	pending	
-tests/Unit/Result/ListMessageMoveTasksResultTest.php	ListMessageMoveTasksResultTest::testListMessageMoveTasksResult	pending	
-tests/Unit/Result/ListQueuesResultTest.php	ListQueuesResultTest::testListQueuesResult	pending	
+tests/Unit/Result/ListDeadLetterSourceQueuesResultTest.php	ListDeadLetterSourceQueuesResultTest::testListDeadLetterSourceQueuesResult	ported	crates/sqs/tests/unit/result/list_dead_letter_source_queues_result_test.rs::testListDeadLetterSourceQueuesResult
+tests/Unit/Result/ListMessageMoveTasksResultTest.php	ListMessageMoveTasksResultTest::testListMessageMoveTasksResult	ported	crates/sqs/tests/unit/result/list_message_move_tasks_result_test.rs::testListMessageMoveTasksResult
+tests/Unit/Result/ListQueuesResultTest.php	ListQueuesResultTest::testListQueuesResult	ported	crates/sqs/tests/unit/result/list_queues_result_test.rs::testListQueuesResult
 tests/Unit/Result/ReceiveMessageResultTest.php	ReceiveMessageResultTest::testReceiveMessageResult	ported	crates/sqs/tests/unit/result/receive_message_result_test.rs::testReceiveMessageResult
-tests/Unit/Result/SendMessageBatchResultTest.php	SendMessageBatchResultTest::testSendMessageBatchResult	pending	
+tests/Unit/Result/SendMessageBatchResultTest.php	SendMessageBatchResultTest::testSendMessageBatchResult	ported	crates/sqs/tests/unit/result/send_message_batch_result_test.rs::testSendMessageBatchResult
 tests/Unit/Result/SendMessageResultTest.php	SendMessageResultTest::testSendMessageResult	ported	crates/sqs/tests/unit/result/send_message_result_test.rs::testSendMessageResult
-tests/Unit/Result/StartMessageMoveTaskResultTest.php	StartMessageMoveTaskResultTest::testStartMessageMoveTaskResult	pending	
-tests/Unit/SqsClientTest.php	SqsClientTest::testAddPermission	pending	
-tests/Unit/SqsClientTest.php	SqsClientTest::testCancelMessageMoveTask	pending	
+tests/Unit/Result/StartMessageMoveTaskResultTest.php	StartMessageMoveTaskResultTest::testStartMessageMoveTaskResult	ported	crates/sqs/tests/unit/result/start_message_move_task_result_test.rs::testStartMessageMoveTaskResult
+tests/Unit/SqsClientTest.php	SqsClientTest::testAddPermission	ported	crates/sqs/tests/unit/sqs_client_test.rs::testAddPermission
+tests/Unit/SqsClientTest.php	SqsClientTest::testCancelMessageMoveTask	ported	crates/sqs/tests/unit/sqs_client_test.rs::testCancelMessageMoveTask
 tests/Unit/SqsClientTest.php	SqsClientTest::testChangeMessageVisibility	ported	crates/sqs/tests/unit/sqs_client_test.rs::testChangeMessageVisibility
-tests/Unit/SqsClientTest.php	SqsClientTest::testChangeMessageVisibilityBatch	pending	
+tests/Unit/SqsClientTest.php	SqsClientTest::testChangeMessageVisibilityBatch	ported	crates/sqs/tests/unit/sqs_client_test.rs::testChangeMessageVisibilityBatch
 tests/Unit/SqsClientTest.php	SqsClientTest::testCreateQueue	ported	crates/sqs/tests/unit/sqs_client_test.rs::testCreateQueue
 tests/Unit/SqsClientTest.php	SqsClientTest::testDeleteMessage	ported	crates/sqs/tests/unit/sqs_client_test.rs::testDeleteMessage
-tests/Unit/SqsClientTest.php	SqsClientTest::testDeleteMessageBatch	pending	
-tests/Unit/SqsClientTest.php	SqsClientTest::testDeleteQueue	pending	
+tests/Unit/SqsClientTest.php	SqsClientTest::testDeleteMessageBatch	ported	crates/sqs/tests/unit/sqs_client_test.rs::testDeleteMessageBatch
+tests/Unit/SqsClientTest.php	SqsClientTest::testDeleteQueue	ported	crates/sqs/tests/unit/sqs_client_test.rs::testDeleteQueue
 tests/Unit/SqsClientTest.php	SqsClientTest::testGetQueueAttributes	ported	crates/sqs/tests/unit/sqs_client_test.rs::testGetQueueAttributes
 tests/Unit/SqsClientTest.php	SqsClientTest::testGetQueueUrl	ported	crates/sqs/tests/unit/sqs_client_test.rs::testGetQueueUrl
-tests/Unit/SqsClientTest.php	SqsClientTest::testListDeadLetterSourceQueues	pending	
-tests/Unit/SqsClientTest.php	SqsClientTest::testListMessageMoveTasks	pending	
-tests/Unit/SqsClientTest.php	SqsClientTest::testListQueues	pending	
+tests/Unit/SqsClientTest.php	SqsClientTest::testListDeadLetterSourceQueues	ported	crates/sqs/tests/unit/sqs_client_test.rs::testListDeadLetterSourceQueues
+tests/Unit/SqsClientTest.php	SqsClientTest::testListMessageMoveTasks	ported	crates/sqs/tests/unit/sqs_client_test.rs::testListMessageMoveTasks
+tests/Unit/SqsClientTest.php	SqsClientTest::testListQueues	ported	crates/sqs/tests/unit/sqs_client_test.rs::testListQueues
 tests/Unit/SqsClientTest.php	SqsClientTest::testPurgeQueue	ported	crates/sqs/tests/unit/sqs_client_test.rs::testPurgeQueue
 tests/Unit/SqsClientTest.php	SqsClientTest::testReceiveMessage	ported	crates/sqs/tests/unit/sqs_client_test.rs::testReceiveMessage
 tests/Unit/SqsClientTest.php	SqsClientTest::testSendMessage	ported	crates/sqs/tests/unit/sqs_client_test.rs::testSendMessage
-tests/Unit/SqsClientTest.php	SqsClientTest::testSendMessageBatch	pending	
-tests/Unit/SqsClientTest.php	SqsClientTest::testStartMessageMoveTask	pending	
+tests/Unit/SqsClientTest.php	SqsClientTest::testSendMessageBatch	ported	crates/sqs/tests/unit/sqs_client_test.rs::testSendMessageBatch
+tests/Unit/SqsClientTest.php	SqsClientTest::testStartMessageMoveTask	ported	crates/sqs/tests/unit/sqs_client_test.rs::testStartMessageMoveTask

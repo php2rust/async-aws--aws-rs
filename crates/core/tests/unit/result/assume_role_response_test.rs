@@ -1,7 +1,7 @@
 //! Upstream: async-aws/core tests/Unit/Result/AssumeRoleResponseTest.php
 
-use async_aws_core::result::MockableResult as _;
-use async_aws_core::sts::AssumeRoleResponse;
+use php2rs_async_aws_core::result::MockableResult as _;
+use php2rs_async_aws_core::sts::AssumeRoleResponse;
 
 use crate::support::response;
 

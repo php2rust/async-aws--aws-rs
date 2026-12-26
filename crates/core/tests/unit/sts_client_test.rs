@@ -1,12 +1,12 @@
 //! Upstream: async-aws/core tests/Unit/StsClientTest.php
 
-use async_aws_core::Shared;
-use async_aws_core::configuration::Configuration;
-use async_aws_core::credentials::NullProvider;
-use async_aws_core::sts::{
+use php2rs_async_aws_core::Shared;
+use php2rs_async_aws_core::configuration::Configuration;
+use php2rs_async_aws_core::credentials::NullProvider;
+use php2rs_async_aws_core::sts::{
     AssumeRoleRequest, AssumeRoleWithWebIdentityRequest, GetCallerIdentityRequest, StsClient,
 };
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
 use symfony_http_client::mock_http_client::{MockHttpClient, ResponseFactory};
 
 fn client() -> StsClient {

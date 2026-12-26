@@ -4,16 +4,16 @@
 //! Upstream: async-aws/core src/Signer/Signer.php src/Signer/SignerV4.php src/Signer/SigningContext.php
 
 use hmac::{Hmac, KeyInit as _, Mac as _};
-use php_date::{DateTimeImmutable, DateTimeZone};
-use php_value::{url, vars};
+use php2rs_compatibility_tools::date::{DateTimeImmutable, DateTimeZone};
+use php2rs_compatibility_tools::value::{url, vars};
 use sha2::Sha256;
 
 use crate::credentials::Credentials;
 use crate::exception::{Error, Result};
 use crate::request::{QueryValue, Request, rawurlencode};
 use crate::request_context::RequestContext;
-use crate::stream::StringStream;
-use crate::{request, stream};
+use crate::stream::{RewindableStream, StringStream};
+use crate::{Shared, request, stream};
 
 const ALGORITHM_REQUEST: &str = "AWS4-HMAC-SHA256";
 
@@ -142,11 +142,14 @@ impl SignerV4 {
 
     /// `buildBodyDigest($request, $isPresign)`.
     fn build_body_digest(request: &mut Request) -> Result<String> {
-        let hash = match request.get_header("X-Amz-Content-Sha256") {
-            Some(hash) => hash.to_owned(),
-            None => {
-                String::from_utf8_lossy(&request.get_body().hash("sha256", false)?).into_owned()
+        let hash = if let Some(hash) = request.get_header("X-Amz-Content-Sha256") {
+            hash.to_owned()
+        } else {
+            if request.get_body().is_read_once() {
+                let body = RewindableStream::create(request.body_handle());
+                request.set_body(Shared::new(body));
             }
+            String::from_utf8_lossy(&request.get_body().hash("sha256", false)?).into_owned()
         };
         if hash == "UNSIGNED-PAYLOAD" {
             request.set_header("X-Amz-Content-Sha256", hash.clone());
@@ -190,10 +193,10 @@ impl SignerV4 {
             signature: String::new(),
         };
         if is_presign {
-            Self::convert_body_to_query(request);
+            Self::convert_body_to_query(request)?;
         } else {
-            let body = StringStream::from_stream(request.get_body());
-            request.set_body(Box::new(body));
+            let body = StringStream::from_stream(request.get_body())?;
+            request.set_body(Shared::new(body));
         }
         let body_digest = Self::build_body_digest(request)?;
         if is_presign {
@@ -329,20 +332,21 @@ impl SignerV4 {
         request.remove_header("X-Amz-Content-Sha256");
     }
 
-    fn convert_body_to_query(request: &mut Request) {
+    fn convert_body_to_query(request: &mut Request) -> Result<()> {
         if request.get_method() != "POST" {
-            return;
+            return Ok(());
         }
         request.set_method("GET");
         if request.get_header("Content-Type") == Some("application/x-www-form-urlencoded") {
-            let params = vars::parse_str(&request.get_body().stringify());
+            let params = vars::parse_str(&request.get_body().stringify()?);
             for (name, value) in request::query_from_array(&params) {
                 request.set_query_attribute(&name, value);
             }
         }
         request.remove_header("content-type");
         request.remove_header("content-length");
-        request.set_body(Box::new(StringStream::create("")));
+        request.set_body(Shared::new(StringStream::create("")));
+        Ok(())
     }
 
     fn build_canonical_headers(request: &mut Request, is_presign: bool) -> Vec<(String, String)> {

@@ -1,5 +1,4 @@
-//! Rust port of `async-aws/sqs`: the Amazon SQS client, with the
-//! operations Symfony's Amazon SQS Messenger transport uses.
+//! Rust port of `async-aws/sqs`: the client of Amazon SQS, with all its operations.
 //!
 //! Upstream: none
 
@@ -11,3 +10,7 @@ pub mod sqs_client;
 pub mod value_object;
 
 pub use crate::sqs_client::SqsClient;
+
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct Readme;

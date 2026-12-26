@@ -2,9 +2,9 @@
 
 use std::{env, fs, process};
 
-use async_aws_core::configuration::{Configuration, DEFAULT_REGION};
-use async_aws_core::env_var;
-use php_value::Value;
+use php2rs_async_aws_core::configuration::{Configuration, DEFAULT_REGION};
+use php2rs_async_aws_core::env_var;
+use php2rs_compatibility_tools::value::Value;
 use rstest::rstest;
 
 use crate::support::{assoc, s, server_lock};

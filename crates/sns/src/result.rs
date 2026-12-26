@@ -2,9 +2,25 @@
 //!
 //! Upstream: async-aws/sns src/Result/PublishResponse.php
 
-use async_aws_core::exception::{Error, Result};
-use async_aws_core::result::{LazyResult, MockableResult, ResultBase};
-use async_aws_core::xml;
+mod create_endpoint_response;
+mod create_topic_response;
+mod list_subscriptions_by_topic_response;
+mod list_topics_response;
+mod publish_batch_response;
+mod read;
+mod subscribe_response;
+
+pub use create_endpoint_response::{CreateEndpointData, CreateEndpointResponse};
+pub use create_topic_response::{CreateTopicData, CreateTopicResponse};
+pub use list_subscriptions_by_topic_response::{
+    ListSubscriptionsByTopicData, ListSubscriptionsByTopicResponse,
+};
+pub use list_topics_response::{ListTopicsData, ListTopicsResponse};
+use php2rs_async_aws_core::exception::{Error, Result};
+use php2rs_async_aws_core::result::{LazyResult, MockableResult, ResultBase};
+use php2rs_async_aws_core::xml;
+pub use publish_batch_response::{PublishBatchData, PublishBatchResponse};
+pub use subscribe_response::{SubscribeData, SubscribeResponse};
 
 /// The fields of `PublishResponse`.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

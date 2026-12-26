@@ -4,12 +4,13 @@
 //!
 //! Upstream: none
 
-use php_dom::{Document, LoadOptions, NodeId, NodeType};
+use php2rs_compatibility_tools::dom;
+use php2rs_compatibility_tools::dom::{Document, LoadOptions, NodeId, NodeType};
 
 /// `new \SimpleXMLElement($content)`: the document, or the message of the
 /// first libxml error PHP would raise as a warning.
 pub fn parse(content: &[u8]) -> Result<Document, String> {
-    match php_dom::load_xml(content, LoadOptions::default()) {
+    match dom::load_xml(content, LoadOptions::default()) {
         Ok(loaded) => match (loaded.document, loaded.errors.first()) {
             (Some(document), None) => Ok(document),
             (_, Some(error)) => Err(format!(
@@ -29,6 +30,13 @@ pub fn parse(content: &[u8]) -> Result<Document, String> {
 pub struct Element<'a> {
     document: &'a Document,
     nodes: Option<(NodeId, usize)>,
+}
+
+/// `(null !== $v = $xml->Name[0]) ? (string) $v : null`.
+#[must_use]
+pub fn text(element: &Element<'_>, name: &str) -> Option<String> {
+    let child = element.child(name);
+    child.exists().then(|| child.text())
 }
 
 impl<'a> Element<'a> {
