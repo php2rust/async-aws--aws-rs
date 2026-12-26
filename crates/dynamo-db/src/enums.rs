@@ -2,7 +2,7 @@
 //! for a name a result does not know. Upstream's `Enum\` namespace (`enum`
 //! is a Rust keyword).
 //!
-//! Upstream: async-aws/dynamo-db src/Enum/BillingMode.php src/Enum/ComparisonOperator.php src/Enum/ConditionalOperator.php src/Enum/GlobalTableSettingsReplicationMode.php src/Enum/KeyType.php src/Enum/MultiRegionConsistency.php src/Enum/ProjectionType.php src/Enum/ReturnConsumedCapacity.php src/Enum/ReturnItemCollectionMetrics.php src/Enum/ReturnValue.php src/Enum/ReturnValuesOnConditionCheckFailure.php src/Enum/SSEType.php src/Enum/ScalarAttributeType.php src/Enum/StreamViewType.php src/Enum/TableClass.php src/Enum/TableStatus.php
+//! Upstream: async-aws/dynamo-db src/Enum/BillingMode.php src/Enum/ComparisonOperator.php src/Enum/ConditionalOperator.php src/Enum/GlobalTableSettingsReplicationMode.php src/Enum/KeyType.php src/Enum/MultiRegionConsistency.php src/Enum/ProjectionType.php src/Enum/ReturnConsumedCapacity.php src/Enum/ReturnItemCollectionMetrics.php src/Enum/ReturnValue.php src/Enum/ReturnValuesOnConditionCheckFailure.php src/Enum/SSEType.php src/Enum/ScalarAttributeType.php src/Enum/StreamViewType.php src/Enum/TableClass.php src/Enum/TableStatus.php src/Enum/AttributeAction.php src/Enum/IndexStatus.php src/Enum/ReplicaStatus.php src/Enum/SSEStatus.php src/Enum/SearchSchemaElementType.php src/Enum/Select.php src/Enum/VectorDistanceFunction.php src/Enum/WitnessStatus.php
 
 /// `BillingMode`.
 pub mod billing_mode {
@@ -322,5 +322,183 @@ pub mod table_status {
             UPDATING,
         ]
         .contains(&value)
+    }
+}
+
+/// `AttributeAction`.
+pub mod attribute_action {
+    /// `ADD`.
+    pub const ADD: &str = "ADD";
+    /// `DELETE`.
+    pub const DELETE: &str = "DELETE";
+    /// `PUT`.
+    pub const PUT: &str = "PUT";
+
+    /// `exists($value)`.
+    #[must_use]
+    pub fn exists(value: &str) -> bool {
+        [ADD, DELETE, PUT].contains(&value)
+    }
+}
+
+/// `IndexStatus`.
+pub mod index_status {
+    /// `ACTIVE`.
+    pub const ACTIVE: &str = "ACTIVE";
+    /// `CREATING`.
+    pub const CREATING: &str = "CREATING";
+    /// `DELETING`.
+    pub const DELETING: &str = "DELETING";
+    /// `UPDATING`.
+    pub const UPDATING: &str = "UPDATING";
+    /// `UNKNOWN_TO_SDK`.
+    pub const UNKNOWN_TO_SDK: &str = "UNKNOWN_TO_SDK";
+
+    /// `exists($value)`.
+    #[must_use]
+    pub fn exists(value: &str) -> bool {
+        [ACTIVE, CREATING, DELETING, UPDATING].contains(&value)
+    }
+}
+
+/// `ReplicaStatus`.
+pub mod replica_status {
+    /// `ACTIVE`.
+    pub const ACTIVE: &str = "ACTIVE";
+    /// `ARCHIVED`.
+    pub const ARCHIVED: &str = "ARCHIVED";
+    /// `ARCHIVING`.
+    pub const ARCHIVING: &str = "ARCHIVING";
+    /// `CREATING`.
+    pub const CREATING: &str = "CREATING";
+    /// `CREATION_FAILED`.
+    pub const CREATION_FAILED: &str = "CREATION_FAILED";
+    /// `DELETING`.
+    pub const DELETING: &str = "DELETING";
+    /// `INACCESSIBLE_ENCRYPTION_CREDENTIALS`.
+    pub const INACCESSIBLE_ENCRYPTION_CREDENTIALS: &str = "INACCESSIBLE_ENCRYPTION_CREDENTIALS";
+    /// `REGION_DISABLED`.
+    pub const REGION_DISABLED: &str = "REGION_DISABLED";
+    /// `REPLICATION_NOT_AUTHORIZED`.
+    pub const REPLICATION_NOT_AUTHORIZED: &str = "REPLICATION_NOT_AUTHORIZED";
+    /// `UPDATING`.
+    pub const UPDATING: &str = "UPDATING";
+    /// `UNKNOWN_TO_SDK`.
+    pub const UNKNOWN_TO_SDK: &str = "UNKNOWN_TO_SDK";
+
+    /// `exists($value)`.
+    #[must_use]
+    pub fn exists(value: &str) -> bool {
+        [
+            ACTIVE,
+            ARCHIVED,
+            ARCHIVING,
+            CREATING,
+            CREATION_FAILED,
+            DELETING,
+            INACCESSIBLE_ENCRYPTION_CREDENTIALS,
+            REGION_DISABLED,
+            REPLICATION_NOT_AUTHORIZED,
+            UPDATING,
+        ]
+        .contains(&value)
+    }
+}
+
+/// `SSEStatus`.
+pub mod sse_status {
+    /// `DISABLED`.
+    pub const DISABLED: &str = "DISABLED";
+    /// `DISABLING`.
+    pub const DISABLING: &str = "DISABLING";
+    /// `ENABLED`.
+    pub const ENABLED: &str = "ENABLED";
+    /// `ENABLING`.
+    pub const ENABLING: &str = "ENABLING";
+    /// `UPDATING`.
+    pub const UPDATING: &str = "UPDATING";
+    /// `UNKNOWN_TO_SDK`.
+    pub const UNKNOWN_TO_SDK: &str = "UNKNOWN_TO_SDK";
+
+    /// `exists($value)`.
+    #[must_use]
+    pub fn exists(value: &str) -> bool {
+        [DISABLED, DISABLING, ENABLED, ENABLING, UPDATING].contains(&value)
+    }
+}
+
+/// `SearchSchemaElementType`.
+pub mod search_schema_element_type {
+    /// `HASH`.
+    pub const HASH: &str = "HASH";
+    /// `INLINE_FILTER`.
+    pub const INLINE_FILTER: &str = "INLINE_FILTER";
+    /// `UNKNOWN_TO_SDK`.
+    pub const UNKNOWN_TO_SDK: &str = "UNKNOWN_TO_SDK";
+
+    /// `exists($value)`.
+    #[must_use]
+    pub fn exists(value: &str) -> bool {
+        [HASH, INLINE_FILTER].contains(&value)
+    }
+}
+
+/// `Select`.
+pub mod select {
+    /// `ALL_ATTRIBUTES`.
+    pub const ALL_ATTRIBUTES: &str = "ALL_ATTRIBUTES";
+    /// `ALL_PROJECTED_ATTRIBUTES`.
+    pub const ALL_PROJECTED_ATTRIBUTES: &str = "ALL_PROJECTED_ATTRIBUTES";
+    /// `COUNT`.
+    pub const COUNT: &str = "COUNT";
+    /// `SPECIFIC_ATTRIBUTES`.
+    pub const SPECIFIC_ATTRIBUTES: &str = "SPECIFIC_ATTRIBUTES";
+
+    /// `exists($value)`.
+    #[must_use]
+    pub fn exists(value: &str) -> bool {
+        [
+            ALL_ATTRIBUTES,
+            ALL_PROJECTED_ATTRIBUTES,
+            COUNT,
+            SPECIFIC_ATTRIBUTES,
+        ]
+        .contains(&value)
+    }
+}
+
+/// `VectorDistanceFunction`.
+pub mod vector_distance_function {
+    /// `COSINE`.
+    pub const COSINE: &str = "COSINE";
+    /// `DOT_PRODUCT`.
+    pub const DOT_PRODUCT: &str = "DOT_PRODUCT";
+    /// `EUCLIDEAN`.
+    pub const EUCLIDEAN: &str = "EUCLIDEAN";
+    /// `UNKNOWN_TO_SDK`.
+    pub const UNKNOWN_TO_SDK: &str = "UNKNOWN_TO_SDK";
+
+    /// `exists($value)`.
+    #[must_use]
+    pub fn exists(value: &str) -> bool {
+        [COSINE, DOT_PRODUCT, EUCLIDEAN].contains(&value)
+    }
+}
+
+/// `WitnessStatus`.
+pub mod witness_status {
+    /// `ACTIVE`.
+    pub const ACTIVE: &str = "ACTIVE";
+    /// `CREATING`.
+    pub const CREATING: &str = "CREATING";
+    /// `DELETING`.
+    pub const DELETING: &str = "DELETING";
+    /// `UNKNOWN_TO_SDK`.
+    pub const UNKNOWN_TO_SDK: &str = "UNKNOWN_TO_SDK";
+
+    /// `exists($value)`.
+    #[must_use]
+    pub fn exists(value: &str) -> bool {
+        [ACTIVE, CREATING, DELETING].contains(&value)
     }
 }

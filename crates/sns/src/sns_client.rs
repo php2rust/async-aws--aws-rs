@@ -7,20 +7,34 @@ use async_aws_core::abstract_api::{AbstractApi, ApiDefinition, EndpointMetadata}
 use async_aws_core::aws_error::{AwsErrorFactoryInterface, XmlAwsErrorFactory};
 use async_aws_core::configuration::{Configuration, DEFAULT_REGION};
 use async_aws_core::credentials::CredentialProvider;
-use async_aws_core::exception::Result;
-use async_aws_core::input::Input as _;
+use async_aws_core::exception::{HttpExceptionClass, Result};
+use async_aws_core::input::Input;
 use async_aws_core::request_context::RequestContext;
-use async_aws_core::result::{LazyResult, MockableResult as _};
+use async_aws_core::response::Response;
+use async_aws_core::result::{LazyResult, MockableResult as _, ResultBase};
 use async_aws_core::{Shared, SharedHttpClient, SharedLogger};
 
 use crate::exception::{
-    AUTHORIZATION_ERROR, ENDPOINT_DISABLED, INTERNAL_ERROR, INVALID_PARAMETER,
-    INVALID_PARAMETER_VALUE, INVALID_SECURITY, KMS_ACCESS_DENIED, KMS_DISABLED, KMS_INVALID_STATE,
-    KMS_NOT_FOUND, KMS_OPT_IN_REQUIRED, KMS_THROTTLING, NOT_FOUND, PLATFORM_APPLICATION_DISABLED,
-    VALIDATION,
+    AUTHORIZATION_ERROR, BATCH_ENTRY_IDS_NOT_DISTINCT, BATCH_REQUEST_TOO_LONG, CONCURRENT_ACCESS,
+    EMPTY_BATCH_REQUEST, ENDPOINT_DISABLED, FILTER_POLICY_LIMIT_EXCEEDED, INTERNAL_ERROR,
+    INVALID_BATCH_ENTRY_ID, INVALID_PARAMETER, INVALID_PARAMETER_VALUE, INVALID_SECURITY,
+    INVALID_STATE, KMS_ACCESS_DENIED, KMS_DISABLED, KMS_INVALID_STATE, KMS_NOT_FOUND,
+    KMS_OPT_IN_REQUIRED, KMS_THROTTLING, NOT_FOUND, PLATFORM_APPLICATION_DISABLED,
+    REPLAY_LIMIT_EXCEEDED, STALE_TAG, SUBSCRIPTION_LIMIT_EXCEEDED, TAG_LIMIT_EXCEEDED, TAG_POLICY,
+    TOO_MANY_ENTRIES_IN_BATCH_REQUEST, TOPIC_LIMIT_EXCEEDED, VALIDATION,
 };
-use crate::input::PublishInput;
-use crate::result::PublishResponse;
+use crate::input::{
+    CreatePlatformEndpointInput, CreateTopicInput, DeleteEndpointInput, DeleteTopicInput,
+    ListSubscriptionsByTopicInput, ListTopicsInput, PublishBatchInput, PublishInput,
+    SubscribeInput, UnsubscribeInput,
+};
+use crate::result::{
+    CreateEndpointResponse, CreateTopicResponse, ListSubscriptionsByTopicResponse,
+    ListTopicsResponse, PublishBatchResponse, PublishResponse, SubscribeResponse,
+};
+
+/// An operation's exception mapping: AWS error code => class.
+type Mapping = Vec<(&'static str, HttpExceptionClass)>;
 
 /// The SNS endpoints and error format (`getEndpointMetadata()`,
 /// `getAwsErrorFactory()`).
@@ -141,6 +155,18 @@ impl SnsClient {
         self.api.get_configuration()
     }
 
+    fn send(&self, input: &dyn Input, operation: &str, mapping: Mapping) -> Result<Response> {
+        self.api.get_response(
+            input.request()?,
+            Some(RequestContext {
+                operation: Some(operation.to_owned()),
+                region: input.get_region().map(str::to_owned),
+                exception_mapping: mapping,
+                ..RequestContext::default()
+            }),
+        )
+    }
+
     /// `publish($input)`.
     ///
     /// # Errors
@@ -148,31 +174,252 @@ impl SnsClient {
     /// An `InvalidArgument` for an incomplete input, or what sending the
     /// request throws.
     pub fn publish(&self, input: &PublishInput) -> Result<PublishResponse> {
-        let response = self.api.get_response(
-            input.request()?,
-            Some(RequestContext {
-                operation: Some("Publish".to_owned()),
-                region: input.get_region().map(str::to_owned),
-                exception_mapping: vec![
-                    ("AuthorizationError", AUTHORIZATION_ERROR),
-                    ("EndpointDisabled", ENDPOINT_DISABLED),
-                    ("InternalError", INTERNAL_ERROR),
-                    ("InvalidParameter", INVALID_PARAMETER),
-                    ("ParameterValueInvalid", INVALID_PARAMETER_VALUE),
-                    ("InvalidSecurity", INVALID_SECURITY),
-                    ("KMSAccessDenied", KMS_ACCESS_DENIED),
-                    ("KMSDisabled", KMS_DISABLED),
-                    ("KMSInvalidState", KMS_INVALID_STATE),
-                    ("KMSNotFound", KMS_NOT_FOUND),
-                    ("KMSOptInRequired", KMS_OPT_IN_REQUIRED),
-                    ("KMSThrottling", KMS_THROTTLING),
-                    ("NotFound", NOT_FOUND),
-                    ("PlatformApplicationDisabled", PLATFORM_APPLICATION_DISABLED),
-                    ("ValidationException", VALIDATION),
-                ],
-                ..RequestContext::default()
-            }),
+        let response = self.send(
+            input,
+            "Publish",
+            vec![
+                ("AuthorizationError", AUTHORIZATION_ERROR),
+                ("EndpointDisabled", ENDPOINT_DISABLED),
+                ("InternalError", INTERNAL_ERROR),
+                ("InvalidParameter", INVALID_PARAMETER),
+                ("ParameterValueInvalid", INVALID_PARAMETER_VALUE),
+                ("InvalidSecurity", INVALID_SECURITY),
+                ("KMSAccessDenied", KMS_ACCESS_DENIED),
+                ("KMSDisabled", KMS_DISABLED),
+                ("KMSInvalidState", KMS_INVALID_STATE),
+                ("KMSNotFound", KMS_NOT_FOUND),
+                ("KMSOptInRequired", KMS_OPT_IN_REQUIRED),
+                ("KMSThrottling", KMS_THROTTLING),
+                ("NotFound", NOT_FOUND),
+                ("PlatformApplicationDisabled", PLATFORM_APPLICATION_DISABLED),
+                ("ValidationException", VALIDATION),
+            ],
         )?;
         Ok(PublishResponse::from_lazy(LazyResult::new(response)))
+    }
+
+    /// `createPlatformEndpoint($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn create_platform_endpoint(
+        &self,
+        input: &CreatePlatformEndpointInput,
+    ) -> Result<CreateEndpointResponse> {
+        let response = self.send(
+            input,
+            "CreatePlatformEndpoint",
+            vec![
+                ("AuthorizationError", AUTHORIZATION_ERROR),
+                ("InternalError", INTERNAL_ERROR),
+                ("InvalidParameter", INVALID_PARAMETER),
+                ("NotFound", NOT_FOUND),
+            ],
+        )?;
+        Ok(CreateEndpointResponse::from_response(response))
+    }
+
+    /// `createTopic($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn create_topic(&self, input: &CreateTopicInput) -> Result<CreateTopicResponse> {
+        let response = self.send(
+            input,
+            "CreateTopic",
+            vec![
+                ("AuthorizationError", AUTHORIZATION_ERROR),
+                ("ConcurrentAccess", CONCURRENT_ACCESS),
+                ("InternalError", INTERNAL_ERROR),
+                ("InvalidParameter", INVALID_PARAMETER),
+                ("InvalidSecurity", INVALID_SECURITY),
+                ("StaleTag", STALE_TAG),
+                ("TagLimitExceeded", TAG_LIMIT_EXCEEDED),
+                ("TagPolicy", TAG_POLICY),
+                ("TopicLimitExceeded", TOPIC_LIMIT_EXCEEDED),
+            ],
+        )?;
+        Ok(CreateTopicResponse::from_response(response))
+    }
+
+    /// `deleteEndpoint($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn delete_endpoint(&self, input: &DeleteEndpointInput) -> Result<ResultBase> {
+        let response = self.send(
+            input,
+            "DeleteEndpoint",
+            vec![
+                ("AuthorizationError", AUTHORIZATION_ERROR),
+                ("InternalError", INTERNAL_ERROR),
+                ("InvalidParameter", INVALID_PARAMETER),
+            ],
+        )?;
+        Ok(ResultBase::new(response))
+    }
+
+    /// `deleteTopic($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn delete_topic(&self, input: &DeleteTopicInput) -> Result<ResultBase> {
+        let response = self.send(
+            input,
+            "DeleteTopic",
+            vec![
+                ("AuthorizationError", AUTHORIZATION_ERROR),
+                ("ConcurrentAccess", CONCURRENT_ACCESS),
+                ("InternalError", INTERNAL_ERROR),
+                ("InvalidParameter", INVALID_PARAMETER),
+                ("InvalidState", INVALID_STATE),
+                ("NotFound", NOT_FOUND),
+                ("StaleTag", STALE_TAG),
+                ("TagPolicy", TAG_POLICY),
+            ],
+        )?;
+        Ok(ResultBase::new(response))
+    }
+
+    /// `listSubscriptionsByTopic($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn list_subscriptions_by_topic(
+        &self,
+        input: &ListSubscriptionsByTopicInput,
+    ) -> Result<ListSubscriptionsByTopicResponse> {
+        let response = self.send(
+            input,
+            "ListSubscriptionsByTopic",
+            vec![
+                ("AuthorizationError", AUTHORIZATION_ERROR),
+                ("InternalError", INTERNAL_ERROR),
+                ("InvalidParameter", INVALID_PARAMETER),
+                ("NotFound", NOT_FOUND),
+            ],
+        )?;
+        Ok(ListSubscriptionsByTopicResponse::new(
+            response,
+            self.clone(),
+            input.clone(),
+        ))
+    }
+
+    /// `listTopics($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn list_topics(&self, input: &ListTopicsInput) -> Result<ListTopicsResponse> {
+        let response = self.send(
+            input,
+            "ListTopics",
+            vec![
+                ("AuthorizationError", AUTHORIZATION_ERROR),
+                ("InternalError", INTERNAL_ERROR),
+                ("InvalidParameter", INVALID_PARAMETER),
+            ],
+        )?;
+        Ok(ListTopicsResponse::new(
+            response,
+            self.clone(),
+            input.clone(),
+        ))
+    }
+
+    /// `publishBatch($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn publish_batch(&self, input: &PublishBatchInput) -> Result<PublishBatchResponse> {
+        let response = self.send(
+            input,
+            "PublishBatch",
+            vec![
+                ("AuthorizationError", AUTHORIZATION_ERROR),
+                ("BatchEntryIdsNotDistinct", BATCH_ENTRY_IDS_NOT_DISTINCT),
+                ("BatchRequestTooLong", BATCH_REQUEST_TOO_LONG),
+                ("EmptyBatchRequest", EMPTY_BATCH_REQUEST),
+                ("EndpointDisabled", ENDPOINT_DISABLED),
+                ("InternalError", INTERNAL_ERROR),
+                ("InvalidBatchEntryId", INVALID_BATCH_ENTRY_ID),
+                ("InvalidParameter", INVALID_PARAMETER),
+                ("ParameterValueInvalid", INVALID_PARAMETER_VALUE),
+                ("InvalidSecurity", INVALID_SECURITY),
+                ("KMSAccessDenied", KMS_ACCESS_DENIED),
+                ("KMSDisabled", KMS_DISABLED),
+                ("KMSInvalidState", KMS_INVALID_STATE),
+                ("KMSNotFound", KMS_NOT_FOUND),
+                ("KMSOptInRequired", KMS_OPT_IN_REQUIRED),
+                ("KMSThrottling", KMS_THROTTLING),
+                ("NotFound", NOT_FOUND),
+                ("PlatformApplicationDisabled", PLATFORM_APPLICATION_DISABLED),
+                (
+                    "TooManyEntriesInBatchRequest",
+                    TOO_MANY_ENTRIES_IN_BATCH_REQUEST,
+                ),
+                ("ValidationException", VALIDATION),
+            ],
+        )?;
+        Ok(PublishBatchResponse::from_response(response))
+    }
+
+    /// `subscribe($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn subscribe(&self, input: &SubscribeInput) -> Result<SubscribeResponse> {
+        let response = self.send(
+            input,
+            "Subscribe",
+            vec![
+                ("AuthorizationError", AUTHORIZATION_ERROR),
+                ("FilterPolicyLimitExceeded", FILTER_POLICY_LIMIT_EXCEEDED),
+                ("InternalError", INTERNAL_ERROR),
+                ("InvalidParameter", INVALID_PARAMETER),
+                ("InvalidSecurity", INVALID_SECURITY),
+                ("NotFound", NOT_FOUND),
+                ("ReplayLimitExceeded", REPLAY_LIMIT_EXCEEDED),
+                ("SubscriptionLimitExceeded", SUBSCRIPTION_LIMIT_EXCEEDED),
+            ],
+        )?;
+        Ok(SubscribeResponse::from_response(response))
+    }
+
+    /// `unsubscribe($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn unsubscribe(&self, input: &UnsubscribeInput) -> Result<ResultBase> {
+        let response = self.send(
+            input,
+            "Unsubscribe",
+            vec![
+                ("AuthorizationError", AUTHORIZATION_ERROR),
+                ("InternalError", INTERNAL_ERROR),
+                ("InvalidParameter", INVALID_PARAMETER),
+                ("InvalidSecurity", INVALID_SECURITY),
+                ("NotFound", NOT_FOUND),
+            ],
+        )?;
+        Ok(ResultBase::new(response))
     }
 }

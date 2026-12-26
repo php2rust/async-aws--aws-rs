@@ -14,6 +14,7 @@ path = "tests/main.rs"
 
 [dependencies]
 async-aws-core = { workspace = true }
+php-date = { workspace = true }
 php-value = { workspace = true }
 
 [dev-dependencies]

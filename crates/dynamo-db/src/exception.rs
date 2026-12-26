@@ -3,14 +3,17 @@
 //! AWS error code.
 //!
 //! `ConditionalCheckFailedException::getItem()` is
-//! [`conditional_check_failed_item`].
+//! [`conditional_check_failed_item`], and
+//! `TransactionCanceledException::getCancellationReasons()` is
+//! [`transaction_cancellation_reasons`].
 //!
-//! Upstream: async-aws/dynamo-db src/Exception/ConditionalCheckFailedException.php src/Exception/InternalServerErrorException.php src/Exception/ItemCollectionSizeLimitExceededException.php src/Exception/LimitExceededException.php src/Exception/ProvisionedThroughputExceededException.php src/Exception/ReplicatedWriteConflictException.php src/Exception/RequestLimitExceededException.php src/Exception/ResourceInUseException.php src/Exception/ResourceNotFoundException.php src/Exception/ThrottlingException.php src/Exception/TransactionConflictException.php
+//! Upstream: async-aws/dynamo-db src/Exception/ConditionalCheckFailedException.php src/Exception/InternalServerErrorException.php src/Exception/ItemCollectionSizeLimitExceededException.php src/Exception/LimitExceededException.php src/Exception/ProvisionedThroughputExceededException.php src/Exception/ReplicatedWriteConflictException.php src/Exception/RequestLimitExceededException.php src/Exception/ResourceInUseException.php src/Exception/ResourceNotFoundException.php src/Exception/ThrottlingException.php src/Exception/TransactionConflictException.php src/Exception/DuplicateItemException.php src/Exception/IdempotentParameterMismatchException.php src/Exception/TransactionCanceledException.php src/Exception/TransactionInProgressException.php
 
 use async_aws_core::exception::{HttpException, HttpExceptionClass, HttpKind};
+use async_aws_core::json;
 
-use crate::result::attribute_map;
-use crate::value_object::AttributeMap;
+use crate::result::read;
+use crate::value_object::{AttributeMap, CancellationReason};
 
 /// `ConditionalCheckFailedException`.
 pub const CONDITIONAL_CHECK_FAILED: HttpExceptionClass = HttpExceptionClass::new(
@@ -84,5 +87,39 @@ pub const TRANSACTION_CONFLICT: HttpExceptionClass = HttpExceptionClass::new(
 #[must_use]
 pub fn conditional_check_failed_item(exception: &HttpException) -> AttributeMap {
     let data = exception.get_response().to_array(false).unwrap_or_default();
-    attribute_map(&data, "Item")
+    json::filled(&data, "Item").map_or_default(read::attribute_map)
 }
+
+/// `TransactionCanceledException::getCancellationReasons()`: why each
+/// item of the transaction was or was not the cause, in the order of the
+/// request.
+#[must_use]
+pub fn transaction_cancellation_reasons(exception: &HttpException) -> Vec<CancellationReason> {
+    let data = exception.get_response().to_array(false).unwrap_or_default();
+    json::filled(&data, "CancellationReasons")
+        .map_or_default(|list| json::items(list, read::cancellation_reason))
+}
+
+/// `DuplicateItemException`.
+pub const DUPLICATE_ITEM: HttpExceptionClass = HttpExceptionClass::new(
+    "AsyncAws\\DynamoDb\\Exception\\DuplicateItemException",
+    HttpKind::Client,
+);
+
+/// `IdempotentParameterMismatchException`.
+pub const IDEMPOTENT_PARAMETER_MISMATCH: HttpExceptionClass = HttpExceptionClass::new(
+    "AsyncAws\\DynamoDb\\Exception\\IdempotentParameterMismatchException",
+    HttpKind::Client,
+);
+
+/// `TransactionCanceledException`.
+pub const TRANSACTION_CANCELED: HttpExceptionClass = HttpExceptionClass::new(
+    "AsyncAws\\DynamoDb\\Exception\\TransactionCanceledException",
+    HttpKind::Client,
+);
+
+/// `TransactionInProgressException`.
+pub const TRANSACTION_IN_PROGRESS: HttpExceptionClass = HttpExceptionClass::new(
+    "AsyncAws\\DynamoDb\\Exception\\TransactionInProgressException",
+    HttpKind::Client,
+);

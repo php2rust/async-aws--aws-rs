@@ -2,6 +2,20 @@
 //!
 //! Upstream: async-aws/sns src/ValueObject/MessageAttributeValue.php
 
+mod batch_result_error_entry;
+mod publish_batch_request_entry;
+mod publish_batch_result_entry;
+mod subscription;
+mod tag;
+mod topic;
+
+pub use batch_result_error_entry::BatchResultErrorEntry;
+pub use publish_batch_request_entry::PublishBatchRequestEntry;
+pub use publish_batch_result_entry::PublishBatchResultEntry;
+pub use subscription::Subscription;
+pub use tag::Tag;
+pub use topic::Topic;
+
 use php_value::{PhpArray, Value, base64};
 
 /// `MessageAttributeValue`: a typed message attribute (`String`,
@@ -29,5 +43,23 @@ impl MessageAttributeValue {
             payload.insert("BinaryValue", Value::from(base64::encode(value)));
         }
         payload
+    }
+
+    /// `getBinaryValue()`.
+    #[must_use]
+    pub fn get_binary_value(&self) -> Option<&[u8]> {
+        self.binary_value.as_deref()
+    }
+
+    /// `getDataType()`.
+    #[must_use]
+    pub fn get_data_type(&self) -> &str {
+        &self.data_type
+    }
+
+    /// `getStringValue()`.
+    #[must_use]
+    pub fn get_string_value(&self) -> Option<&str> {
+        self.string_value.as_deref()
     }
 }

@@ -19,16 +19,23 @@ use async_aws_core::result::{LazyResult, MockableResult as _};
 use async_aws_core::{Shared, SharedHttpClient, SharedLogger};
 
 use crate::exception::{
-    CONDITIONAL_CHECK_FAILED, INTERNAL_SERVER_ERROR, ITEM_COLLECTION_SIZE_LIMIT_EXCEEDED,
-    LIMIT_EXCEEDED, PROVISIONED_THROUGHPUT_EXCEEDED, REPLICATED_WRITE_CONFLICT,
-    REQUEST_LIMIT_EXCEEDED, RESOURCE_IN_USE, RESOURCE_NOT_FOUND, THROTTLING, TRANSACTION_CONFLICT,
+    CONDITIONAL_CHECK_FAILED, DUPLICATE_ITEM, IDEMPOTENT_PARAMETER_MISMATCH, INTERNAL_SERVER_ERROR,
+    ITEM_COLLECTION_SIZE_LIMIT_EXCEEDED, LIMIT_EXCEEDED, PROVISIONED_THROUGHPUT_EXCEEDED,
+    REPLICATED_WRITE_CONFLICT, REQUEST_LIMIT_EXCEEDED, RESOURCE_IN_USE, RESOURCE_NOT_FOUND,
+    THROTTLING, TRANSACTION_CANCELED, TRANSACTION_CONFLICT, TRANSACTION_IN_PROGRESS,
 };
 use crate::input::{
-    CreateTableInput, DeleteItemInput, DescribeTableInput, GetItemInput, PutItemInput,
+    BatchGetItemInput, BatchWriteItemInput, CreateTableInput, DeleteItemInput, DeleteTableInput,
+    DescribeEndpointsRequest, DescribeTableInput, ExecuteStatementInput, GetItemInput,
+    ListTablesInput, PutItemInput, QueryInput, ScanInput, TransactWriteItemsInput, UpdateItemInput,
+    UpdateTableInput, UpdateTimeToLiveInput,
 };
 use crate::result::{
-    CreateTableOutput, DeleteItemOutput, DescribeTableOutput, GetItemOutput, PutItemOutput,
-    TableExistsWaiter,
+    BatchGetItemOutput, BatchWriteItemOutput, CreateTableOutput, DeleteItemOutput,
+    DeleteTableOutput, DescribeEndpointsResponse, DescribeTableOutput, ExecuteStatementOutput,
+    GetItemOutput, ListTablesOutput, PutItemOutput, QueryOutput, ScanOutput, TableExistsWaiter,
+    TableNotExistsWaiter, TransactWriteItemsOutput, UpdateItemOutput, UpdateTableOutput,
+    UpdateTimeToLiveOutput,
 };
 
 /// An operation's exception mapping: AWS error code => class.
@@ -184,14 +191,20 @@ impl DynamoDbClient {
         self.api.get_configuration()
     }
 
-    fn send(&self, input: &dyn Input, operation: &str, mapping: Mapping) -> Result<Response> {
+    fn send(
+        &self,
+        input: &dyn Input,
+        operation: &str,
+        mapping: Mapping,
+        uses_endpoint_discovery: bool,
+    ) -> Result<Response> {
         self.api.get_response(
             input.request()?,
             Some(RequestContext {
                 operation: Some(operation.to_owned()),
                 region: input.get_region().map(str::to_owned),
                 exception_mapping: mapping,
-                uses_endpoint_discovery: true,
+                uses_endpoint_discovery,
                 ..RequestContext::default()
             }),
         )
@@ -212,6 +225,7 @@ impl DynamoDbClient {
                 ("LimitExceededException", LIMIT_EXCEEDED),
                 ("ResourceInUseException", RESOURCE_IN_USE),
             ],
+            true,
         )?;
         Ok(CreateTableOutput::from_lazy(LazyResult::new(response)))
     }
@@ -223,13 +237,17 @@ impl DynamoDbClient {
     /// An `InvalidArgument` for an incomplete input, or what sending the
     /// request throws.
     pub fn delete_item(&self, input: &DeleteItemInput) -> Result<DeleteItemOutput> {
-        let response = self.send(input, "DeleteItem", item_write_mapping())?;
+        let response = self.send(input, "DeleteItem", item_write_mapping(), true)?;
         Ok(DeleteItemOutput::from_lazy(LazyResult::new(response)))
     }
 
     /// The response of `describeTable()`, which `tableExists()` and its
     /// waiter read too.
-    pub(crate) fn describe_table_response(&self, input: &DescribeTableInput) -> Result<Response> {
+    pub(crate) fn describe_table_response(
+        &self,
+        input: &DescribeTableInput,
+        uses_endpoint_discovery: bool,
+    ) -> Result<Response> {
         self.send(
             input,
             "DescribeTable",
@@ -237,6 +255,7 @@ impl DynamoDbClient {
                 ("InternalServerError", INTERNAL_SERVER_ERROR),
                 ("ResourceNotFoundException", RESOURCE_NOT_FOUND),
             ],
+            uses_endpoint_discovery,
         )
     }
 
@@ -247,7 +266,7 @@ impl DynamoDbClient {
     /// An `InvalidArgument` for an incomplete input, or what sending the
     /// request throws.
     pub fn describe_table(&self, input: &DescribeTableInput) -> Result<DescribeTableOutput> {
-        let response = self.describe_table_response(input)?;
+        let response = self.describe_table_response(input, true)?;
         Ok(DescribeTableOutput::from_lazy(LazyResult::new(response)))
     }
 
@@ -271,6 +290,7 @@ impl DynamoDbClient {
                 ("ResourceNotFoundException", RESOURCE_NOT_FOUND),
                 ("ThrottlingException", THROTTLING),
             ],
+            true,
         )?;
         Ok(GetItemOutput::from_lazy(LazyResult::new(response)))
     }
@@ -282,7 +302,7 @@ impl DynamoDbClient {
     /// An `InvalidArgument` for an incomplete input, or what sending the
     /// request throws.
     pub fn put_item(&self, input: &PutItemInput) -> Result<PutItemOutput> {
-        let response = self.send(input, "PutItem", item_write_mapping())?;
+        let response = self.send(input, "PutItem", item_write_mapping(), true)?;
         Ok(PutItemOutput::from_lazy(LazyResult::new(response)))
     }
 
@@ -293,11 +313,338 @@ impl DynamoDbClient {
     /// An `InvalidArgument` for an incomplete input, or what sending the
     /// request throws.
     pub fn table_exists(&self, input: &DescribeTableInput) -> Result<TableExistsWaiter> {
-        let response = self.describe_table_response(input)?;
+        let response = self.describe_table_response(input, false)?;
         Ok(TableExistsWaiter::new(
             response,
             self.clone(),
             input.clone(),
         ))
+    }
+
+    /// `tableNotExists($input)`: a waiter on `DescribeTable`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn table_not_exists(&self, input: &DescribeTableInput) -> Result<TableNotExistsWaiter> {
+        let response = self.describe_table_response(input, false)?;
+        Ok(TableNotExistsWaiter::new(
+            response,
+            self.clone(),
+            input.clone(),
+        ))
+    }
+
+    /// `batchGetItem($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn batch_get_item(&self, input: &BatchGetItemInput) -> Result<BatchGetItemOutput> {
+        let response = self.send(
+            input,
+            "BatchGetItem",
+            vec![
+                ("InternalServerError", INTERNAL_SERVER_ERROR),
+                (
+                    "ProvisionedThroughputExceededException",
+                    PROVISIONED_THROUGHPUT_EXCEEDED,
+                ),
+                ("RequestLimitExceeded", REQUEST_LIMIT_EXCEEDED),
+                ("ResourceNotFoundException", RESOURCE_NOT_FOUND),
+                ("ThrottlingException", THROTTLING),
+            ],
+            true,
+        )?;
+        Ok(BatchGetItemOutput::new(
+            response,
+            self.clone(),
+            input.clone(),
+        ))
+    }
+
+    /// `batchWriteItem($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn batch_write_item(&self, input: &BatchWriteItemInput) -> Result<BatchWriteItemOutput> {
+        let response = self.send(
+            input,
+            "BatchWriteItem",
+            vec![
+                ("InternalServerError", INTERNAL_SERVER_ERROR),
+                (
+                    "ItemCollectionSizeLimitExceededException",
+                    ITEM_COLLECTION_SIZE_LIMIT_EXCEEDED,
+                ),
+                (
+                    "ProvisionedThroughputExceededException",
+                    PROVISIONED_THROUGHPUT_EXCEEDED,
+                ),
+                (
+                    "ReplicatedWriteConflictException",
+                    REPLICATED_WRITE_CONFLICT,
+                ),
+                ("RequestLimitExceeded", REQUEST_LIMIT_EXCEEDED),
+                ("ResourceNotFoundException", RESOURCE_NOT_FOUND),
+                ("ThrottlingException", THROTTLING),
+            ],
+            true,
+        )?;
+        Ok(BatchWriteItemOutput::from_response(response))
+    }
+
+    /// `deleteTable($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn delete_table(&self, input: &DeleteTableInput) -> Result<DeleteTableOutput> {
+        let response = self.send(
+            input,
+            "DeleteTable",
+            vec![
+                ("InternalServerError", INTERNAL_SERVER_ERROR),
+                ("LimitExceededException", LIMIT_EXCEEDED),
+                ("ResourceInUseException", RESOURCE_IN_USE),
+                ("ResourceNotFoundException", RESOURCE_NOT_FOUND),
+            ],
+            true,
+        )?;
+        Ok(DeleteTableOutput::from_response(response))
+    }
+
+    /// `describeEndpoints($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn describe_endpoints(
+        &self,
+        input: &DescribeEndpointsRequest,
+    ) -> Result<DescribeEndpointsResponse> {
+        let response = self.send(input, "DescribeEndpoints", vec![], false)?;
+        Ok(DescribeEndpointsResponse::from_response(response))
+    }
+
+    /// `executeStatement($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn execute_statement(
+        &self,
+        input: &ExecuteStatementInput,
+    ) -> Result<ExecuteStatementOutput> {
+        let response = self.send(
+            input,
+            "ExecuteStatement",
+            vec![
+                ("ConditionalCheckFailedException", CONDITIONAL_CHECK_FAILED),
+                ("DuplicateItemException", DUPLICATE_ITEM),
+                ("InternalServerError", INTERNAL_SERVER_ERROR),
+                (
+                    "ItemCollectionSizeLimitExceededException",
+                    ITEM_COLLECTION_SIZE_LIMIT_EXCEEDED,
+                ),
+                (
+                    "ProvisionedThroughputExceededException",
+                    PROVISIONED_THROUGHPUT_EXCEEDED,
+                ),
+                ("RequestLimitExceeded", REQUEST_LIMIT_EXCEEDED),
+                ("ResourceNotFoundException", RESOURCE_NOT_FOUND),
+                ("ThrottlingException", THROTTLING),
+                ("TransactionConflictException", TRANSACTION_CONFLICT),
+            ],
+            false,
+        )?;
+        Ok(ExecuteStatementOutput::from_response(response))
+    }
+
+    /// `listTables($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn list_tables(&self, input: &ListTablesInput) -> Result<ListTablesOutput> {
+        let response = self.send(
+            input,
+            "ListTables",
+            vec![("InternalServerError", INTERNAL_SERVER_ERROR)],
+            true,
+        )?;
+        Ok(ListTablesOutput::new(response, self.clone(), input.clone()))
+    }
+
+    /// `query($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn query(&self, input: &QueryInput) -> Result<QueryOutput> {
+        let response = self.send(
+            input,
+            "Query",
+            vec![
+                ("InternalServerError", INTERNAL_SERVER_ERROR),
+                (
+                    "ProvisionedThroughputExceededException",
+                    PROVISIONED_THROUGHPUT_EXCEEDED,
+                ),
+                ("RequestLimitExceeded", REQUEST_LIMIT_EXCEEDED),
+                ("ResourceNotFoundException", RESOURCE_NOT_FOUND),
+                ("ThrottlingException", THROTTLING),
+            ],
+            true,
+        )?;
+        Ok(QueryOutput::new(response, self.clone(), input.clone()))
+    }
+
+    /// `scan($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn scan(&self, input: &ScanInput) -> Result<ScanOutput> {
+        let response = self.send(
+            input,
+            "Scan",
+            vec![
+                ("InternalServerError", INTERNAL_SERVER_ERROR),
+                (
+                    "ProvisionedThroughputExceededException",
+                    PROVISIONED_THROUGHPUT_EXCEEDED,
+                ),
+                ("RequestLimitExceeded", REQUEST_LIMIT_EXCEEDED),
+                ("ResourceNotFoundException", RESOURCE_NOT_FOUND),
+                ("ThrottlingException", THROTTLING),
+            ],
+            true,
+        )?;
+        Ok(ScanOutput::new(response, self.clone(), input.clone()))
+    }
+
+    /// `transactWriteItems($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn transact_write_items(
+        &self,
+        input: &TransactWriteItemsInput,
+    ) -> Result<TransactWriteItemsOutput> {
+        let response = self.send(
+            input,
+            "TransactWriteItems",
+            vec![
+                (
+                    "IdempotentParameterMismatchException",
+                    IDEMPOTENT_PARAMETER_MISMATCH,
+                ),
+                ("InternalServerError", INTERNAL_SERVER_ERROR),
+                (
+                    "ProvisionedThroughputExceededException",
+                    PROVISIONED_THROUGHPUT_EXCEEDED,
+                ),
+                ("RequestLimitExceeded", REQUEST_LIMIT_EXCEEDED),
+                ("ResourceNotFoundException", RESOURCE_NOT_FOUND),
+                ("ThrottlingException", THROTTLING),
+                ("TransactionCanceledException", TRANSACTION_CANCELED),
+                ("TransactionInProgressException", TRANSACTION_IN_PROGRESS),
+            ],
+            true,
+        )?;
+        Ok(TransactWriteItemsOutput::from_response(response))
+    }
+
+    /// `updateItem($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn update_item(&self, input: &UpdateItemInput) -> Result<UpdateItemOutput> {
+        let response = self.send(
+            input,
+            "UpdateItem",
+            vec![
+                ("ConditionalCheckFailedException", CONDITIONAL_CHECK_FAILED),
+                ("InternalServerError", INTERNAL_SERVER_ERROR),
+                (
+                    "ItemCollectionSizeLimitExceededException",
+                    ITEM_COLLECTION_SIZE_LIMIT_EXCEEDED,
+                ),
+                (
+                    "ProvisionedThroughputExceededException",
+                    PROVISIONED_THROUGHPUT_EXCEEDED,
+                ),
+                (
+                    "ReplicatedWriteConflictException",
+                    REPLICATED_WRITE_CONFLICT,
+                ),
+                ("RequestLimitExceeded", REQUEST_LIMIT_EXCEEDED),
+                ("ResourceNotFoundException", RESOURCE_NOT_FOUND),
+                ("ThrottlingException", THROTTLING),
+                ("TransactionConflictException", TRANSACTION_CONFLICT),
+            ],
+            true,
+        )?;
+        Ok(UpdateItemOutput::from_response(response))
+    }
+
+    /// `updateTable($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn update_table(&self, input: &UpdateTableInput) -> Result<UpdateTableOutput> {
+        let response = self.send(
+            input,
+            "UpdateTable",
+            vec![
+                ("InternalServerError", INTERNAL_SERVER_ERROR),
+                ("LimitExceededException", LIMIT_EXCEEDED),
+                ("ResourceInUseException", RESOURCE_IN_USE),
+                ("ResourceNotFoundException", RESOURCE_NOT_FOUND),
+            ],
+            true,
+        )?;
+        Ok(UpdateTableOutput::from_response(response))
+    }
+
+    /// `updateTimeToLive($input)`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidArgument` for an incomplete input, or what sending the
+    /// request throws.
+    pub fn update_time_to_live(
+        &self,
+        input: &UpdateTimeToLiveInput,
+    ) -> Result<UpdateTimeToLiveOutput> {
+        let response = self.send(
+            input,
+            "UpdateTimeToLive",
+            vec![
+                ("InternalServerError", INTERNAL_SERVER_ERROR),
+                ("LimitExceededException", LIMIT_EXCEEDED),
+                ("ResourceInUseException", RESOURCE_IN_USE),
+                ("ResourceNotFoundException", RESOURCE_NOT_FOUND),
+            ],
+            true,
+        )?;
+        Ok(UpdateTimeToLiveOutput::from_response(response))
     }
 }

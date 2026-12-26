@@ -16,6 +16,7 @@ path = "tests/main.rs"
 async-aws-core = { workspace = true }
 php-date = { workspace = true }
 php-value = { workspace = true }
+uuid = { version = "1", default-features = false, features = ["std", "v4"] }
 
 [dev-dependencies]
 psr-log = { workspace = true }

@@ -3,6 +3,26 @@
 //!
 //! Upstream: async-aws/sns src/Input/PublishInput.php
 
+mod create_platform_endpoint_input;
+mod create_topic_input;
+mod delete_endpoint_input;
+mod delete_topic_input;
+mod list_subscriptions_by_topic_input;
+mod list_topics_input;
+mod publish_batch_input;
+mod subscribe_input;
+mod unsubscribe_input;
+
+pub use create_platform_endpoint_input::CreatePlatformEndpointInput;
+pub use create_topic_input::CreateTopicInput;
+pub use delete_endpoint_input::DeleteEndpointInput;
+pub use delete_topic_input::DeleteTopicInput;
+pub use list_subscriptions_by_topic_input::ListSubscriptionsByTopicInput;
+pub use list_topics_input::ListTopicsInput;
+pub use publish_batch_input::PublishBatchInput;
+pub use subscribe_input::SubscribeInput;
+pub use unsubscribe_input::UnsubscribeInput;
+
 use async_aws_core::exception::{Error, Result};
 use async_aws_core::input::Input;
 use async_aws_core::request::Request;

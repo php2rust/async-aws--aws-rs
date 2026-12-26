@@ -3,6 +3,7 @@
 //!
 //! Upstream: none
 
+pub mod enums;
 pub mod exception;
 pub mod input;
 pub mod result;

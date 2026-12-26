@@ -1,8 +1,38 @@
-//! The SES value objects `SendEmail` sends. Only the fields the Symfony
-//! mailer bridge can set are ported: attachments, `TemplateContent` and
-//! `ConfigurationOverrides` are not.
+//! The SES value objects `SendEmail` sends.
 //!
-//! Upstream: async-aws/ses src/ValueObject/Body.php src/ValueObject/Content.php src/ValueObject/Destination.php src/ValueObject/EmailContent.php src/ValueObject/ListManagementOptions.php src/ValueObject/Message.php src/ValueObject/MessageHeader.php src/ValueObject/MessageTag.php src/ValueObject/RawMessage.php src/ValueObject/Template.php
+//! Upstream: async-aws/ses src/ValueObject/Body.php src/ValueObject/Content.php src/ValueObject/Destination.php src/ValueObject/ListManagementOptions.php src/ValueObject/MessageHeader.php src/ValueObject/MessageTag.php src/ValueObject/RawMessage.php
+
+mod attachment;
+mod configuration_overrides;
+mod dkim_attributes;
+mod dkim_signing_attributes;
+mod email_content;
+mod email_template_content;
+mod mail_from_attributes;
+mod message;
+mod soa_record;
+mod suppressed_destination;
+mod suppressed_destination_attributes;
+mod tag;
+mod template;
+mod tracking_configuration_overrides;
+mod verification_info;
+
+pub use attachment::Attachment;
+pub use configuration_overrides::ConfigurationOverrides;
+pub use dkim_attributes::DkimAttributes;
+pub use dkim_signing_attributes::DkimSigningAttributes;
+pub use email_content::EmailContent;
+pub use email_template_content::EmailTemplateContent;
+pub use mail_from_attributes::MailFromAttributes;
+pub use message::Message;
+pub use soa_record::SoaRecord;
+pub use suppressed_destination::SuppressedDestination;
+pub use suppressed_destination_attributes::SuppressedDestinationAttributes;
+pub use tag::Tag;
+pub use template::Template;
+pub use tracking_configuration_overrides::TrackingConfigurationOverrides;
+pub use verification_info::VerificationInfo;
 
 use php_value::{PhpArray, Value, base64};
 
@@ -10,13 +40,6 @@ use php_value::{PhpArray, Value, base64};
 pub(crate) fn string_list(values: &[String]) -> Value {
     Value::Array(PhpArray::list(
         values.iter().map(|value| Value::from(value.as_str())),
-    ))
-}
-
-/// A list of value objects, each as its `requestBody()`.
-fn body_list<T>(values: &[T], body: fn(&T) -> PhpArray) -> Value {
-    Value::Array(PhpArray::list(
-        values.iter().map(|value| Value::Array(body(value))),
     ))
 }
 
@@ -50,6 +73,24 @@ impl Destination {
             payload.insert("BccAddresses", string_list(values));
         }
         payload
+    }
+
+    /// `getBccAddresses()`.
+    #[must_use]
+    pub fn get_bcc_addresses(&self) -> &[String] {
+        self.bcc_addresses.as_deref().unwrap_or_default()
+    }
+
+    /// `getCcAddresses()`.
+    #[must_use]
+    pub fn get_cc_addresses(&self) -> &[String] {
+        self.cc_addresses.as_deref().unwrap_or_default()
+    }
+
+    /// `getToAddresses()`.
+    #[must_use]
+    pub fn get_to_addresses(&self) -> &[String] {
+        self.to_addresses.as_deref().unwrap_or_default()
     }
 }
 
@@ -91,6 +132,18 @@ impl Content {
         }
         payload
     }
+
+    /// `getCharset()`.
+    #[must_use]
+    pub fn get_charset(&self) -> Option<&str> {
+        self.charset.as_deref()
+    }
+
+    /// `getData()`.
+    #[must_use]
+    pub fn get_data(&self) -> &str {
+        &self.data
+    }
 }
 
 /// `Body`: the text and HTML parts of a simple message.
@@ -115,6 +168,18 @@ impl Body {
         }
         payload
     }
+
+    /// `getHtml()`.
+    #[must_use]
+    pub const fn get_html(&self) -> Option<&Content> {
+        self.html.as_ref()
+    }
+
+    /// `getText()`.
+    #[must_use]
+    pub const fn get_text(&self) -> Option<&Content> {
+        self.text.as_ref()
+    }
 }
 
 /// `MessageHeader`: a custom header of a simple or template message.
@@ -135,30 +200,17 @@ impl MessageHeader {
         payload.insert("Value", Value::from(self.value.as_str()));
         payload
     }
-}
 
-/// `Message`: a simple message, which SES formats.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct Message {
-    /// `Subject` (required).
-    pub subject: Content,
-    /// `Body` (required).
-    pub body: Body,
-    /// `Headers`.
-    pub headers: Option<Vec<MessageHeader>>,
-}
-
-impl Message {
-    /// `requestBody()`.
+    /// `getName()`.
     #[must_use]
-    pub fn request_body(&self) -> PhpArray {
-        let mut payload = PhpArray::new();
-        payload.insert("Subject", Value::Array(self.subject.request_body()));
-        payload.insert("Body", Value::Array(self.body.request_body()));
-        if let Some(headers) = &self.headers {
-            payload.insert("Headers", body_list(headers, MessageHeader::request_body));
-        }
-        payload
+    pub fn get_name(&self) -> &str {
+        &self.name
+    }
+
+    /// `getValue()`.
+    #[must_use]
+    pub fn get_value(&self) -> &str {
+        &self.value
     }
 }
 
@@ -177,72 +229,11 @@ impl RawMessage {
         payload.insert("Data", Value::from(base64::encode(&self.data)));
         payload
     }
-}
 
-/// `Template`: a message built from a stored template.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-#[expect(
-    clippy::struct_field_names,
-    reason = "the fields keep the upstream names TemplateName, TemplateArn and TemplateData"
-)]
-pub struct Template {
-    /// `TemplateName`.
-    pub template_name: Option<String>,
-    /// `TemplateArn`.
-    pub template_arn: Option<String>,
-    /// `TemplateData`: the JSON object of the replacement values.
-    pub template_data: Option<String>,
-    /// `Headers`.
-    pub headers: Option<Vec<MessageHeader>>,
-}
-
-impl Template {
-    /// `requestBody()`.
+    /// `getData()`.
     #[must_use]
-    pub fn request_body(&self) -> PhpArray {
-        let mut payload = PhpArray::new();
-        if let Some(name) = &self.template_name {
-            payload.insert("TemplateName", Value::from(name.as_str()));
-        }
-        if let Some(arn) = &self.template_arn {
-            payload.insert("TemplateArn", Value::from(arn.as_str()));
-        }
-        if let Some(data) = &self.template_data {
-            payload.insert("TemplateData", Value::from(data.as_str()));
-        }
-        if let Some(headers) = &self.headers {
-            payload.insert("Headers", body_list(headers, MessageHeader::request_body));
-        }
-        payload
-    }
-}
-
-/// `EmailContent`: a simple, raw or template message.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct EmailContent {
-    /// `Simple`.
-    pub simple: Option<Message>,
-    /// `Raw`.
-    pub raw: Option<RawMessage>,
-    /// `Template`.
-    pub template: Option<Template>,
-}
-
-impl EmailContent {
-    /// `requestBody()`.
-    #[must_use]
-    pub fn request_body(&self) -> PhpArray {
-        let mut payload = PhpArray::new();
-        if let Some(simple) = &self.simple {
-            payload.insert("Simple", Value::Array(simple.request_body()));
-        }
-        if let Some(raw) = &self.raw {
-            payload.insert("Raw", Value::Array(raw.request_body()));
-        }
-        if let Some(template) = &self.template {
-            payload.insert("Template", Value::Array(template.request_body()));
-        }
-        payload
+    pub fn get_data(&self) -> &[u8] {
+        &self.data
     }
 }
 
@@ -263,6 +254,18 @@ impl MessageTag {
         payload.insert("Name", Value::from(self.name.as_str()));
         payload.insert("Value", Value::from(self.value.as_str()));
         payload
+    }
+
+    /// `getName()`.
+    #[must_use]
+    pub fn get_name(&self) -> &str {
+        &self.name
+    }
+
+    /// `getValue()`.
+    #[must_use]
+    pub fn get_value(&self) -> &str {
+        &self.value
     }
 }
 
@@ -288,5 +291,17 @@ impl ListManagementOptions {
             payload.insert("TopicName", Value::from(topic.as_str()));
         }
         payload
+    }
+
+    /// `getContactListName()`.
+    #[must_use]
+    pub fn get_contact_list_name(&self) -> &str {
+        &self.contact_list_name
+    }
+
+    /// `getTopicName()`.
+    #[must_use]
+    pub fn get_topic_name(&self) -> Option<&str> {
+        self.topic_name.as_deref()
     }
 }

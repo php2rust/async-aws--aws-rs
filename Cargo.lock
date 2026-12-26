@@ -91,6 +91,7 @@ dependencies = [
  "psr-log",
  "rstest",
  "symfony-http-client",
+ "uuid",
 ]
 
 [[package]]
@@ -98,6 +99,7 @@ name = "async-aws-ses"
 version = "0.1.0"
 dependencies = [
  "async-aws-core",
+ "php2rust-date",
  "php2rust-value",
  "psr-log",
  "rstest",
@@ -2727,6 +2729,7 @@ version = "1.29.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64"
 dependencies = [
+ "getrandom 0.4.4",
  "js-sys",
  "wasm-bindgen",
 ]

@@ -31,6 +31,13 @@ pub struct Element<'a> {
     nodes: Option<(NodeId, usize)>,
 }
 
+/// `(null !== $v = $xml->Name[0]) ? (string) $v : null`.
+#[must_use]
+pub fn text(element: &Element<'_>, name: &str) -> Option<String> {
+    let child = element.child(name);
+    child.exists().then(|| child.text())
+}
+
 impl<'a> Element<'a> {
     /// The document element.
     #[must_use]
