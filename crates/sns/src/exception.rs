@@ -4,7 +4,7 @@
 //!
 //! Upstream: async-aws/sns src/Exception/AuthorizationErrorException.php src/Exception/EndpointDisabledException.php src/Exception/InternalErrorException.php src/Exception/InvalidParameterException.php src/Exception/InvalidParameterValueException.php src/Exception/InvalidSecurityException.php src/Exception/KMSAccessDeniedException.php src/Exception/KMSDisabledException.php src/Exception/KMSInvalidStateException.php src/Exception/KMSNotFoundException.php src/Exception/KMSOptInRequiredException.php src/Exception/KMSThrottlingException.php src/Exception/NotFoundException.php src/Exception/PlatformApplicationDisabledException.php src/Exception/ValidationException.php src/Exception/BatchEntryIdsNotDistinctException.php src/Exception/BatchRequestTooLongException.php src/Exception/ConcurrentAccessException.php src/Exception/EmptyBatchRequestException.php src/Exception/FilterPolicyLimitExceededException.php src/Exception/InvalidBatchEntryIdException.php src/Exception/InvalidStateException.php src/Exception/ReplayLimitExceededException.php src/Exception/StaleTagException.php src/Exception/SubscriptionLimitExceededException.php src/Exception/TagLimitExceededException.php src/Exception/TagPolicyException.php src/Exception/TooManyEntriesInBatchRequestException.php src/Exception/TopicLimitExceededException.php
 
-use async_aws_core::exception::{HttpExceptionClass, HttpKind};
+use php2rs_async_aws_core::exception::{HttpExceptionClass, HttpKind};
 
 /// `AuthorizationErrorException`.
 pub const AUTHORIZATION_ERROR: HttpExceptionClass = HttpExceptionClass::new(

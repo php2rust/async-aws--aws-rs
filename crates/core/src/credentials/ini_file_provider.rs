@@ -7,8 +7,9 @@
 //!
 //! Upstream: async-aws/core src/Credentials/IniFileProvider.php
 
-use php_value::PhpArray;
-use psr_log::{ContextValue, NullLogger};
+use php2rs_compatibility_tools::value;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_php_fig_log::{ContextValue, NullLogger};
 
 use super::{
     CredentialProvider, Credentials, IniFileLoader, KEY_ACCESS_KEY_ID, KEY_REGION, KEY_ROLE_ARN,
@@ -62,7 +63,7 @@ impl IniFileProvider {
         mut circular: Vec<String>,
     ) -> Result<Option<Credentials>> {
         if circular.iter().any(|seen| seen == profile) {
-            let previous = php_value::Value::Array(PhpArray::list(
+            let previous = value::Value::Array(PhpArray::list(
                 circular.iter().map(|name| name.as_str().into()),
             ));
             self.logger.warning(

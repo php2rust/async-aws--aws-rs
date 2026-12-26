@@ -2,21 +2,21 @@
 
 use std::str;
 
-use async_aws_core::abstract_api::ApiDefinition as _;
-use async_aws_core::configuration::Configuration;
-use async_aws_core::credentials::NullProvider;
-use async_aws_core::{Shared, stream};
-use async_aws_ses::SesClient;
-use async_aws_ses::enums::dkim_signing_attributes_origin;
-use async_aws_ses::input::{
+use php2rs_async_aws_core::abstract_api::ApiDefinition as _;
+use php2rs_async_aws_core::configuration::Configuration;
+use php2rs_async_aws_core::credentials::NullProvider;
+use php2rs_async_aws_core::{Shared, stream};
+use php2rs_async_aws_ses::SesClient;
+use php2rs_async_aws_ses::enums::dkim_signing_attributes_origin;
+use php2rs_async_aws_ses::input::{
     CreateEmailIdentityRequest, GetEmailIdentityRequest, GetSuppressedDestinationRequest,
     PutEmailIdentityDkimSigningAttributesRequest, SendEmailRequest,
 };
-use async_aws_ses::ses_client::SesDefinition;
-use async_aws_ses::value_object::{
+use php2rs_async_aws_ses::ses_client::SesDefinition;
+use php2rs_async_aws_ses::value_object::{
     Body, Content, Destination, EmailContent, Message, RawMessage, Template,
 };
-use php_value::{Key, PhpArray, Value, json};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value, json};
 use symfony_http_client::mock_http_client::{MockHttpClient, ResponseFactory};
 use symfony_http_client::response::mock_response::MockResponse;
 

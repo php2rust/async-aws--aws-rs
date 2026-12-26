@@ -1,8 +1,8 @@
 //! Upstream: async-aws/sqs tests/Unit/Input/ListQueuesRequestTest.php
 
-use async_aws_core::input::Input as _;
-use async_aws_core::test::test_case::assert_request_equals_http_request;
-use async_aws_sqs::input::ListQueuesRequest;
+use php2rs_async_aws_core::input::Input as _;
+use php2rs_async_aws_core::test::test_case::assert_request_equals_http_request;
+use php2rs_async_aws_sqs::input::ListQueuesRequest;
 
 #[test]
 fn testRequest() {

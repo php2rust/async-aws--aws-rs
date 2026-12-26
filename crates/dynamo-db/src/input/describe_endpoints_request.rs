@@ -2,10 +2,10 @@
 //!
 //! Upstream: async-aws/dynamo-db src/Input/DescribeEndpointsRequest.php
 
-use async_aws_core::exception::Result;
-use async_aws_core::input::Input;
-use async_aws_core::request::{Request, json_rpc_request};
-use php_value::PhpArray;
+use php2rs_async_aws_core::exception::Result;
+use php2rs_async_aws_core::input::Input;
+use php2rs_async_aws_core::request::{Request, json_rpc_request};
+use php2rs_compatibility_tools::value::PhpArray;
 
 /// `DescribeEndpointsRequest`.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

@@ -23,11 +23,11 @@ pub use publish_batch_input::PublishBatchInput;
 pub use subscribe_input::SubscribeInput;
 pub use unsubscribe_input::UnsubscribeInput;
 
-use async_aws_core::exception::{Error, Result};
-use async_aws_core::input::Input;
-use async_aws_core::request::Request;
-use async_aws_core::stream;
-use php_value::{PhpArray, Value, url};
+use php2rs_async_aws_core::exception::{Error, Result};
+use php2rs_async_aws_core::input::Input;
+use php2rs_async_aws_core::request::Request;
+use php2rs_async_aws_core::stream;
+use php2rs_compatibility_tools::value::{PhpArray, Value, url};
 
 use crate::value_object::MessageAttributeValue;
 

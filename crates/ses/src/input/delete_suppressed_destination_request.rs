@@ -2,11 +2,11 @@
 //!
 //! Upstream: async-aws/ses src/Input/DeleteSuppressedDestinationRequest.php
 
-use async_aws_core::exception::Result;
-use async_aws_core::input::Input;
-use async_aws_core::payload;
-use async_aws_core::request::{QueryValue, Request};
-use async_aws_core::stream;
+use php2rs_async_aws_core::exception::Result;
+use php2rs_async_aws_core::input::Input;
+use php2rs_async_aws_core::payload;
+use php2rs_async_aws_core::request::{QueryValue, Request};
+use php2rs_async_aws_core::stream;
 
 /// `DeleteSuppressedDestinationRequest`.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

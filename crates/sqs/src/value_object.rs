@@ -20,7 +20,7 @@ pub use list_message_move_tasks_result_entry::ListMessageMoveTasksResultEntry;
 pub use send_message_batch_request_entry::SendMessageBatchRequestEntry;
 pub use send_message_batch_result_entry::SendMessageBatchResultEntry;
 
-use php_value::{Key, PhpArray, Value, base64};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value, base64};
 
 /// `MessageAttributeValue`: a typed message attribute (`String`,
 /// `Number`, `Binary` or a custom type), with a string or binary value.

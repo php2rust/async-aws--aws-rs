@@ -32,13 +32,13 @@ pub use update_time_to_live_output::{UpdateTimeToLiveData, UpdateTimeToLiveOutpu
 
 use std::ops::Deref;
 
-use async_aws_core::exception::{HttpException, Result};
-use async_aws_core::response::Response;
-use async_aws_core::result::LazyResult;
-use async_aws_core::result_type;
-use async_aws_core::waiter::{Waiter, WaiterDefinition, WaiterState};
-use async_aws_core::{json, php};
-use php_value::Value;
+use php2rs_async_aws_core::exception::{HttpException, Result};
+use php2rs_async_aws_core::response::Response;
+use php2rs_async_aws_core::result::LazyResult;
+use php2rs_async_aws_core::result_type;
+use php2rs_async_aws_core::waiter::{Waiter, WaiterDefinition, WaiterState};
+use php2rs_async_aws_core::{json, php};
+use php2rs_compatibility_tools::value::Value;
 
 use crate::dynamo_db_client::DynamoDbClient;
 use crate::input::DescribeTableInput;

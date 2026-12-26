@@ -2,7 +2,7 @@
 //!
 //! Upstream: async-aws/sqs src/ValueObject/DeleteMessageBatchRequestEntry.php
 
-use php_value::{Key, PhpArray, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 
 /// `DeleteMessageBatchRequestEntry`.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

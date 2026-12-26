@@ -3,8 +3,8 @@
 //!
 //! Upstream: none
 
-use async_aws_core::json;
-use php_value::PhpArray;
+use php2rs_async_aws_core::json;
+use php2rs_compatibility_tools::value::PhpArray;
 
 use crate::enums::{
     behavior_on_mx_failure, dkim_signing_attributes_origin, dkim_signing_key_length, dkim_status,

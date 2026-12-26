@@ -2,10 +2,10 @@
 //!
 //! Upstream: async-aws/sns src/Result/PublishBatchResponse.php
 
-use async_aws_core::exception::{Error, Result};
-use async_aws_core::result::LazyResult;
-use async_aws_core::result_type;
-use async_aws_core::xml;
+use php2rs_async_aws_core::exception::{Error, Result};
+use php2rs_async_aws_core::result::LazyResult;
+use php2rs_async_aws_core::result_type;
+use php2rs_async_aws_core::xml;
 
 use super::read;
 use crate::value_object::{BatchResultErrorEntry, PublishBatchResultEntry};

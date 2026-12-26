@@ -2,9 +2,9 @@
 //!
 //! Upstream: async-aws/ses src/ValueObject/Template.php
 
-use async_aws_core::exception::Result;
-use async_aws_core::payload;
-use php_value::{Key, PhpArray, Value};
+use php2rs_async_aws_core::exception::Result;
+use php2rs_async_aws_core::payload;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 
 use super::{Attachment, EmailTemplateContent, MessageHeader};
 

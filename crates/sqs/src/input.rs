@@ -26,11 +26,11 @@ pub use list_queues_request::ListQueuesRequest;
 pub use send_message_batch_request::SendMessageBatchRequest;
 pub use start_message_move_task_request::StartMessageMoveTaskRequest;
 
-use async_aws_core::exception::{Error, Result};
-use async_aws_core::input::Input;
-use async_aws_core::request::{Request, json_rpc_request};
-use php_value::object::StdClass;
-use php_value::{Key, PhpArray, Value};
+use php2rs_async_aws_core::exception::{Error, Result};
+use php2rs_async_aws_core::input::Input;
+use php2rs_async_aws_core::request::{Request, json_rpc_request};
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 
 use crate::enums::{
     message_system_attribute_name, message_system_attribute_name_for_sends, queue_attribute_name,

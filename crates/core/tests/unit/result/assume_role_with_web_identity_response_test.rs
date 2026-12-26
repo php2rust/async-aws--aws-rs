@@ -1,8 +1,8 @@
 //! Upstream: async-aws/core tests/Unit/Result/AssumeRoleWithWebIdentityResponseTest.php
 
-use async_aws_core::result::MockableResult as _;
-use async_aws_core::sts::AssumeRoleWithWebIdentityResponse;
-use php_date::DateTimeImmutable;
+use php2rs_async_aws_core::result::MockableResult as _;
+use php2rs_async_aws_core::sts::AssumeRoleWithWebIdentityResponse;
+use php2rs_compatibility_tools::date::DateTimeImmutable;
 
 use crate::support::response;
 

@@ -19,9 +19,9 @@ pub use put_email_identity_dkim_signing_attributes_response::{
     PutEmailIdentityDkimSigningAttributesData, PutEmailIdentityDkimSigningAttributesResponse,
 };
 
-use async_aws_core::exception::Result;
-use async_aws_core::php;
-use async_aws_core::result::{LazyResult, MockableResult, ResultBase};
+use php2rs_async_aws_core::exception::Result;
+use php2rs_async_aws_core::php;
+use php2rs_async_aws_core::result::{LazyResult, MockableResult, ResultBase};
 
 /// The fields of `SendEmailResponse`.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

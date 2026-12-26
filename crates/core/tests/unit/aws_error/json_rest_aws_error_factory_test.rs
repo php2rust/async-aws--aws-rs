@@ -1,6 +1,6 @@
 //! Upstream: async-aws/core tests/Unit/AwsError/JsonRestAwsErrorFactoryTest.php
 
-use async_aws_core::aws_error::{AwsErrorFactoryInterface as _, JsonRestAwsErrorFactory};
+use php2rs_async_aws_core::aws_error::{AwsErrorFactoryInterface as _, JsonRestAwsErrorFactory};
 
 use super::error_type_foo;
 

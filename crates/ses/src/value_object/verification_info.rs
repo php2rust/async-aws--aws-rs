@@ -2,7 +2,7 @@
 //!
 //! Upstream: async-aws/ses src/ValueObject/VerificationInfo.php
 
-use php_date::DateTimeImmutable;
+use php2rs_compatibility_tools::date::DateTimeImmutable;
 
 use super::SoaRecord;
 

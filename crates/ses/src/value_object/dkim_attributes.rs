@@ -2,7 +2,7 @@
 //!
 //! Upstream: async-aws/ses src/ValueObject/DkimAttributes.php
 
-use php_date::DateTimeImmutable;
+use php2rs_compatibility_tools::date::DateTimeImmutable;
 
 /// `DkimAttributes`.
 #[derive(Debug, Clone, Default, PartialEq)]

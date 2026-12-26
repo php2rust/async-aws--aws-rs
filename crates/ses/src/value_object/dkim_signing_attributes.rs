@@ -2,9 +2,9 @@
 //!
 //! Upstream: async-aws/ses src/ValueObject/DkimSigningAttributes.php
 
-use async_aws_core::exception::Result;
-use async_aws_core::payload::{self, Enum};
-use php_value::{Key, PhpArray, Value};
+use php2rs_async_aws_core::exception::Result;
+use php2rs_async_aws_core::payload::{self, Enum};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 
 use crate::enums::{dkim_signing_attributes_origin, dkim_signing_key_length};
 

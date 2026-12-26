@@ -1,7 +1,7 @@
 //! Upstream: async-aws/dynamo-db tests/Unit/Result/DescribeEndpointsResponseTest.php
 
-use async_aws_core::result::MockableResult as _;
-use async_aws_dynamo_db::result::DescribeEndpointsResponse;
+use php2rs_async_aws_core::result::MockableResult as _;
+use php2rs_async_aws_dynamo_db::result::DescribeEndpointsResponse;
 
 use crate::support::response;
 

@@ -1,8 +1,8 @@
 //! Upstream: async-aws/core tests/Unit/Input/GetCallerIdentityRequestTest.php
 
-use async_aws_core::input::Input as _;
-use async_aws_core::sts::GetCallerIdentityRequest;
-use async_aws_core::test::test_case::assert_request_equals_http_request;
+use php2rs_async_aws_core::input::Input as _;
+use php2rs_async_aws_core::sts::GetCallerIdentityRequest;
+use php2rs_async_aws_core::test::test_case::assert_request_equals_http_request;
 
 #[test]
 fn testRequest() {

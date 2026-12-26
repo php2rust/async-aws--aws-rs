@@ -3,16 +3,17 @@
 //!
 //! Upstream: async-aws/ses src/SesClient.php
 
-use async_aws_core::abstract_api::{AbstractApi, ApiDefinition, EndpointMetadata};
-use async_aws_core::aws_error::{AwsErrorFactoryInterface, JsonRestAwsErrorFactory};
-use async_aws_core::configuration::{Configuration, DEFAULT_REGION};
-use async_aws_core::credentials::CredentialProvider;
-use async_aws_core::exception::{HttpExceptionClass, Result};
-use async_aws_core::input::Input;
-use async_aws_core::request_context::RequestContext;
-use async_aws_core::response::Response;
-use async_aws_core::result::{LazyResult, MockableResult as _};
-use async_aws_core::{Shared, SharedHttpClient, SharedLogger};
+use php2rs_async_aws_core::abstract_api::{AbstractApi, ApiDefinition, EndpointMetadata};
+use php2rs_async_aws_core::aws_client_factory::ServiceClient;
+use php2rs_async_aws_core::aws_error::{AwsErrorFactoryInterface, JsonRestAwsErrorFactory};
+use php2rs_async_aws_core::configuration::{Configuration, DEFAULT_REGION};
+use php2rs_async_aws_core::credentials::CredentialProvider;
+use php2rs_async_aws_core::exception::{HttpExceptionClass, Result};
+use php2rs_async_aws_core::input::Input;
+use php2rs_async_aws_core::request_context::RequestContext;
+use php2rs_async_aws_core::response::Response;
+use php2rs_async_aws_core::result::{LazyResult, MockableResult as _};
+use php2rs_async_aws_core::{Shared, SharedHttpClient, SharedLogger};
 
 use crate::exception::{
     ACCOUNT_SUSPENDED, ALREADY_EXISTS, BAD_REQUEST, CONCURRENT_MODIFICATION, LIMIT_EXCEEDED,
@@ -100,6 +101,17 @@ impl ApiDefinition for SesDefinition {
 #[derive(Clone)]
 pub struct SesClient {
     api: Shared<AbstractApi>,
+}
+
+impl ServiceClient for SesClient {
+    fn create(
+        configuration: Configuration,
+        credential_provider: Option<Box<dyn CredentialProvider>>,
+        http_client: Option<SharedHttpClient>,
+        logger: Option<SharedLogger>,
+    ) -> Result<Self> {
+        Self::new(configuration, credential_provider, http_client, logger)
+    }
 }
 
 impl SesClient {

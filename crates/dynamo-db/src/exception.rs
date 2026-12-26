@@ -9,8 +9,8 @@
 //!
 //! Upstream: async-aws/dynamo-db src/Exception/ConditionalCheckFailedException.php src/Exception/InternalServerErrorException.php src/Exception/ItemCollectionSizeLimitExceededException.php src/Exception/LimitExceededException.php src/Exception/ProvisionedThroughputExceededException.php src/Exception/ReplicatedWriteConflictException.php src/Exception/RequestLimitExceededException.php src/Exception/ResourceInUseException.php src/Exception/ResourceNotFoundException.php src/Exception/ThrottlingException.php src/Exception/TransactionConflictException.php src/Exception/DuplicateItemException.php src/Exception/IdempotentParameterMismatchException.php src/Exception/TransactionCanceledException.php src/Exception/TransactionInProgressException.php
 
-use async_aws_core::exception::{HttpException, HttpExceptionClass, HttpKind};
-use async_aws_core::json;
+use php2rs_async_aws_core::exception::{HttpException, HttpExceptionClass, HttpKind};
+use php2rs_async_aws_core::json;
 
 use crate::result::read;
 use crate::value_object::{AttributeMap, CancellationReason};

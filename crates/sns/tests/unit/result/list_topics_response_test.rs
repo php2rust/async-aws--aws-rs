@@ -1,8 +1,8 @@
 //! Upstream: async-aws/sns tests/Unit/Result/ListTopicsResponseTest.php
 
-use async_aws_sns::input::ListTopicsInput;
-use async_aws_sns::result::ListTopicsResponse;
-use async_aws_sns::value_object::Topic;
+use php2rs_async_aws_sns::input::ListTopicsInput;
+use php2rs_async_aws_sns::result::ListTopicsResponse;
+use php2rs_async_aws_sns::value_object::Topic;
 
 use crate::support::{client, response};
 

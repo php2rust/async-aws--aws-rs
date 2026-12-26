@@ -2,11 +2,11 @@
 //!
 //! Upstream: async-aws/dynamo-db src/Input/UpdateTableInput.php
 
-use async_aws_core::exception::Result;
-use async_aws_core::input::Input;
-use async_aws_core::payload::{self, Enum};
-use async_aws_core::request::{Request, json_rpc_request};
-use php_value::{Key, PhpArray, Value};
+use php2rs_async_aws_core::exception::Result;
+use php2rs_async_aws_core::input::Input;
+use php2rs_async_aws_core::payload::{self, Enum};
+use php2rs_async_aws_core::request::{Request, json_rpc_request};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 
 use crate::enums::{
     billing_mode, global_table_settings_replication_mode, multi_region_consistency, table_class,

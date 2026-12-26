@@ -4,7 +4,7 @@
 //!
 //! Upstream: async-aws/ses src/Exception/AccountSuspendedException.php src/Exception/AlreadyExistsException.php src/Exception/BadRequestException.php src/Exception/ConcurrentModificationException.php src/Exception/LimitExceededException.php src/Exception/MailFromDomainNotVerifiedException.php src/Exception/MessageRejectedException.php src/Exception/NotFoundException.php src/Exception/SendingPausedException.php src/Exception/TooManyRequestsException.php
 
-use async_aws_core::exception::{HttpExceptionClass, HttpKind};
+use php2rs_async_aws_core::exception::{HttpExceptionClass, HttpKind};
 
 /// `AccountSuspendedException`.
 pub const ACCOUNT_SUSPENDED: HttpExceptionClass = HttpExceptionClass::new(

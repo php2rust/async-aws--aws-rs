@@ -1,8 +1,8 @@
 //! Upstream: async-aws/core tests/Unit/Credentials/DateFromResultTest.php
 
-use async_aws_core::credentials::date_from_result;
-use async_aws_core::result::ResultBase;
-use async_aws_core::test::SimpleMockedResponse;
+use php2rs_async_aws_core::credentials::date_from_result;
+use php2rs_async_aws_core::result::ResultBase;
+use php2rs_async_aws_core::test::SimpleMockedResponse;
 
 use crate::support::responses;
 

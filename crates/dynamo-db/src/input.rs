@@ -30,11 +30,11 @@ pub use update_item_input::UpdateItemInput;
 pub use update_table_input::UpdateTableInput;
 pub use update_time_to_live_input::UpdateTimeToLiveInput;
 
-use async_aws_core::exception::{Error, Result};
-use async_aws_core::input::Input;
-use async_aws_core::request::{Request, json_rpc_request};
-use php_value::object::StdClass;
-use php_value::{Key, PhpArray, Value};
+use php2rs_async_aws_core::exception::{Error, Result};
+use php2rs_async_aws_core::input::Input;
+use php2rs_async_aws_core::request::{Request, json_rpc_request};
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 
 use crate::enums::{
     billing_mode, conditional_operator, global_table_settings_replication_mode,

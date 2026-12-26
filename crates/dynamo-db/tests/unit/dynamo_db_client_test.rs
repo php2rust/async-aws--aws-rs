@@ -1,13 +1,13 @@
 //! Upstream: async-aws/dynamo-db tests/Unit/DynamoDbClientTest.php
 
-use async_aws_dynamo_db::enums::key_type;
-use async_aws_dynamo_db::input::{
+use php2rs_async_aws_dynamo_db::enums::key_type;
+use php2rs_async_aws_dynamo_db::input::{
     BatchGetItemInput, BatchWriteItemInput, CreateTableInput, DeleteItemInput, DeleteTableInput,
     DescribeTableInput, ExecuteStatementInput, GetItemInput, ListTablesInput, PutItemInput,
     QueryInput, ScanInput, TransactWriteItemsInput, UpdateItemInput, UpdateTableInput,
     UpdateTimeToLiveInput,
 };
-use async_aws_dynamo_db::value_object::{
+use php2rs_async_aws_dynamo_db::value_object::{
     AttributeDefinition, AttributeValue, KeySchemaElement, KeysAndAttributes, Put,
     TimeToLiveSpecification, TransactWriteItem, WriteRequest,
 };

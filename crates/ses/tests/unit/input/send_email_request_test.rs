@@ -1,9 +1,9 @@
 //! Upstream: async-aws/ses tests/Unit/Input/SendEmailRequestTest.php
 
-use async_aws_core::input::Input as _;
-use async_aws_core::test::test_case::assert_request_equals_http_request;
-use async_aws_ses::input::SendEmailRequest;
-use async_aws_ses::value_object::{Body, Content, Destination, EmailContent, Message};
+use php2rs_async_aws_core::input::Input as _;
+use php2rs_async_aws_core::test::test_case::assert_request_equals_http_request;
+use php2rs_async_aws_ses::input::SendEmailRequest;
+use php2rs_async_aws_ses::value_object::{Body, Content, Destination, EmailContent, Message};
 
 #[test]
 fn testRequest() {

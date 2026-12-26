@@ -6,9 +6,11 @@
 //! Upstream: none
 
 pub mod abstract_api;
+pub mod aws_client_factory;
 pub mod aws_error;
 pub mod configuration;
 pub mod credentials;
+pub mod endpoint_discovery;
 pub mod env_var;
 pub mod exception;
 pub mod http_client;
@@ -29,18 +31,16 @@ pub mod test;
 pub mod waiter;
 pub mod xml;
 
+use php2rs_compatibility_tools::value;
 use std::sync;
 
-use psr_log::LoggerInterface;
+use php2rs_php_fig_log::LoggerInterface;
 use symfony_http_client::contracts::HttpClientInterface;
 use symfony_http_client::http_client::HttpClient;
-use symfony_http_client::retryable_http_client::RetryableHttpClient;
-use symfony_http_client::shared::DynClient;
 
 use crate::aws_error::AwsErrorFactoryInterface;
 pub use crate::configuration::Configuration;
 pub use crate::exception::{Error, Result};
-use crate::http_client::{AwsRetryStrategy, DEFAULT_RETRY_STATUS_CODES};
 
 /// A shared, reference-counted value: PHP passes objects by handle.
 #[expect(
@@ -66,7 +66,7 @@ pub fn shared_logger(logger: impl LoggerInterface + 'static) -> SharedLogger {
 ///
 /// What the HTTP client's constructor throws.
 pub fn default_http_client() -> Result<SharedHttpClient> {
-    let client = HttpClient::create(php_value::PhpArray::new(), 6, 50).map_err(Error::network)?;
+    let client = HttpClient::create(value::PhpArray::new(), 6, 50).map_err(Error::network)?;
     Ok(Shared::new(client))
 }
 
@@ -80,20 +80,5 @@ pub fn retrying_http_client(
     logger: &SharedLogger,
     aws_error_factory: &Shared<dyn AwsErrorFactoryInterface>,
 ) -> Result<SharedHttpClient> {
-    let strategy = AwsRetryStrategy::new(
-        &DEFAULT_RETRY_STATUS_CODES,
-        1000,
-        2.0,
-        0,
-        0.1,
-        Some(aws_error_factory.clone()),
-    )
-    .map_err(Error::network)?;
-    let client = RetryableHttpClient::new(
-        DynClient(default_http_client()?),
-        Some(Shared::new(strategy)),
-        3,
-        Some(logger.clone()),
-    );
-    Ok(Shared::new(client))
+    http_client::retryable_client(None, Some(logger.clone()), Some(aws_error_factory.clone()))
 }

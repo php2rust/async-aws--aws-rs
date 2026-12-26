@@ -8,11 +8,14 @@ mod container_provider;
 mod ini_file_loader;
 mod ini_file_provider;
 mod instance_provider;
+mod psr_cache_provider;
+mod symfony_cache_provider;
 mod web_identity_provider;
 
+use php2rs_compatibility_tools::value;
 use std::collections::HashMap;
 use std::sync::Mutex;
-use std::{error, fmt, fs, sync};
+use std::{any, error, fmt, fs, sync};
 
 pub use container_provider::ContainerProvider;
 pub use ini_file_loader::{
@@ -22,9 +25,12 @@ pub use ini_file_loader::{
 };
 pub use ini_file_provider::IniFileProvider;
 pub use instance_provider::InstanceProvider;
-use php_date::DateTimeImmutable;
-use php_value::{PhpArray, json};
-use psr_log::{ContextValue, NullLogger};
+use php2rs_compatibility_tools::date::DateTimeImmutable;
+use php2rs_compatibility_tools::hash;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value, json};
+use php2rs_php_fig_log::{ContextValue, NullLogger};
+pub use psr_cache_provider::PsrCacheProvider;
+pub use symfony_cache_provider::SymfonyCacheProvider;
 pub use web_identity_provider::WebIdentityProvider;
 
 use crate::configuration::{
@@ -34,7 +40,7 @@ use crate::configuration::{
 use crate::exception::{Error, Previous, Result};
 use crate::result::ResultBase;
 use crate::sts::{AssumeRoleRequest, StsClient};
-use crate::{SharedHttpClient, SharedLogger, php};
+use crate::{Shared, SharedHttpClient, SharedLogger, php};
 
 /// `Credentials::EXPIRATION_DRIFT`: seconds taken off an expiration date.
 const EXPIRATION_DRIFT: i64 = 30;
@@ -134,6 +140,18 @@ impl Credentials {
 pub trait CredentialProvider: Send + Sync {
     /// `getCredentials($configuration)`: `None` when the provider has none.
     fn get_credentials(&self, configuration: &Configuration) -> Result<Option<Credentials>>;
+}
+
+impl<P: CredentialProvider + ?Sized> CredentialProvider for Box<P> {
+    fn get_credentials(&self, configuration: &Configuration) -> Result<Option<Credentials>> {
+        (**self).get_credentials(configuration)
+    }
+}
+
+impl<P: CredentialProvider + ?Sized> CredentialProvider for Shared<P> {
+    fn get_credentials(&self, configuration: &Configuration) -> Result<Option<Credentials>> {
+        (**self).get_credentials(configuration)
+    }
 }
 
 impl CredentialProvider for Credentials {
@@ -431,7 +449,7 @@ pub(crate) fn metadata_credentials(
                 return Err(HttpError::transport("Response body is empty."));
             }
             match json::decode_assoc(content.as_bytes(), 512, true) {
-                Ok(php_value::Value::Array(array)) => array,
+                Ok(value::Value::Array(array)) => array,
                 Ok(value) => {
                     return Err(HttpError::json(
                         format!(
@@ -495,16 +513,16 @@ pub(crate) fn metadata_credentials(
 }
 
 /// `gettype($value)`.
-const fn php_type(value: &php_value::Value) -> &'static str {
+const fn php_type(value: &value::Value) -> &'static str {
     match value {
-        php_value::Value::Null => "NULL",
-        php_value::Value::Bool(_) => "boolean",
-        php_value::Value::Int(_) => "integer",
-        php_value::Value::Float(_) => "double",
-        php_value::Value::String(_) => "string",
-        php_value::Value::Array(_) => "array",
-        php_value::Value::Object(_) => "object",
-        php_value::Value::Resource(_) => "resource",
+        value::Value::Null => "NULL",
+        value::Value::Bool(_) => "boolean",
+        value::Value::Int(_) => "integer",
+        value::Value::Float(_) => "double",
+        value::Value::String(_) => "string",
+        value::Value::Array(_) => "array",
+        value::Value::Object(_) => "object",
+        value::Value::Resource(_) => "resource",
     }
 }
 
@@ -532,4 +550,49 @@ pub fn token_file_content(token_file: &str) -> Result<String> {
     fs::read(token_file)
         .map(|bytes| String::from_utf8_lossy(&bytes).into_owned())
         .map_err(|_| Error::runtime("Failed to read data"))
+}
+
+/// The key of the shared credential caches: the configuration, and the
+/// class of the provider that finds the credentials.
+fn shared_cache_key<P: ?Sized>(configuration: &Configuration) -> Vec<u8> {
+    let identity = format!("{}|{}", configuration.cache_key(), any::type_name::<P>());
+    let digest = hash::hash(b"sha1", identity.as_bytes(), hash::Output::Hex).unwrap_or_default();
+    [b"AsyncAws.Credentials.", digest.as_bytes()].concat()
+}
+
+/// The credentials as the shared caches keep them.
+fn to_cache_value(credentials: Option<&Credentials>) -> Value {
+    let Some(credentials) = credentials else {
+        return Value::Null;
+    };
+    let optional = |value: Option<&str>| value.map_or(Value::Null, Value::from);
+    let mut array = PhpArray::new();
+    array.insert("accessKeyId", credentials.get_access_key_id().into());
+    array.insert("secretKey", credentials.get_secret_key().into());
+    array.insert("sessionToken", optional(credentials.get_session_token()));
+    let expire_date = credentials.get_expire_date();
+    array.insert(
+        "expireDate",
+        expire_date.map_or(Value::Null, |date| Value::Int(date.get_timestamp())),
+    );
+    Value::Array(array)
+}
+
+/// The credentials of a cached value; `None` for what
+/// [`to_cache_value`] did not write.
+fn from_cache_value(value: &Value) -> Option<Credentials> {
+    let Value::Array(array) = value else {
+        return None;
+    };
+    let text = |name: &str| php::to_string(array.get(&Key::from(name))?);
+    let expire_date = match array.get(&Key::from("expireDate")) {
+        Some(Value::Int(timestamp)) => Some(DateTimeImmutable::now().set_timestamp(*timestamp)),
+        _ => None,
+    };
+    Some(Credentials::new(
+        text("accessKeyId")?,
+        text("secretKey")?,
+        text("sessionToken").filter(|token| !token.is_empty()),
+        expire_date,
+    ))
 }

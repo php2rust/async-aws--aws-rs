@@ -3,8 +3,8 @@
 //!
 //! Upstream: async-aws/core src/Credentials/InstanceProvider.php
 
-use php_value::{PhpArray, Value};
-use psr_log::NullLogger;
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_php_fig_log::NullLogger;
 
 use super::{CredentialProvider, Credentials, http_exception_context, metadata_credentials};
 use crate::configuration::Configuration;

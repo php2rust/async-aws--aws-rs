@@ -1,9 +1,9 @@
 //! Upstream: async-aws/dynamo-db tests/Unit/Input/UpdateTimeToLiveInputTest.php
 
-use async_aws_core::input::Input as _;
-use async_aws_core::test::test_case::assert_request_equals_http_request;
-use async_aws_dynamo_db::input::UpdateTimeToLiveInput;
-use async_aws_dynamo_db::value_object::TimeToLiveSpecification;
+use php2rs_async_aws_core::input::Input as _;
+use php2rs_async_aws_core::test::test_case::assert_request_equals_http_request;
+use php2rs_async_aws_dynamo_db::input::UpdateTimeToLiveInput;
+use php2rs_async_aws_dynamo_db::value_object::TimeToLiveSpecification;
 
 #[test]
 fn testRequest() {

@@ -1,6 +1,6 @@
 //! Upstream: async-aws/sqs tests/Unit/SqsClientTest.php
 
-use async_aws_sqs::input::{
+use php2rs_async_aws_sqs::input::{
     AddPermissionRequest, CancelMessageMoveTaskRequest, ChangeMessageVisibilityBatchRequest,
     ChangeMessageVisibilityRequest, CreateQueueRequest, DeleteMessageBatchRequest,
     DeleteMessageRequest, DeleteQueueRequest, GetQueueAttributesRequest, GetQueueUrlRequest,
@@ -8,7 +8,7 @@ use async_aws_sqs::input::{
     PurgeQueueRequest, ReceiveMessageRequest, SendMessageBatchRequest, SendMessageRequest,
     StartMessageMoveTaskRequest,
 };
-use async_aws_sqs::value_object::{
+use php2rs_async_aws_sqs::value_object::{
     ChangeMessageVisibilityBatchRequestEntry, DeleteMessageBatchRequestEntry,
     SendMessageBatchRequestEntry,
 };

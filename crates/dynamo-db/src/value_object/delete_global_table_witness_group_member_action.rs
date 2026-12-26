@@ -2,7 +2,7 @@
 //!
 //! Upstream: async-aws/dynamo-db src/ValueObject/DeleteGlobalTableWitnessGroupMemberAction.php
 
-use php_value::{Key, PhpArray, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 
 /// `DeleteGlobalTableWitnessGroupMemberAction`.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

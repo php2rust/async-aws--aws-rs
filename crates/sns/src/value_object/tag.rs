@@ -2,7 +2,7 @@
 //!
 //! Upstream: async-aws/sns src/ValueObject/Tag.php
 
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
 
 /// `Tag`.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

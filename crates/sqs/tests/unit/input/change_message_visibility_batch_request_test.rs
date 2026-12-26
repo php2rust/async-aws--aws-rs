@@ -1,9 +1,9 @@
 //! Upstream: async-aws/sqs tests/Unit/Input/ChangeMessageVisibilityBatchRequestTest.php
 
-use async_aws_core::input::Input as _;
-use async_aws_core::test::test_case::assert_request_equals_http_request;
-use async_aws_sqs::input::ChangeMessageVisibilityBatchRequest;
-use async_aws_sqs::value_object::ChangeMessageVisibilityBatchRequestEntry;
+use php2rs_async_aws_core::input::Input as _;
+use php2rs_async_aws_core::test::test_case::assert_request_equals_http_request;
+use php2rs_async_aws_sqs::input::ChangeMessageVisibilityBatchRequest;
+use php2rs_async_aws_sqs::value_object::ChangeMessageVisibilityBatchRequestEntry;
 
 #[test]
 fn testRequest() {

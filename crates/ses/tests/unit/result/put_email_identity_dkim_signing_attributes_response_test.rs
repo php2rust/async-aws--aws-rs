@@ -1,7 +1,7 @@
 //! Upstream: async-aws/ses tests/Unit/Result/PutEmailIdentityDkimSigningAttributesResponseTest.php
 
-use async_aws_core::result::MockableResult as _;
-use async_aws_ses::result::PutEmailIdentityDkimSigningAttributesResponse;
+use php2rs_async_aws_core::result::MockableResult as _;
+use php2rs_async_aws_ses::result::PutEmailIdentityDkimSigningAttributesResponse;
 
 use crate::support::response;
 

@@ -2,12 +2,12 @@
 //!
 //! Upstream: async-aws/ses src/Input/CreateEmailIdentityRequest.php
 
-use async_aws_core::exception::Result;
-use async_aws_core::input::Input;
-use async_aws_core::payload;
-use async_aws_core::request::{Request, json_body};
-use async_aws_core::stream;
-use php_value::{Key, PhpArray, Value};
+use php2rs_async_aws_core::exception::Result;
+use php2rs_async_aws_core::input::Input;
+use php2rs_async_aws_core::payload;
+use php2rs_async_aws_core::request::{Request, json_body};
+use php2rs_async_aws_core::stream;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 
 use crate::value_object::{DkimSigningAttributes, Tag};
 

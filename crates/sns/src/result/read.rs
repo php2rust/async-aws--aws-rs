@@ -3,9 +3,9 @@
 //!
 //! Upstream: none
 
-use async_aws_core::json;
-use async_aws_core::xml::{self, Element};
-use php_value::Value;
+use php2rs_async_aws_core::json;
+use php2rs_async_aws_core::xml::{self, Element};
+use php2rs_compatibility_tools::value::Value;
 
 use crate::value_object::{BatchResultErrorEntry, PublishBatchResultEntry, Subscription, Topic};
 

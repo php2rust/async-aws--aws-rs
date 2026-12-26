@@ -1,7 +1,7 @@
 //! Upstream: async-aws/sqs tests/Unit/Result/GetQueueAttributesResultTest.php
 
-use async_aws_core::result::MockableResult as _;
-use async_aws_sqs::result::GetQueueAttributesResult;
+use php2rs_async_aws_core::result::MockableResult as _;
+use php2rs_async_aws_sqs::result::GetQueueAttributesResult;
 
 use crate::support::response;
 

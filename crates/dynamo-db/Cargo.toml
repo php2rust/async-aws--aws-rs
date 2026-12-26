@@ -1,11 +1,17 @@
 [package]
-name = "async-aws-dynamo-db"
-version = "0.1.0"
+name = "php2rs-async-aws-dynamo-db"
+# This crate's own version, then the version of async-aws/dynamo-db it ports.
+version = "0.1.0+3.12.0"
 edition = "2024"
 license = "MIT"
+# Not published before the owner's decision.
 publish = false
-description = "Port of async-aws/dynamo-db: the DynamoDB operations Symfony's DynamoDB lock store uses"
-# The integration tests build as one binary (tests/main.rs).
+description = "Port of async-aws/dynamo-db to Rust, with the behaviour of the PHP package"
+repository = "https://github.com/php2rust/async-aws--aws-rs"
+homepage = "https://www.php2rust.io/"
+readme = "README.md"
+keywords = ["php", "php2rust", "aws", "dynamodb", "database"]
+include = ["/src", "/docs", "/README.md", "/LICENSE*"]
 autotests = false
 
 [[test]]
@@ -13,13 +19,12 @@ name = "main"
 path = "tests/main.rs"
 
 [dependencies]
-async-aws-core = { workspace = true }
-php-date = { workspace = true }
-php-value = { workspace = true }
+php2rs-async-aws-core = { workspace = true }
+php2rs-compatibility-tools = { workspace = true }
 uuid = { version = "1", default-features = false, features = ["std", "v4"] }
 
 [dev-dependencies]
-psr-log = { workspace = true }
+php2rs-php-fig-log = { workspace = true }
 rstest = { version = "0.26.1", default-features = false }
 symfony-http-client = { workspace = true }
 

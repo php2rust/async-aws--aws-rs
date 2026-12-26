@@ -1,7 +1,7 @@
 //! Upstream: async-aws/core tests/Unit/AwsError/ChainAwsErrorFactoryTest.php
 
-use async_aws_core::aws_error::{AwsErrorFactoryInterface as _, ChainAwsErrorFactory};
-use php_value::PhpArray;
+use php2rs_async_aws_core::aws_error::{AwsErrorFactoryInterface as _, ChainAwsErrorFactory};
+use php2rs_compatibility_tools::value::PhpArray;
 
 use super::error_type_foo;
 

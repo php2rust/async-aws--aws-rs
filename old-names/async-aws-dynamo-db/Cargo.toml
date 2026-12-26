@@ -1,0 +1,13 @@
+[package]
+name = "async-aws-dynamo-db"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "The old name of php2rs-async-aws-dynamo-db; use that crate instead"
+
+[dependencies]
+php2rs-async-aws-dynamo-db = { path = "../../crates/dynamo-db", default-features = false }
+
+[lints]
+workspace = true

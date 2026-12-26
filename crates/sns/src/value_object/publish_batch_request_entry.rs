@@ -2,8 +2,8 @@
 //!
 //! Upstream: async-aws/sns src/ValueObject/PublishBatchRequestEntry.php
 
-use async_aws_core::payload;
-use php_value::{PhpArray, Value};
+use php2rs_async_aws_core::payload;
+use php2rs_compatibility_tools::value::{PhpArray, Value};
 
 use super::MessageAttributeValue;
 

@@ -1,9 +1,9 @@
 //! Upstream: async-aws/sqs tests/Unit/Input/ReceiveMessageRequestTest.php
 
-use async_aws_core::input::Input as _;
-use async_aws_core::test::test_case::assert_request_equals_http_request;
-use async_aws_sqs::enums::message_system_attribute_name;
-use async_aws_sqs::input::ReceiveMessageRequest;
+use php2rs_async_aws_core::input::Input as _;
+use php2rs_async_aws_core::test::test_case::assert_request_equals_http_request;
+use php2rs_async_aws_sqs::enums::message_system_attribute_name;
+use php2rs_async_aws_sqs::input::ReceiveMessageRequest;
 
 #[test]
 fn testRequest() {

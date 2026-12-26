@@ -2,10 +2,10 @@
 //!
 //! Upstream: async-aws/dynamo-db src/Result/DescribeEndpointsResponse.php
 
-use async_aws_core::exception::Result;
-use async_aws_core::json;
-use async_aws_core::result::LazyResult;
-use async_aws_core::result_type;
+use php2rs_async_aws_core::exception::Result;
+use php2rs_async_aws_core::json;
+use php2rs_async_aws_core::result::LazyResult;
+use php2rs_async_aws_core::result_type;
 
 use super::read;
 use crate::value_object::Endpoint;

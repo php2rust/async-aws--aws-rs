@@ -5,7 +5,7 @@
 
 use std::any::Any;
 
-use php_value::{Key, PhpArray, PhpString, Value, json};
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpString, Value, json};
 use symfony_http_client::contracts::ResponseInterface;
 use symfony_http_client::response::mock_response::MockResponse;
 use symfony_http_client::{Exception, Result};

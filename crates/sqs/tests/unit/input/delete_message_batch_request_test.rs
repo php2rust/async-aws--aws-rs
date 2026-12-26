@@ -1,9 +1,9 @@
 //! Upstream: async-aws/sqs tests/Unit/Input/DeleteMessageBatchRequestTest.php
 
-use async_aws_core::input::Input as _;
-use async_aws_core::test::test_case::assert_request_equals_http_request;
-use async_aws_sqs::input::DeleteMessageBatchRequest;
-use async_aws_sqs::value_object::DeleteMessageBatchRequestEntry;
+use php2rs_async_aws_core::input::Input as _;
+use php2rs_async_aws_core::test::test_case::assert_request_equals_http_request;
+use php2rs_async_aws_sqs::input::DeleteMessageBatchRequest;
+use php2rs_async_aws_sqs::value_object::DeleteMessageBatchRequestEntry;
 
 #[test]
 fn testRequest() {

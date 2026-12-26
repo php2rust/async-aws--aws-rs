@@ -5,7 +5,7 @@
 
 use std::{fmt, result};
 
-use php_value::{PhpArray, Value, json};
+use php2rs_compatibility_tools::value::{PhpArray, Value, json};
 use symfony_http_client::contracts::ResponseInterface;
 
 use crate::exception::{Error, Previous, Result};

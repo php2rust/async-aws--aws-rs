@@ -3,8 +3,9 @@
 //!
 //! Upstream: async-aws/core src/Credentials/WebIdentityProvider.php
 
-use php_value::{PhpArray, string};
-use psr_log::{ContextValue, NullLogger};
+use php2rs_compatibility_tools::value;
+use php2rs_compatibility_tools::value::{PhpArray, string};
+use php2rs_php_fig_log::{ContextValue, NullLogger};
 
 use super::{
     CredentialProvider, Credentials, IniFileLoader, KEY_REGION, KEY_ROLE_ARN,
@@ -78,10 +79,7 @@ impl WebIdentityProvider {
             }
         };
         let mut options = PhpArray::new();
-        options.insert(
-            OPTION_REGION,
-            region.map_or(php_value::Value::Null, Into::into),
-        );
+        options.insert(OPTION_REGION, region.map_or(value::Value::Null, Into::into));
         let sts = StsClient::new(
             Configuration::create(&options)?,
             Some(Box::new(NullProvider)),

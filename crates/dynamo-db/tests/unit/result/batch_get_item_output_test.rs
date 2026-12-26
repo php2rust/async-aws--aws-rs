@@ -1,7 +1,7 @@
 //! Upstream: async-aws/dynamo-db tests/Unit/Result/BatchGetItemOutputTest.php
 
-use async_aws_dynamo_db::input::BatchGetItemInput;
-use async_aws_dynamo_db::result::BatchGetItemOutput;
+use php2rs_async_aws_dynamo_db::input::BatchGetItemInput;
+use php2rs_async_aws_dynamo_db::result::BatchGetItemOutput;
 
 use crate::support::{client, entry, response};
 
@@ -87,7 +87,7 @@ fn testBatchGetItemOutput() {
         result.get_unprocessed_keys().unwrap(),
         [] as [(
             std::string::String,
-            async_aws_dynamo_db::value_object::KeysAndAttributes
+            php2rs_async_aws_dynamo_db::value_object::KeysAndAttributes
         ); 0]
     );
     let responses = result.get_responses().unwrap();

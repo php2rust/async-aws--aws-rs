@@ -2,7 +2,7 @@
 //!
 //! Upstream: async-aws/ses src/ValueObject/EmailTemplateContent.php
 
-use php_value::{Key, PhpArray, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 
 /// `EmailTemplateContent`.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

@@ -1,7 +1,7 @@
 //! Upstream: async-aws/sqs tests/Unit/Result/ListDeadLetterSourceQueuesResultTest.php
 
-use async_aws_sqs::input::ListDeadLetterSourceQueuesRequest;
-use async_aws_sqs::result::ListDeadLetterSourceQueuesResult;
+use php2rs_async_aws_sqs::input::ListDeadLetterSourceQueuesRequest;
+use php2rs_async_aws_sqs::result::ListDeadLetterSourceQueuesResult;
 
 use crate::support::{client, response};
 

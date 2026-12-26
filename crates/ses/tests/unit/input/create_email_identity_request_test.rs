@@ -1,10 +1,10 @@
 //! Upstream: async-aws/ses tests/Unit/Input/CreateEmailIdentityRequestTest.php
 
-use async_aws_core::input::Input as _;
-use async_aws_core::test::test_case::assert_request_equals_http_request;
-use async_aws_ses::enums::{dkim_signing_attributes_origin, dkim_signing_key_length};
-use async_aws_ses::input::CreateEmailIdentityRequest;
-use async_aws_ses::value_object::{DkimSigningAttributes, Tag};
+use php2rs_async_aws_core::input::Input as _;
+use php2rs_async_aws_core::test::test_case::assert_request_equals_http_request;
+use php2rs_async_aws_ses::enums::{dkim_signing_attributes_origin, dkim_signing_key_length};
+use php2rs_async_aws_ses::input::CreateEmailIdentityRequest;
+use php2rs_async_aws_ses::value_object::{DkimSigningAttributes, Tag};
 
 #[test]
 fn testRequest() {

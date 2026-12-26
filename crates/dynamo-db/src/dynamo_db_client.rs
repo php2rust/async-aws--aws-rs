@@ -1,22 +1,21 @@
-//! `DynamoDbClient`: the Amazon `DynamoDB` operations Symfony's `DynamoDB`
-//! lock store uses.
-//!
-//! Endpoint discovery is not ported (see `async-aws-core`'s
-//! `abstract_api`): with `endpointDiscoveryEnabled` off, the default, PHP
-//! does not use it either.
+//! `DynamoDbClient`: the operations of Amazon `DynamoDB`.
 //!
 //! Upstream: async-aws/dynamo-db src/DynamoDbClient.php
 
-use async_aws_core::abstract_api::{AbstractApi, ApiDefinition, EndpointMetadata};
-use async_aws_core::aws_error::{AwsErrorFactoryInterface, JsonRpcAwsErrorFactory};
-use async_aws_core::configuration::{Configuration, DEFAULT_REGION};
-use async_aws_core::credentials::CredentialProvider;
-use async_aws_core::exception::{HttpExceptionClass, Result};
-use async_aws_core::input::Input;
-use async_aws_core::request_context::RequestContext;
-use async_aws_core::response::Response;
-use async_aws_core::result::{LazyResult, MockableResult as _};
-use async_aws_core::{Shared, SharedHttpClient, SharedLogger};
+use php2rs_async_aws_core::abstract_api::{
+    AbstractApi, ApiDefinition, EndpointMetadata, Endpoints,
+};
+use php2rs_async_aws_core::aws_client_factory::ServiceClient;
+use php2rs_async_aws_core::aws_error::{AwsErrorFactoryInterface, JsonRpcAwsErrorFactory};
+use php2rs_async_aws_core::configuration::{Configuration, DEFAULT_REGION};
+use php2rs_async_aws_core::credentials::CredentialProvider;
+use php2rs_async_aws_core::endpoint_discovery::EndpointInterface;
+use php2rs_async_aws_core::exception::{HttpExceptionClass, Result};
+use php2rs_async_aws_core::input::Input;
+use php2rs_async_aws_core::request_context::RequestContext;
+use php2rs_async_aws_core::response::Response;
+use php2rs_async_aws_core::result::{LazyResult, MockableResult as _};
+use php2rs_async_aws_core::{Shared, SharedHttpClient, SharedLogger};
 
 use crate::exception::{
     CONDITIONAL_CHECK_FAILED, DUPLICATE_ITEM, IDEMPOTENT_PARAMETER_MISMATCH, INTERNAL_SERVER_ERROR,
@@ -79,6 +78,24 @@ impl ApiDefinition for DynamoDbDefinition {
 
     fn get_aws_error_factory(&self) -> Shared<dyn AwsErrorFactoryInterface> {
         Shared::new(JsonRpcAwsErrorFactory)
+    }
+
+    fn discover_endpoints(&self, api: &AbstractApi, region: Option<&str>) -> Result<Endpoints> {
+        // `$this->describeEndpoints()`: the client holds the definition.
+        let input = DescribeEndpointsRequest {
+            region: region.map(str::to_owned),
+        };
+        let context = RequestContext {
+            operation: Some("DescribeEndpoints".to_owned()),
+            region: region.map(str::to_owned),
+            ..RequestContext::default()
+        };
+        let response = api.get_response(input.request()?, Some(context))?;
+        let endpoints = DescribeEndpointsResponse::from_response(response).get_endpoints()?;
+        Ok(endpoints
+            .into_iter()
+            .map(|endpoint| Box::new(endpoint) as Box<dyn EndpointInterface>)
+            .collect())
     }
 
     fn get_endpoint_metadata(&self, region: Option<&str>) -> Result<EndpointMetadata> {
@@ -153,6 +170,17 @@ impl ApiDefinition for DynamoDbDefinition {
 #[derive(Clone)]
 pub struct DynamoDbClient {
     api: Shared<AbstractApi>,
+}
+
+impl ServiceClient for DynamoDbClient {
+    fn create(
+        configuration: Configuration,
+        credential_provider: Option<Box<dyn CredentialProvider>>,
+        http_client: Option<SharedHttpClient>,
+        logger: Option<SharedLogger>,
+    ) -> Result<Self> {
+        Self::new(configuration, credential_provider, http_client, logger)
+    }
 }
 
 impl DynamoDbClient {

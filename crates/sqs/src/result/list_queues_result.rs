@@ -2,11 +2,11 @@
 //!
 //! Upstream: async-aws/sqs src/Result/ListQueuesResult.php
 
-use async_aws_core::exception::Result;
-use async_aws_core::json;
-use async_aws_core::pagination::{Items, PagedResult, Paginated};
-use async_aws_core::response::Response;
-use async_aws_core::result::{LazyResult, MockableResult, ResultBase};
+use php2rs_async_aws_core::exception::Result;
+use php2rs_async_aws_core::json;
+use php2rs_async_aws_core::pagination::{Items, PagedResult, Paginated};
+use php2rs_async_aws_core::response::Response;
+use php2rs_async_aws_core::result::{LazyResult, MockableResult, ResultBase};
 
 use crate::input::ListQueuesRequest;
 use crate::sqs_client::SqsClient;

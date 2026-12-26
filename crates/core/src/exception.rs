@@ -11,7 +11,7 @@
 
 use std::{error, fmt, result};
 
-use php_value::ops;
+use php2rs_compatibility_tools::value::ops;
 use symfony_http_client::Exception as HttpClientException;
 use symfony_http_client::contracts::Response as HttpResponse;
 

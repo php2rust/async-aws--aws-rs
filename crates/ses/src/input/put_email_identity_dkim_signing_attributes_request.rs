@@ -2,12 +2,12 @@
 //!
 //! Upstream: async-aws/ses src/Input/PutEmailIdentityDkimSigningAttributesRequest.php
 
-use async_aws_core::exception::Result;
-use async_aws_core::input::Input;
-use async_aws_core::payload::{self, Enum};
-use async_aws_core::request::{Request, json_body};
-use async_aws_core::stream;
-use php_value::{Key, PhpArray, Value};
+use php2rs_async_aws_core::exception::Result;
+use php2rs_async_aws_core::input::Input;
+use php2rs_async_aws_core::payload::{self, Enum};
+use php2rs_async_aws_core::request::{Request, json_body};
+use php2rs_async_aws_core::stream;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 
 use crate::enums::dkim_signing_attributes_origin;
 use crate::value_object::DkimSigningAttributes;

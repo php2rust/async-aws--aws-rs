@@ -2,11 +2,11 @@
 //!
 //! Upstream: async-aws/ses src/Result/GetSuppressedDestinationResponse.php
 
-use async_aws_core::exception::Result;
-use async_aws_core::json;
-use async_aws_core::result::LazyResult;
-use async_aws_core::result_type;
-use php_value::PhpArray;
+use php2rs_async_aws_core::exception::Result;
+use php2rs_async_aws_core::json;
+use php2rs_async_aws_core::result::LazyResult;
+use php2rs_async_aws_core::result_type;
+use php2rs_compatibility_tools::value::PhpArray;
 
 use super::read;
 use crate::value_object::SuppressedDestination;

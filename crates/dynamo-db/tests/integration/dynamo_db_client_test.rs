@@ -1,13 +1,15 @@
 //! Upstream: async-aws/dynamo-db tests/Integration/DynamoDbClientTest.php
 
-use async_aws_dynamo_db::enums::{key_type, return_consumed_capacity, scalar_attribute_type};
-use async_aws_dynamo_db::input::{
+use php2rs_async_aws_dynamo_db::enums::{
+    key_type, return_consumed_capacity, scalar_attribute_type,
+};
+use php2rs_async_aws_dynamo_db::input::{
     BatchGetItemInput, BatchWriteItemInput, CreateTableInput, DeleteItemInput, DeleteTableInput,
     DescribeTableInput, ExecuteStatementInput, GetItemInput, ListTablesInput, PutItemInput,
     QueryInput, ScanInput, TransactWriteItemsInput, UpdateItemInput, UpdateTableInput,
     UpdateTimeToLiveInput,
 };
-use async_aws_dynamo_db::value_object::{
+use php2rs_async_aws_dynamo_db::value_object::{
     AttributeDefinition, AttributeValue, KeySchemaElement, KeysAndAttributes,
     ProvisionedThroughput, Put, PutRequest, TimeToLiveSpecification, TransactWriteItem,
     WriteRequest,
@@ -71,7 +73,7 @@ fn testBatchGetItem() {
         result.get_unprocessed_keys().unwrap(),
         [] as [(
             std::string::String,
-            async_aws_dynamo_db::value_object::KeysAndAttributes
+            php2rs_async_aws_dynamo_db::value_object::KeysAndAttributes
         ); 0]
     );
     let responses = result.get_responses().unwrap();

@@ -1,7 +1,7 @@
 //! Upstream: async-aws/ses tests/Unit/Result/GetSuppressedDestinationResponseTest.php
 
-use async_aws_core::result::MockableResult as _;
-use async_aws_ses::result::GetSuppressedDestinationResponse;
+use php2rs_async_aws_core::result::MockableResult as _;
+use php2rs_async_aws_ses::result::GetSuppressedDestinationResponse;
 
 use crate::support::response;
 

@@ -1,6 +1,6 @@
 //! Upstream: async-aws/core tests/Unit/Stream/StringStreamTest.php
 
-use async_aws_core::stream::{RequestStream as _, StringStream};
+use php2rs_async_aws_core::stream::{RequestStream as _, StringStream};
 use rstest::rstest;
 
 #[rstest]

@@ -3,8 +3,8 @@
 //!
 //! Upstream: none
 
-use async_aws_core::json;
-use php_value::PhpArray;
+use php2rs_async_aws_core::json;
+use php2rs_compatibility_tools::value::PhpArray;
 
 use crate::enums::{
     billing_mode, global_table_settings_replication_mode, index_status, key_type,

@@ -1,7 +1,7 @@
 //! Upstream: async-aws/sqs tests/Unit/Result/CancelMessageMoveTaskResultTest.php
 
-use async_aws_core::result::MockableResult as _;
-use async_aws_sqs::result::CancelMessageMoveTaskResult;
+use php2rs_async_aws_core::result::MockableResult as _;
+use php2rs_async_aws_sqs::result::CancelMessageMoveTaskResult;
 
 use crate::support::response;
 

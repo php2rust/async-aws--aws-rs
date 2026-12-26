@@ -2,9 +2,9 @@
 //!
 //! Upstream: async-aws/ses src/ValueObject/TrackingConfigurationOverrides.php
 
-use async_aws_core::exception::Result;
-use async_aws_core::payload::{self, Enum};
-use php_value::{Key, PhpArray};
+use php2rs_async_aws_core::exception::Result;
+use php2rs_async_aws_core::payload::{self, Enum};
+use php2rs_compatibility_tools::value::{Key, PhpArray};
 
 use crate::enums::feature_status;
 

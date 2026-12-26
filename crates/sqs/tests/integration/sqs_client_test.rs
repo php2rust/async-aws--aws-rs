@@ -2,21 +2,21 @@
 
 use std::env;
 
-use async_aws_core::configuration::Configuration;
-use async_aws_core::credentials::Credentials;
-use async_aws_sqs::SqsClient;
-use async_aws_sqs::enums::queue_attribute_name;
-use async_aws_sqs::input::{
+use php2rs_async_aws_core::configuration::Configuration;
+use php2rs_async_aws_core::credentials::Credentials;
+use php2rs_async_aws_sqs::SqsClient;
+use php2rs_async_aws_sqs::enums::queue_attribute_name;
+use php2rs_async_aws_sqs::input::{
     ChangeMessageVisibilityBatchRequest, ChangeMessageVisibilityRequest, CreateQueueRequest,
     DeleteMessageBatchRequest, DeleteMessageRequest, DeleteQueueRequest, GetQueueAttributesRequest,
     GetQueueUrlRequest, ListQueuesRequest, PurgeQueueRequest, ReceiveMessageRequest,
     SendMessageBatchRequest, SendMessageRequest,
 };
-use async_aws_sqs::value_object::{
+use php2rs_async_aws_sqs::value_object::{
     ChangeMessageVisibilityBatchRequestEntry, DeleteMessageBatchRequestEntry,
     MessageAttributeValue, SendMessageBatchRequestEntry,
 };
-use php_value::{Key, PhpArray, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 
 /// `getClient()`, or `None` without a server.
 fn client() -> Option<SqsClient> {
@@ -375,7 +375,7 @@ fn testSendMessageBatch() {
     let result = queue.client.send_message_batch(&input).unwrap();
     assert_eq!(
         result.get_failed().unwrap(),
-        [] as [async_aws_sqs::value_object::BatchResultErrorEntry; 0]
+        [] as [php2rs_async_aws_sqs::value_object::BatchResultErrorEntry; 0]
     );
     let successful = result.get_successful().unwrap();
     assert_eq!(successful.len(), 1);

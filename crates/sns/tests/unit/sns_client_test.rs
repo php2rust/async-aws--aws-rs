@@ -1,11 +1,11 @@
 //! Upstream: async-aws/sns tests/Unit/SnsClientTest.php
 
-use async_aws_sns::input::{
+use php2rs_async_aws_sns::input::{
     CreatePlatformEndpointInput, CreateTopicInput, DeleteEndpointInput, DeleteTopicInput,
     ListSubscriptionsByTopicInput, ListTopicsInput, PublishBatchInput, PublishInput,
     SubscribeInput, UnsubscribeInput,
 };
-use async_aws_sns::value_object::PublishBatchRequestEntry;
+use php2rs_async_aws_sns::value_object::PublishBatchRequestEntry;
 
 use crate::support::client;
 

@@ -1,7 +1,7 @@
 //! Upstream: async-aws/dynamo-db tests/Unit/Result/DeleteTableOutputTest.php
 
-use async_aws_core::result::MockableResult as _;
-use async_aws_dynamo_db::result::DeleteTableOutput;
+use php2rs_async_aws_core::result::MockableResult as _;
+use php2rs_async_aws_dynamo_db::result::DeleteTableOutput;
 
 use crate::support::response;
 

@@ -1,9 +1,9 @@
 //! Upstream: async-aws/core tests/Unit/AbstractApiTest.php
 
-use async_aws_core::abstract_api::{AbstractApi, ApiDefinition, EndpointMetadata};
-use async_aws_core::configuration::{Configuration, DEFAULT_REGION};
-use async_aws_core::exception::Result;
-use php_value::PhpArray;
+use php2rs_async_aws_core::abstract_api::{AbstractApi, ApiDefinition, EndpointMetadata};
+use php2rs_async_aws_core::configuration::{Configuration, DEFAULT_REGION};
+use php2rs_async_aws_core::exception::Result;
+use php2rs_compatibility_tools::value::PhpArray;
 
 use crate::support::{assoc, s};
 

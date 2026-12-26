@@ -1,7 +1,7 @@
 //! Upstream: async-aws/sqs tests/Unit/Result/ListQueuesResultTest.php
 
-use async_aws_sqs::input::ListQueuesRequest;
-use async_aws_sqs::result::ListQueuesResult;
+use php2rs_async_aws_sqs::input::ListQueuesRequest;
+use php2rs_async_aws_sqs::result::ListQueuesResult;
 
 use crate::support::{client, response};
 

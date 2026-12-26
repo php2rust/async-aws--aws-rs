@@ -1,7 +1,7 @@
 //! Upstream: async-aws/dynamo-db tests/Unit/Result/QueryOutputTest.php
 
-use async_aws_core::result::MockableResult as _;
-use async_aws_dynamo_db::result::QueryOutput;
+use php2rs_async_aws_core::result::MockableResult as _;
+use php2rs_async_aws_dynamo_db::result::QueryOutput;
 
 use crate::support::{entry, response};
 

@@ -4,8 +4,8 @@
 //!
 //! Upstream: none
 
-use php_value::object::StdClass;
-use php_value::{Key, PhpArray, Value, base64, url};
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value, base64, url};
 
 use crate::exception::{Error, Result};
 use crate::request::Request;

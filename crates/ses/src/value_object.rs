@@ -34,7 +34,7 @@ pub use template::Template;
 pub use tracking_configuration_overrides::TrackingConfigurationOverrides;
 pub use verification_info::VerificationInfo;
 
-use php_value::{PhpArray, Value, base64};
+use php2rs_compatibility_tools::value::{PhpArray, Value, base64};
 
 /// A list of strings.
 pub(crate) fn string_list(values: &[String]) -> Value {

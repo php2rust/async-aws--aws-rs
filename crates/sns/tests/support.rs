@@ -3,14 +3,14 @@
 //!
 //! Upstream: none
 
-use async_aws_core::Shared;
-use async_aws_core::configuration::Configuration;
-use async_aws_core::credentials::NullProvider;
-use async_aws_core::response::Response;
-use async_aws_core::test::SimpleMockedResponse;
-use async_aws_sns::SnsClient;
-use php_value::PhpArray;
-use psr_log::NullLogger;
+use php2rs_async_aws_core::Shared;
+use php2rs_async_aws_core::configuration::Configuration;
+use php2rs_async_aws_core::credentials::NullProvider;
+use php2rs_async_aws_core::response::Response;
+use php2rs_async_aws_core::test::SimpleMockedResponse;
+use php2rs_async_aws_sns::SnsClient;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_php_fig_log::NullLogger;
 use symfony_http_client::contracts::HttpClientInterface as _;
 use symfony_http_client::mock_http_client::{MockHttpClient, ResponseFactory};
 

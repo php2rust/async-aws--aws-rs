@@ -1,8 +1,8 @@
 //! Upstream: async-aws/sns tests/Unit/Input/DeleteTopicInputTest.php
 
-use async_aws_core::input::Input as _;
-use async_aws_core::test::test_case::assert_request_equals_http_request;
-use async_aws_sns::input::DeleteTopicInput;
+use php2rs_async_aws_core::input::Input as _;
+use php2rs_async_aws_core::test::test_case::assert_request_equals_http_request;
+use php2rs_async_aws_sns::input::DeleteTopicInput;
 
 #[test]
 fn testRequest() {

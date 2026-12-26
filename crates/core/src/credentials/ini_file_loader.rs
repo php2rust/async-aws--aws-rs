@@ -7,8 +7,8 @@ use std::collections::HashMap;
 use std::fs;
 use std::path::Path;
 
-use php_value::{Value, string};
-use psr_log::{ContextValue, NullLogger};
+use php2rs_compatibility_tools::value::{Value, string};
+use php2rs_php_fig_log::{ContextValue, NullLogger};
 
 use crate::{SharedLogger, env_var, ini};
 

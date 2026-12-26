@@ -2,12 +2,12 @@
 
 use std::collections::BTreeMap;
 
-use async_aws_core::credentials::Credentials;
-use async_aws_core::request::{QueryValue, Request};
-use async_aws_core::request_context::RequestContext;
-use async_aws_core::signer::{Signer as _, SignerV4};
-use async_aws_core::stream::StringStream;
-use php_date::DateTimeImmutable;
+use php2rs_async_aws_core::credentials::Credentials;
+use php2rs_async_aws_core::request::{QueryValue, Request};
+use php2rs_async_aws_core::request_context::RequestContext;
+use php2rs_async_aws_core::signer::{Signer as _, SignerV4};
+use php2rs_async_aws_core::stream::StringStream;
+use php2rs_compatibility_tools::date::DateTimeImmutable;
 use rstest::rstest;
 
 fn context(date: &str) -> RequestContext {

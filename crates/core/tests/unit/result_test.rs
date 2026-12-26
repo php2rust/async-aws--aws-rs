@@ -1,10 +1,11 @@
 //! Upstream: async-aws/core tests/Unit/ResultTest.php
 
-use async_aws_core::exception::{Error, HttpKind};
-use async_aws_core::result::ResultBase;
-use async_aws_core::test::SimpleMockedResponse;
-use async_aws_core::xml;
-use php_value::ops;
+use php2rs_async_aws_core::exception::{Error, HttpKind};
+use php2rs_async_aws_core::result::ResultBase;
+use php2rs_async_aws_core::test::SimpleMockedResponse;
+use php2rs_async_aws_core::xml;
+use php2rs_compatibility_tools::value;
+use php2rs_compatibility_tools::value::ops;
 
 use crate::support::{response, responses};
 
@@ -41,12 +42,12 @@ fn testPopulateResultXml() {
     assert!(data.child("Int").node().is_some());
     assert_eq!(
         1337,
-        ops::to_int(&php_value::Value::from(data.child("Int").text()))
+        ops::to_int(&value::Value::from(data.child("Int").text()))
     );
     assert!(data.child("EmptyInt").node().is_some());
     assert_eq!(
         0,
-        ops::to_int(&php_value::Value::from(data.child("EmptyInt").text()))
+        ops::to_int(&value::Value::from(data.child("EmptyInt").text()))
     );
     assert!(data.child("BoolTrue").node().is_some());
     assert_eq!("true", data.child("BoolTrue").text());

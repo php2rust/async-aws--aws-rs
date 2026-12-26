@@ -9,16 +9,16 @@ mod dynamo_db_client_test;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::{env, process};
 
-use async_aws_core::configuration::Configuration;
-use async_aws_core::credentials::Credentials;
-use async_aws_dynamo_db::DynamoDbClient;
-use async_aws_dynamo_db::enums::{key_type, projection_type, scalar_attribute_type};
-use async_aws_dynamo_db::input::{CreateTableInput, DeleteTableInput, PutItemInput};
-use async_aws_dynamo_db::value_object::{
+use php2rs_async_aws_core::configuration::Configuration;
+use php2rs_async_aws_core::credentials::Credentials;
+use php2rs_async_aws_dynamo_db::DynamoDbClient;
+use php2rs_async_aws_dynamo_db::enums::{key_type, projection_type, scalar_attribute_type};
+use php2rs_async_aws_dynamo_db::input::{CreateTableInput, DeleteTableInput, PutItemInput};
+use php2rs_async_aws_dynamo_db::value_object::{
     AttributeDefinition, AttributeValue, KeySchemaElement, LocalSecondaryIndex, Projection,
     ProvisionedThroughput, Tag,
 };
-use php_value::{Key, PhpArray, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 
 /// `new DynamoDbClient(['endpoint' => ..., ...], new Credentials('aws_id',
 /// 'aws_secret'))`, or `None` without a server.

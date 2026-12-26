@@ -16,7 +16,7 @@ pub use subscription::Subscription;
 pub use tag::Tag;
 pub use topic::Topic;
 
-use php_value::{PhpArray, Value, base64};
+use php2rs_compatibility_tools::value::{PhpArray, Value, base64};
 
 /// `MessageAttributeValue`: a typed message attribute (`String`,
 /// `String.Array`, `Number` or `Binary`).

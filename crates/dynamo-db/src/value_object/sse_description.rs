@@ -2,7 +2,7 @@
 //!
 //! Upstream: async-aws/dynamo-db src/ValueObject/SSEDescription.php
 
-use php_date::DateTimeImmutable;
+use php2rs_compatibility_tools::date::DateTimeImmutable;
 
 /// `SSEDescription`.
 #[derive(Debug, Clone, Default, PartialEq)]

@@ -2,11 +2,11 @@
 //!
 //! Upstream: async-aws/sns src/Result/ListTopicsResponse.php
 
-use async_aws_core::exception::{Error, Result};
-use async_aws_core::pagination::{Items, PagedResult, Paginated};
-use async_aws_core::response::Response;
-use async_aws_core::result::{LazyResult, MockableResult, ResultBase};
-use async_aws_core::xml;
+use php2rs_async_aws_core::exception::{Error, Result};
+use php2rs_async_aws_core::pagination::{Items, PagedResult, Paginated};
+use php2rs_async_aws_core::response::Response;
+use php2rs_async_aws_core::result::{LazyResult, MockableResult, ResultBase};
+use php2rs_async_aws_core::xml;
 
 use super::read;
 use crate::input::ListTopicsInput;

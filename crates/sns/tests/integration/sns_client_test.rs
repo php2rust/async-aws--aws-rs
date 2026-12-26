@@ -2,15 +2,15 @@
 
 use std::env;
 
-use async_aws_core::configuration::Configuration;
-use async_aws_core::credentials::Credentials;
-use async_aws_sns::SnsClient;
-use async_aws_sns::input::{
+use php2rs_async_aws_core::configuration::Configuration;
+use php2rs_async_aws_core::credentials::Credentials;
+use php2rs_async_aws_sns::SnsClient;
+use php2rs_async_aws_sns::input::{
     CreateTopicInput, DeleteTopicInput, ListSubscriptionsByTopicInput, ListTopicsInput,
     PublishBatchInput, PublishInput, SubscribeInput, UnsubscribeInput,
 };
-use async_aws_sns::value_object::{PublishBatchRequestEntry, Subscription, Tag, Topic};
-use php_value::{Key, PhpArray, Value};
+use php2rs_async_aws_sns::value_object::{PublishBatchRequestEntry, Subscription, Tag, Topic};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 
 /// `getClient()`, or `None` without a server.
 fn client() -> Option<SnsClient> {
@@ -188,7 +188,7 @@ fn testPublishBatch() {
     let result = fixture.client.publish_batch(&input).unwrap();
     assert_eq!(
         result.get_failed().unwrap(),
-        [] as [async_aws_sns::value_object::BatchResultErrorEntry; 0]
+        [] as [php2rs_async_aws_sns::value_object::BatchResultErrorEntry; 0]
     );
     let successful = result.get_successful().unwrap();
     assert_eq!(successful.len(), 1);

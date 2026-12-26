@@ -5,11 +5,11 @@
 
 use std::sync::{Mutex, MutexGuard};
 
-use async_aws_core::Shared;
-use async_aws_core::response::Response;
-use async_aws_core::test::SimpleMockedResponse;
-use php_value::{Key, PhpArray, Value};
-use psr_log::NullLogger;
+use php2rs_async_aws_core::Shared;
+use php2rs_async_aws_core::response::Response;
+use php2rs_async_aws_core::test::SimpleMockedResponse;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
+use php2rs_php_fig_log::NullLogger;
 use symfony_http_client::contracts::HttpClientInterface as _;
 use symfony_http_client::mock_http_client::{FactoryItem, MockHttpClient, ResponseFactory};
 

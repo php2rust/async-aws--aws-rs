@@ -2,7 +2,7 @@
 //!
 //! Upstream: async-aws/dynamo-db src/ValueObject/DeleteVectorIndexAction.php
 
-use php_value::{Key, PhpArray, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 
 /// `DeleteVectorIndexAction`.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
