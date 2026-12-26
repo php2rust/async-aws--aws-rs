@@ -28,7 +28,8 @@ pub struct ListTopicsResponse(PagedResult<ListTopicsData, SnsClient, ListTopicsI
 
 impl ListTopicsResponse {
     /// `new ListTopicsResponse($response, $client, $input)`.
-    pub(crate) const fn new(response: Response, client: SnsClient, input: ListTopicsInput) -> Self {
+    #[must_use]
+    pub const fn new(response: Response, client: SnsClient, input: ListTopicsInput) -> Self {
         Self(PagedResult::new(response, client, input))
     }
 

@@ -28,7 +28,8 @@ pub struct ListDeadLetterSourceQueuesResult(
 
 impl ListDeadLetterSourceQueuesResult {
     /// `new ListDeadLetterSourceQueuesResult($response, $client, $input)`.
-    pub(crate) const fn new(
+    #[must_use]
+    pub const fn new(
         response: Response,
         client: SqsClient,
         input: ListDeadLetterSourceQueuesRequest,

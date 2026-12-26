@@ -30,7 +30,8 @@ pub struct ListSubscriptionsByTopicResponse(
 
 impl ListSubscriptionsByTopicResponse {
     /// `new ListSubscriptionsByTopicResponse($response, $client, $input)`.
-    pub(crate) const fn new(
+    #[must_use]
+    pub const fn new(
         response: Response,
         client: SnsClient,
         input: ListSubscriptionsByTopicInput,

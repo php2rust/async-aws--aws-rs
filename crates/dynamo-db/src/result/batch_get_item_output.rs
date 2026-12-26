@@ -30,11 +30,8 @@ pub struct BatchGetItemOutput(PagedResult<BatchGetItemData, DynamoDbClient, Batc
 
 impl BatchGetItemOutput {
     /// `new BatchGetItemOutput($response, $client, $input)`.
-    pub(crate) const fn new(
-        response: Response,
-        client: DynamoDbClient,
-        input: BatchGetItemInput,
-    ) -> Self {
+    #[must_use]
+    pub const fn new(response: Response, client: DynamoDbClient, input: BatchGetItemInput) -> Self {
         Self(PagedResult::new(response, client, input))
     }
 

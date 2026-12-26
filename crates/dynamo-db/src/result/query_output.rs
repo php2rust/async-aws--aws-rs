@@ -34,7 +34,8 @@ pub struct QueryOutput(PagedResult<QueryData, DynamoDbClient, QueryInput>);
 
 impl QueryOutput {
     /// `new QueryOutput($response, $client, $input)`.
-    pub(crate) const fn new(response: Response, client: DynamoDbClient, input: QueryInput) -> Self {
+    #[must_use]
+    pub const fn new(response: Response, client: DynamoDbClient, input: QueryInput) -> Self {
         Self(PagedResult::new(response, client, input))
     }
 

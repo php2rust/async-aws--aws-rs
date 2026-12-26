@@ -7,7 +7,11 @@ use async_aws_core::configuration::Configuration;
 use async_aws_core::credentials::NullProvider;
 use async_aws_core::{Shared, stream};
 use async_aws_ses::SesClient;
-use async_aws_ses::input::SendEmailRequest;
+use async_aws_ses::enums::dkim_signing_attributes_origin;
+use async_aws_ses::input::{
+    CreateEmailIdentityRequest, GetEmailIdentityRequest, GetSuppressedDestinationRequest,
+    PutEmailIdentityDkimSigningAttributesRequest, SendEmailRequest,
+};
 use async_aws_ses::ses_client::SesDefinition;
 use async_aws_ses::value_object::{
     Body, Content, Destination, EmailContent, Message, RawMessage, Template,
@@ -58,6 +62,7 @@ fn hello_request(from: &str) -> SendEmailRequest {
                     html: None,
                 },
                 headers: None,
+                ..Message::default()
             }),
             ..EmailContent::default()
         }),
@@ -96,6 +101,7 @@ fn testSendEmail() {
                     html: Some(change_me_content()),
                 },
                 headers: None,
+                ..Message::default()
             }),
             raw: Some(RawMessage {
                 data: change_me().into_bytes(),
@@ -186,4 +192,47 @@ fn testSignService() {
         .unwrap();
 
     assert_eq!(data.sign_service, "ses");
+}
+
+#[test]
+fn testCreateEmailIdentity() {
+    let input = CreateEmailIdentityRequest {
+        email_identity: Some("example.com".to_owned()),
+        ..CreateEmailIdentityRequest::default()
+    };
+    let result = client().create_email_identity(&input).unwrap();
+    assert!(!result.base().info().unwrap().resolved);
+}
+
+#[test]
+fn testGetEmailIdentity() {
+    let input = GetEmailIdentityRequest {
+        email_identity: Some("example.com".to_owned()),
+        ..GetEmailIdentityRequest::default()
+    };
+    let result = client().get_email_identity(&input).unwrap();
+    assert!(!result.base().info().unwrap().resolved);
+}
+
+#[test]
+fn testGetSuppressedDestination() {
+    let input = GetSuppressedDestinationRequest {
+        email_address: Some("test@example.org".to_owned()),
+        ..GetSuppressedDestinationRequest::default()
+    };
+    let result = client().get_suppressed_destination(&input).unwrap();
+    assert!(!result.base().info().unwrap().resolved);
+}
+
+#[test]
+fn testPutEmailIdentityDkimSigningAttributes() {
+    let input = PutEmailIdentityDkimSigningAttributesRequest {
+        email_identity: Some("example.com".to_owned()),
+        signing_attributes_origin: Some(dkim_signing_attributes_origin::AWS_SES.to_owned()),
+        ..PutEmailIdentityDkimSigningAttributesRequest::default()
+    };
+    let result = client()
+        .put_email_identity_dkim_signing_attributes(&input)
+        .unwrap();
+    assert!(!result.base().info().unwrap().resolved);
 }

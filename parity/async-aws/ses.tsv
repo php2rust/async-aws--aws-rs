@@ -1,26 +1,26 @@
 # async-aws/ses at 8cf52ad5b8d432c996dacb07cf57d50bee56d875: upstream test	method	status	rust test
-tests/Integration/SesClientTest.php	SesClientTest::testCreateEmailIdentity	pending	
-tests/Integration/SesClientTest.php	SesClientTest::testDeleteSuppressedDestination	pending	
-tests/Integration/SesClientTest.php	SesClientTest::testGetEmailIdentity	pending	
-tests/Integration/SesClientTest.php	SesClientTest::testGetSuppressedDestination	pending	
-tests/Integration/SesClientTest.php	SesClientTest::testPutEmailIdentityDkimSigningAttributes	pending	
-tests/Integration/SesClientTest.php	SesClientTest::testSendEmail	pending	
-tests/Unit/Input/CreateEmailIdentityRequestTest.php	CreateEmailIdentityRequestTest::testRequest	pending	
-tests/Unit/Input/DeleteSuppressedDestinationRequestTest.php	DeleteSuppressedDestinationRequestTest::testRequest	pending	
-tests/Unit/Input/GetEmailIdentityRequestTest.php	GetEmailIdentityRequestTest::testRequest	pending	
-tests/Unit/Input/GetSuppressedDestinationRequestTest.php	GetSuppressedDestinationRequestTest::testRequest	pending	
-tests/Unit/Input/PutEmailIdentityDkimSigningAttributesRequestTest.php	PutEmailIdentityDkimSigningAttributesRequestTest::testRequest	pending	
+tests/Integration/SesClientTest.php	SesClientTest::testCreateEmailIdentity	n/a: upstream skips it: there is no Docker image for SES	
+tests/Integration/SesClientTest.php	SesClientTest::testDeleteSuppressedDestination	n/a: upstream skips it: there is no Docker image for SES	
+tests/Integration/SesClientTest.php	SesClientTest::testGetEmailIdentity	n/a: upstream skips it: there is no Docker image for SES	
+tests/Integration/SesClientTest.php	SesClientTest::testGetSuppressedDestination	n/a: upstream skips it: there is no Docker image for SES	
+tests/Integration/SesClientTest.php	SesClientTest::testPutEmailIdentityDkimSigningAttributes	n/a: upstream skips it: there is no Docker image for SES	
+tests/Integration/SesClientTest.php	SesClientTest::testSendEmail	n/a: upstream skips it: there is no Docker image for SES	
+tests/Unit/Input/CreateEmailIdentityRequestTest.php	CreateEmailIdentityRequestTest::testRequest	ported	crates/ses/tests/unit/input/create_email_identity_request_test.rs::testRequest
+tests/Unit/Input/DeleteSuppressedDestinationRequestTest.php	DeleteSuppressedDestinationRequestTest::testRequest	ported	crates/ses/tests/unit/input/delete_suppressed_destination_request_test.rs::testRequest
+tests/Unit/Input/GetEmailIdentityRequestTest.php	GetEmailIdentityRequestTest::testRequest	ported	crates/ses/tests/unit/input/get_email_identity_request_test.rs::testRequest
+tests/Unit/Input/GetSuppressedDestinationRequestTest.php	GetSuppressedDestinationRequestTest::testRequest	ported	crates/ses/tests/unit/input/get_suppressed_destination_request_test.rs::testRequest
+tests/Unit/Input/PutEmailIdentityDkimSigningAttributesRequestTest.php	PutEmailIdentityDkimSigningAttributesRequestTest::testRequest	ported	crates/ses/tests/unit/input/put_email_identity_dkim_signing_attributes_request_test.rs::testRequest
 tests/Unit/Input/SendEmailRequestTest.php	SendEmailRequestTest::testRequest	ported	crates/ses/tests/unit/input/send_email_request_test.rs::testRequest
-tests/Unit/Result/CreateEmailIdentityResponseTest.php	CreateEmailIdentityResponseTest::testCreateEmailIdentityResponse	pending	
-tests/Unit/Result/DeleteSuppressedDestinationResponseTest.php	DeleteSuppressedDestinationResponseTest::testDeleteSuppressedDestinationResponse	pending	
-tests/Unit/Result/GetEmailIdentityResponseTest.php	GetEmailIdentityResponseTest::testGetEmailIdentityResponse	pending	
-tests/Unit/Result/GetSuppressedDestinationResponseTest.php	GetSuppressedDestinationResponseTest::testGetSuppressedDestinationResponse	pending	
-tests/Unit/Result/PutEmailIdentityDkimSigningAttributesResponseTest.php	PutEmailIdentityDkimSigningAttributesResponseTest::testPutEmailIdentityDkimSigningAttributesResponse	pending	
+tests/Unit/Result/CreateEmailIdentityResponseTest.php	CreateEmailIdentityResponseTest::testCreateEmailIdentityResponse	ported	crates/ses/tests/unit/result/create_email_identity_response_test.rs::testCreateEmailIdentityResponse
+tests/Unit/Result/DeleteSuppressedDestinationResponseTest.php	DeleteSuppressedDestinationResponseTest::testDeleteSuppressedDestinationResponse	ported	crates/ses/tests/unit/result/delete_suppressed_destination_response_test.rs::testDeleteSuppressedDestinationResponse
+tests/Unit/Result/GetEmailIdentityResponseTest.php	GetEmailIdentityResponseTest::testGetEmailIdentityResponse	ported	crates/ses/tests/unit/result/get_email_identity_response_test.rs::testGetEmailIdentityResponse
+tests/Unit/Result/GetSuppressedDestinationResponseTest.php	GetSuppressedDestinationResponseTest::testGetSuppressedDestinationResponse	ported	crates/ses/tests/unit/result/get_suppressed_destination_response_test.rs::testGetSuppressedDestinationResponse
+tests/Unit/Result/PutEmailIdentityDkimSigningAttributesResponseTest.php	PutEmailIdentityDkimSigningAttributesResponseTest::testPutEmailIdentityDkimSigningAttributesResponse	ported	crates/ses/tests/unit/result/put_email_identity_dkim_signing_attributes_response_test.rs::testPutEmailIdentityDkimSigningAttributesResponse
 tests/Unit/Result/SendEmailResponseTest.php	SendEmailResponseTest::testSendEmailResponse	ported	crates/ses/tests/unit/result/send_email_response_test.rs::testSendEmailResponse
-tests/Unit/SesClientTest.php	SesClientTest::testCreateEmailIdentity	pending	
-tests/Unit/SesClientTest.php	SesClientTest::testGetEmailIdentity	pending	
-tests/Unit/SesClientTest.php	SesClientTest::testGetSuppressedDestination	pending	
-tests/Unit/SesClientTest.php	SesClientTest::testPutEmailIdentityDkimSigningAttributes	pending	
+tests/Unit/SesClientTest.php	SesClientTest::testCreateEmailIdentity	ported	crates/ses/tests/unit/ses_client_test.rs::testCreateEmailIdentity
+tests/Unit/SesClientTest.php	SesClientTest::testGetEmailIdentity	ported	crates/ses/tests/unit/ses_client_test.rs::testGetEmailIdentity
+tests/Unit/SesClientTest.php	SesClientTest::testGetSuppressedDestination	ported	crates/ses/tests/unit/ses_client_test.rs::testGetSuppressedDestination
+tests/Unit/SesClientTest.php	SesClientTest::testPutEmailIdentityDkimSigningAttributes	ported	crates/ses/tests/unit/ses_client_test.rs::testPutEmailIdentityDkimSigningAttributes
 tests/Unit/SesClientTest.php	SesClientTest::testSendEmail	ported	crates/ses/tests/unit/ses_client_test.rs::testSendEmail
 tests/Unit/SesClientTest.php	SesClientTest::testSendMessage	ported	crates/ses/tests/unit/ses_client_test.rs::testSendMessage
 tests/Unit/SesClientTest.php	SesClientTest::testSendThrowsForErrorResponse	ported	crates/ses/tests/unit/ses_client_test.rs::testSendThrowsForErrorResponse

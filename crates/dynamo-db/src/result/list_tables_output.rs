@@ -26,11 +26,8 @@ pub struct ListTablesOutput(PagedResult<ListTablesData, DynamoDbClient, ListTabl
 
 impl ListTablesOutput {
     /// `new ListTablesOutput($response, $client, $input)`.
-    pub(crate) const fn new(
-        response: Response,
-        client: DynamoDbClient,
-        input: ListTablesInput,
-    ) -> Self {
+    #[must_use]
+    pub const fn new(response: Response, client: DynamoDbClient, input: ListTablesInput) -> Self {
         Self(PagedResult::new(response, client, input))
     }
 

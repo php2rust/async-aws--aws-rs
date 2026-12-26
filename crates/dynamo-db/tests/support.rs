@@ -48,3 +48,8 @@ pub fn client() -> DynamoDbClient {
     )
     .unwrap()
 }
+
+/// `$map[$name]`.
+pub fn entry<'a, T>(map: &'a [(String, T)], name: &str) -> &'a T {
+    &map.iter().find(|(key, _)| key == name).unwrap().1
+}

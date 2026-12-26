@@ -34,7 +34,8 @@ pub struct ScanOutput(PagedResult<ScanData, DynamoDbClient, ScanInput>);
 
 impl ScanOutput {
     /// `new ScanOutput($response, $client, $input)`.
-    pub(crate) const fn new(response: Response, client: DynamoDbClient, input: ScanInput) -> Self {
+    #[must_use]
+    pub const fn new(response: Response, client: DynamoDbClient, input: ScanInput) -> Self {
         Self(PagedResult::new(response, client, input))
     }
 

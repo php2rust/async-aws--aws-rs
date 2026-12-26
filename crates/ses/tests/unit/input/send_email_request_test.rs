@@ -32,6 +32,7 @@ fn testRequest() {
                     )),
                 },
                 headers: None,
+                ..Message::default()
             }),
             ..EmailContent::default()
         }),

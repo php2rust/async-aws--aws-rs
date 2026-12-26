@@ -26,11 +26,8 @@ pub struct ListQueuesResult(PagedResult<ListQueuesData, SqsClient, ListQueuesReq
 
 impl ListQueuesResult {
     /// `new ListQueuesResult($response, $client, $input)`.
-    pub(crate) const fn new(
-        response: Response,
-        client: SqsClient,
-        input: ListQueuesRequest,
-    ) -> Self {
+    #[must_use]
+    pub const fn new(response: Response, client: SqsClient, input: ListQueuesRequest) -> Self {
         Self(PagedResult::new(response, client, input))
     }
 
