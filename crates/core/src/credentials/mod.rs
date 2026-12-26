@@ -12,7 +12,6 @@ mod psr_cache_provider;
 mod symfony_cache_provider;
 mod web_identity_provider;
 
-use php2rs_compatibility_tools::value;
 use std::collections::HashMap;
 use std::sync::Mutex;
 use std::{any, error, fmt, fs, sync};
@@ -26,8 +25,8 @@ pub use ini_file_loader::{
 pub use ini_file_provider::IniFileProvider;
 pub use instance_provider::InstanceProvider;
 use php2rs_compatibility_tools::date::DateTimeImmutable;
-use php2rs_compatibility_tools::hash;
 use php2rs_compatibility_tools::value::{Key, PhpArray, Value, json};
+use php2rs_compatibility_tools::{hash, value};
 use php2rs_php_fig_log::{ContextValue, NullLogger};
 pub use psr_cache_provider::PsrCacheProvider;
 pub use symfony_cache_provider::SymfonyCacheProvider;

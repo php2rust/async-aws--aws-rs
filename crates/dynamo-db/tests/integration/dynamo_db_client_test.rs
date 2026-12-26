@@ -503,7 +503,9 @@ fn testTransactWriteItems() {
             ..TransactWriteItem::default()
         }]),
         return_consumed_capacity: Some("TOTAL".to_owned()),
-        client_request_token: Some("QWERTYUIOPQWERTYUIOP".to_owned()),
+        // Upstream has a fixed token. The server keeps a token for ten
+        // minutes, and each run has its own table: so the token is new too.
+        client_request_token: Some(table.name.clone()),
         ..TransactWriteItemsInput::default()
     };
     let result = table.client.transact_write_items(&input).unwrap();

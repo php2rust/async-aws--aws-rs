@@ -5,9 +5,9 @@
 //!
 //! Upstream: async-aws/core src/Test/TestCase.php
 
-use php2rs_compatibility_tools::value;
 use std::collections::BTreeMap;
 
+use php2rs_compatibility_tools::value;
 use php2rs_compatibility_tools::value::{PhpArray, Value, json, url};
 
 use crate::request::{Request, build_http_query};

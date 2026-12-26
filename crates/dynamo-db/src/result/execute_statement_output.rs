@@ -3,9 +3,8 @@
 //! Upstream: async-aws/dynamo-db src/Result/ExecuteStatementOutput.php
 
 use php2rs_async_aws_core::exception::Result;
-use php2rs_async_aws_core::json;
 use php2rs_async_aws_core::result::LazyResult;
-use php2rs_async_aws_core::result_type;
+use php2rs_async_aws_core::{json, result_type};
 
 use super::read;
 use crate::value_object::{AttributeMap, ConsumedCapacity};

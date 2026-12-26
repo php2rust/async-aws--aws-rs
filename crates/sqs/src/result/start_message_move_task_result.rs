@@ -3,9 +3,8 @@
 //! Upstream: async-aws/sqs src/Result/StartMessageMoveTaskResult.php
 
 use php2rs_async_aws_core::exception::Result;
-use php2rs_async_aws_core::json;
 use php2rs_async_aws_core::result::LazyResult;
-use php2rs_async_aws_core::result_type;
+use php2rs_async_aws_core::{json, result_type};
 
 /// The fields of `StartMessageMoveTaskResult`.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

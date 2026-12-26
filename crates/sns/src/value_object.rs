@@ -10,13 +10,12 @@ mod tag;
 mod topic;
 
 pub use batch_result_error_entry::BatchResultErrorEntry;
+use php2rs_compatibility_tools::value::{PhpArray, Value, base64};
 pub use publish_batch_request_entry::PublishBatchRequestEntry;
 pub use publish_batch_result_entry::PublishBatchResultEntry;
 pub use subscription::Subscription;
 pub use tag::Tag;
 pub use topic::Topic;
-
-use php2rs_compatibility_tools::value::{PhpArray, Value, base64};
 
 /// `MessageAttributeValue`: a typed message attribute (`String`,
 /// `String.Array`, `Number` or `Binary`).

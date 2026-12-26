@@ -5,10 +5,9 @@
 
 use php2rs_compatibility_tools::value::{Key, PhpArray, Value, json, url, vars};
 
-use crate::Shared;
 use crate::exception::{Error, Result};
 use crate::stream::RequestStream;
-use crate::{php, stream};
+use crate::{Shared, php, stream};
 
 /// A query parameter's value: one string, or a list of them.
 #[derive(Debug, Clone, PartialEq, Eq)]

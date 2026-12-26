@@ -26,6 +26,7 @@ pub use email_content::EmailContent;
 pub use email_template_content::EmailTemplateContent;
 pub use mail_from_attributes::MailFromAttributes;
 pub use message::Message;
+use php2rs_compatibility_tools::value::{PhpArray, Value, base64};
 pub use soa_record::SoaRecord;
 pub use suppressed_destination::SuppressedDestination;
 pub use suppressed_destination_attributes::SuppressedDestinationAttributes;
@@ -33,8 +34,6 @@ pub use tag::Tag;
 pub use template::Template;
 pub use tracking_configuration_overrides::TrackingConfigurationOverrides;
 pub use verification_info::VerificationInfo;
-
-use php2rs_compatibility_tools::value::{PhpArray, Value, base64};
 
 /// A list of strings.
 pub(crate) fn string_list(values: &[String]) -> Value {

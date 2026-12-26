@@ -4,8 +4,7 @@
 
 use php2rs_async_aws_core::exception::{Error, Result};
 use php2rs_async_aws_core::result::LazyResult;
-use php2rs_async_aws_core::result_type;
-use php2rs_async_aws_core::xml;
+use php2rs_async_aws_core::{result_type, xml};
 
 /// The fields of `SubscribeResponse`.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

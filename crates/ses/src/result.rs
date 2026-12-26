@@ -15,13 +15,12 @@ pub use get_email_identity_response::{GetEmailIdentityData, GetEmailIdentityResp
 pub use get_suppressed_destination_response::{
     GetSuppressedDestinationData, GetSuppressedDestinationResponse,
 };
-pub use put_email_identity_dkim_signing_attributes_response::{
-    PutEmailIdentityDkimSigningAttributesData, PutEmailIdentityDkimSigningAttributesResponse,
-};
-
 use php2rs_async_aws_core::exception::Result;
 use php2rs_async_aws_core::php;
 use php2rs_async_aws_core::result::{LazyResult, MockableResult, ResultBase};
+pub use put_email_identity_dkim_signing_attributes_response::{
+    PutEmailIdentityDkimSigningAttributesData, PutEmailIdentityDkimSigningAttributesResponse,
+};
 
 /// The fields of `SendEmailResponse`.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

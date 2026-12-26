@@ -3,12 +3,12 @@
 //!
 //! Upstream: async-aws/core src/Sts/StsClient.php src/Sts/Input/AssumeRoleRequest.php src/Sts/Input/AssumeRoleWithWebIdentityRequest.php src/Sts/Input/GetCallerIdentityRequest.php src/Sts/Result/AssumeRoleResponse.php src/Sts/Result/AssumeRoleWithWebIdentityResponse.php src/Sts/Result/GetCallerIdentityResponse.php src/Sts/ValueObject/AssumedRoleUser.php src/Sts/ValueObject/Credentials.php src/Sts/ValueObject/PolicyDescriptorType.php src/Sts/ValueObject/Tag.php src/Sts/ValueObject/ProvidedContext.php src/Sts/Exception/ExpiredTokenException.php src/Sts/Exception/IDPCommunicationErrorException.php src/Sts/Exception/IDPRejectedClaimException.php src/Sts/Exception/InvalidIdentityTokenException.php src/Sts/Exception/MalformedPolicyDocumentException.php src/Sts/Exception/PackedPolicyTooLargeException.php src/Sts/Exception/RegionDisabledException.php
 
-use crate::aws_client_factory::ServiceClient;
 use php2rs_compatibility_tools::date::DateTimeImmutable;
 use php2rs_compatibility_tools::dom::Document;
 use php2rs_compatibility_tools::value::{PhpArray, Value, ops, url};
 
 use crate::abstract_api::{AbstractApi, ApiDefinition, EndpointMetadata};
+use crate::aws_client_factory::ServiceClient;
 use crate::aws_error::{AwsErrorFactoryInterface, XmlAwsErrorFactory};
 use crate::configuration::Configuration;
 use crate::credentials::CredentialProvider;

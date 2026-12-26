@@ -23,14 +23,13 @@ pub use delete_queue_request::DeleteQueueRequest;
 pub use list_dead_letter_source_queues_request::ListDeadLetterSourceQueuesRequest;
 pub use list_message_move_tasks_request::ListMessageMoveTasksRequest;
 pub use list_queues_request::ListQueuesRequest;
-pub use send_message_batch_request::SendMessageBatchRequest;
-pub use start_message_move_task_request::StartMessageMoveTaskRequest;
-
 use php2rs_async_aws_core::exception::{Error, Result};
 use php2rs_async_aws_core::input::Input;
 use php2rs_async_aws_core::request::{Request, json_rpc_request};
 use php2rs_compatibility_tools::value::object::StdClass;
 use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
+pub use send_message_batch_request::SendMessageBatchRequest;
+pub use start_message_move_task_request::StartMessageMoveTaskRequest;
 
 use crate::enums::{
     message_system_attribute_name, message_system_attribute_name_for_sends, queue_attribute_name,

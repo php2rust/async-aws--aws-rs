@@ -4,9 +4,8 @@
 
 use php2rs_async_aws_core::exception::Result;
 use php2rs_async_aws_core::input::Input;
-use php2rs_async_aws_core::payload;
 use php2rs_async_aws_core::request::{QueryValue, Request};
-use php2rs_async_aws_core::stream;
+use php2rs_async_aws_core::{payload, stream};
 
 /// `GetSuppressedDestinationRequest`.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

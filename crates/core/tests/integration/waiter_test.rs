@@ -7,7 +7,6 @@ use php2rs_async_aws_core::Shared;
 use php2rs_async_aws_core::configuration::Configuration;
 use php2rs_async_aws_core::credentials::NullProvider;
 use php2rs_async_aws_core::exception::{Error, Result};
-
 use php2rs_async_aws_sqs::SqsClient;
 use php2rs_async_aws_sqs::input::GetQueueUrlRequest;
 use php2rs_async_aws_sqs::result::QueueExistsWaiter;

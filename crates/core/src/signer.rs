@@ -8,13 +8,12 @@ use php2rs_compatibility_tools::date::{DateTimeImmutable, DateTimeZone};
 use php2rs_compatibility_tools::value::{url, vars};
 use sha2::Sha256;
 
-use crate::Shared;
 use crate::credentials::Credentials;
 use crate::exception::{Error, Result};
 use crate::request::{QueryValue, Request, rawurlencode};
 use crate::request_context::RequestContext;
 use crate::stream::{RewindableStream, StringStream};
-use crate::{request, stream};
+use crate::{Shared, request, stream};
 
 const ALGORITHM_REQUEST: &str = "AWS4-HMAC-SHA256";
 

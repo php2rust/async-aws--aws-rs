@@ -19,15 +19,14 @@ pub use delete_endpoint_input::DeleteEndpointInput;
 pub use delete_topic_input::DeleteTopicInput;
 pub use list_subscriptions_by_topic_input::ListSubscriptionsByTopicInput;
 pub use list_topics_input::ListTopicsInput;
-pub use publish_batch_input::PublishBatchInput;
-pub use subscribe_input::SubscribeInput;
-pub use unsubscribe_input::UnsubscribeInput;
-
 use php2rs_async_aws_core::exception::{Error, Result};
 use php2rs_async_aws_core::input::Input;
 use php2rs_async_aws_core::request::Request;
 use php2rs_async_aws_core::stream;
 use php2rs_compatibility_tools::value::{PhpArray, Value, url};
+pub use publish_batch_input::PublishBatchInput;
+pub use subscribe_input::SubscribeInput;
+pub use unsubscribe_input::UnsubscribeInput;
 
 use crate::value_object::MessageAttributeValue;
 

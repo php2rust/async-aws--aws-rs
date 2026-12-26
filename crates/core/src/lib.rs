@@ -31,9 +31,9 @@ pub mod test;
 pub mod waiter;
 pub mod xml;
 
-use php2rs_compatibility_tools::value;
 use std::sync;
 
+use php2rs_compatibility_tools::value;
 use php2rs_php_fig_log::LoggerInterface;
 use symfony_http_client::contracts::HttpClientInterface;
 use symfony_http_client::http_client::HttpClient;

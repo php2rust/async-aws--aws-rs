@@ -17,28 +17,26 @@ mod update_item_output;
 mod update_table_output;
 mod update_time_to_live_output;
 
+use std::ops::Deref;
+
 pub use batch_get_item_output::{BatchGetItemData, BatchGetItemOutput};
 pub use batch_write_item_output::{BatchWriteItemData, BatchWriteItemOutput};
 pub use delete_table_output::{DeleteTableData, DeleteTableOutput};
 pub use describe_endpoints_response::{DescribeEndpointsData, DescribeEndpointsResponse};
 pub use execute_statement_output::{ExecuteStatementData, ExecuteStatementOutput};
 pub use list_tables_output::{ListTablesData, ListTablesOutput};
+use php2rs_async_aws_core::exception::{HttpException, Result};
+use php2rs_async_aws_core::response::Response;
+use php2rs_async_aws_core::result::LazyResult;
+use php2rs_async_aws_core::waiter::{Waiter, WaiterDefinition, WaiterState};
+use php2rs_async_aws_core::{json, php, result_type};
+use php2rs_compatibility_tools::value::Value;
 pub use query_output::{QueryData, QueryOutput};
 pub use scan_output::{ScanData, ScanOutput};
 pub use transact_write_items_output::{TransactWriteItemsData, TransactWriteItemsOutput};
 pub use update_item_output::{UpdateItemData, UpdateItemOutput};
 pub use update_table_output::{UpdateTableData, UpdateTableOutput};
 pub use update_time_to_live_output::{UpdateTimeToLiveData, UpdateTimeToLiveOutput};
-
-use std::ops::Deref;
-
-use php2rs_async_aws_core::exception::{HttpException, Result};
-use php2rs_async_aws_core::response::Response;
-use php2rs_async_aws_core::result::LazyResult;
-use php2rs_async_aws_core::result_type;
-use php2rs_async_aws_core::waiter::{Waiter, WaiterDefinition, WaiterState};
-use php2rs_async_aws_core::{json, php};
-use php2rs_compatibility_tools::value::Value;
 
 use crate::dynamo_db_client::DynamoDbClient;
 use crate::input::DescribeTableInput;

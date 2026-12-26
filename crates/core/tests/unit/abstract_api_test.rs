@@ -1,6 +1,5 @@
 //! Upstream: async-aws/core tests/Unit/AbstractApiTest.php
 
-use php2rs_async_aws_core::Shared;
 use php2rs_async_aws_core::abstract_api::{
     AbstractApi, ApiDefinition, EndpointMetadata, Endpoints,
 };
@@ -8,7 +7,7 @@ use php2rs_async_aws_core::configuration::{Configuration, DEFAULT_REGION};
 use php2rs_async_aws_core::exception::Result;
 use php2rs_async_aws_core::request::Request;
 use php2rs_async_aws_core::request_context::RequestContext;
-use php2rs_async_aws_core::stream;
+use php2rs_async_aws_core::{Shared, stream};
 use php2rs_compatibility_tools::value::PhpArray;
 use symfony_http_client::mock_http_client::{MockHttpClient, ResponseFactory, Returned};
 use symfony_http_client::response::mock_response::MockResponse;

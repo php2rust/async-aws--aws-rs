@@ -3,10 +3,8 @@
 //! Upstream: async-aws/ses src/Result/GetSuppressedDestinationResponse.php
 
 use php2rs_async_aws_core::exception::Result;
-use php2rs_async_aws_core::json;
 use php2rs_async_aws_core::result::LazyResult;
-use php2rs_async_aws_core::result_type;
-use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_async_aws_core::{json, result_type};
 
 use super::read;
 use crate::value_object::SuppressedDestination;
@@ -33,12 +31,8 @@ impl GetSuppressedDestinationResponse {
         self.0.data(|response| {
             let data = response.to_array()?;
             Ok(GetSuppressedDestinationData {
-                suppressed_destination: Some(
-                    json::array(&data, "SuppressedDestination").map_or_else(
-                        || read::suppressed_destination(&PhpArray::new()),
-                        read::suppressed_destination,
-                    ),
-                ),
+                suppressed_destination: json::array(&data, "SuppressedDestination")
+                    .map(read::suppressed_destination),
             })
         })
     }

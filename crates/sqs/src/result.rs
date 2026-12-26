@@ -13,6 +13,8 @@ mod read;
 mod send_message_batch_result;
 mod start_message_move_task_result;
 
+use std::ops::Deref;
+
 pub use cancel_message_move_task_result::{CancelMessageMoveTaskData, CancelMessageMoveTaskResult};
 pub use change_message_visibility_batch_result::{
     ChangeMessageVisibilityBatchData, ChangeMessageVisibilityBatchResult,
@@ -23,18 +25,14 @@ pub use list_dead_letter_source_queues_result::{
 };
 pub use list_message_move_tasks_result::{ListMessageMoveTasksData, ListMessageMoveTasksResult};
 pub use list_queues_result::{ListQueuesData, ListQueuesResult};
-pub use send_message_batch_result::{SendMessageBatchData, SendMessageBatchResult};
-pub use start_message_move_task_result::{StartMessageMoveTaskData, StartMessageMoveTaskResult};
-
-use std::ops::Deref;
-
 use php2rs_async_aws_core::exception::{HttpException, Result};
-use php2rs_async_aws_core::php;
 use php2rs_async_aws_core::response::Response;
 use php2rs_async_aws_core::result::LazyResult;
-use php2rs_async_aws_core::result_type;
 use php2rs_async_aws_core::waiter::{Waiter, WaiterDefinition, WaiterState};
+use php2rs_async_aws_core::{php, result_type};
 use php2rs_compatibility_tools::value::{PhpArray, base64};
+pub use send_message_batch_result::{SendMessageBatchData, SendMessageBatchResult};
+pub use start_message_move_task_result::{StartMessageMoveTaskData, StartMessageMoveTaskResult};
 
 use crate::enums::{message_system_attribute_name, queue_attribute_name};
 use crate::input::GetQueueUrlRequest;

@@ -79,6 +79,10 @@ pub use global_table_witness_group_update::GlobalTableWitnessGroupUpdate;
 pub use keys_and_attributes::KeysAndAttributes;
 pub use local_secondary_index_description::LocalSecondaryIndexDescription;
 pub use on_demand_throughput_override::OnDemandThroughputOverride;
+use php2rs_async_aws_core::exception::{Error, Result};
+use php2rs_compatibility_tools::date::DateTimeImmutable;
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value, base64};
 pub use provisioned_throughput_override::ProvisionedThroughputOverride;
 pub use put::Put;
 pub use put_request::PutRequest;
@@ -103,11 +107,6 @@ pub use vector_index::VectorIndex;
 pub use vector_index_description::VectorIndexDescription;
 pub use vector_index_update::VectorIndexUpdate;
 pub use write_request::WriteRequest;
-
-use php2rs_async_aws_core::exception::{Error, Result};
-use php2rs_compatibility_tools::date::DateTimeImmutable;
-use php2rs_compatibility_tools::value::object::StdClass;
-use php2rs_compatibility_tools::value::{Key, PhpArray, Value, base64};
 
 use crate::enums::{
     comparison_operator, key_type, projection_type, scalar_attribute_type, sse_type,

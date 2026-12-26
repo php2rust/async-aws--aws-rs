@@ -6,7 +6,6 @@
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use php2rs_async_aws_core::Shared;
 use php2rs_async_aws_core::abstract_api::{
     AbstractApi, ApiDefinition, EndpointMetadata, Endpoints,
 };
@@ -17,7 +16,7 @@ use php2rs_async_aws_core::exception::{Error, Result};
 use php2rs_async_aws_core::request::Request;
 use php2rs_async_aws_core::request_context::RequestContext;
 use php2rs_async_aws_core::response::Response;
-use php2rs_async_aws_core::stream;
+use php2rs_async_aws_core::{Shared, stream};
 use php2rs_compatibility_tools::value::{PhpArray, Value};
 use symfony_http_client::mock_http_client::{MockHttpClient, ResponseFactory, Returned};
 use symfony_http_client::response::mock_response::MockResponse;
@@ -71,7 +70,7 @@ fn fixture(options: &[(&str, &str)], addresses: &'static [&'static str], status:
             seen.lock()
                 .unwrap()
                 .push(String::from_utf8(url.to_vec()).unwrap());
-            let error = r#"{"message": "no", "code": "InvalidEndpointException"}"#;
+            let error = r#"{"message": "no", "__type": "InvalidEndpointException"}"#;
             Ok(Returned::from(MockResponse::new(
                 if status == 200 { "" } else { error },
                 assoc([("http_code", Value::Int(status))]),
@@ -101,14 +100,14 @@ fn fixture(options: &[(&str, &str)], addresses: &'static [&'static str], status:
 }
 
 impl Fixture {
-    fn send(&self, required: bool) -> Result<Response> {
+    fn send(&self, uri: &str, required: bool) -> Result<Response> {
         let context = RequestContext {
             uses_endpoint_discovery: true,
             requires_endpoint_discovery: required,
             ..RequestContext::default()
         };
         let query = vec![("a".to_owned(), "b".into())];
-        let request = Request::new("GET", "/x", query, vec![], stream::create(None), "");
+        let request = Request::new("GET", uri, query, vec![], stream::create(None), "");
         self.api.get_response(request, Some(context))
     }
 
@@ -122,8 +121,8 @@ const ENABLED: &[(&str, &str)] = &[("endpointDiscoveryEnabled", "true")];
 #[test]
 fn an_operation_can_discover_when_the_option_is_on() {
     let fixture = fixture(ENABLED, &["found.example.com/base/"], 200);
-    fixture.send(false).unwrap();
-    fixture.send(false).unwrap();
+    fixture.send("/x", false).unwrap();
+    fixture.send("/x", false).unwrap();
     assert_eq!(fixture.urls(), ["https://found.example.com/base/x?a=b"; 2]);
     assert_eq!(fixture.questions.load(Ordering::SeqCst), 1);
 }
@@ -141,7 +140,7 @@ fn an_operation_does_not_discover_without_the_option_or_with_an_endpoint() {
         ),
     ] {
         let fixture = fixture(options, &["found.example.com"], 200);
-        fixture.send(false).unwrap();
+        fixture.send("/x", false).unwrap();
         assert_eq!(fixture.urls(), [url]);
         assert_eq!(fixture.questions.load(Ordering::SeqCst), 0);
     }
@@ -150,29 +149,31 @@ fn an_operation_does_not_discover_without_the_option_or_with_an_endpoint() {
 #[test]
 fn a_failed_discovery_uses_the_regional_endpoint() {
     let fixture = fixture(ENABLED, &[], 200);
-    fixture.send(false).unwrap();
+    fixture.send("/x", false).unwrap();
     assert_eq!(fixture.urls(), ["https://regional.example.com/x?a=b"]);
 }
 
 #[test]
 fn a_required_discovery_that_fails_is_an_error() {
-    let error = fixture(ENABLED, &[], 200).send(true).unwrap_err();
+    let error = fixture(ENABLED, &[], 200).send("/x", true).unwrap_err();
     assert_eq!(
         error.get_message(),
         "The Client \"Service\" failed to fetch the endpoint."
     );
 }
 
+/// As in PHP, this works for the URI `/` only: the cache looks for the URL
+/// of the request, with its path.
 #[test]
 fn a_refused_endpoint_is_asked_again() {
     let fixture = fixture(ENABLED, &["one.example.com", "two.example.com"], 421);
-    fixture.send(false).unwrap().resolve(None).unwrap_err();
-    fixture.send(false).unwrap().resolve(None).unwrap_err();
+    fixture.send("/", false).unwrap().resolve(None).unwrap_err();
+    fixture.send("/", false).unwrap().resolve(None).unwrap_err();
     assert_eq!(
         fixture.urls(),
         [
-            "https://one.example.com/x?a=b",
-            "https://two.example.com/x?a=b"
+            "https://one.example.com/?a=b",
+            "https://two.example.com/?a=b"
         ]
     );
 }

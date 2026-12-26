@@ -16,12 +16,11 @@ pub use list_subscriptions_by_topic_response::{
     ListSubscriptionsByTopicData, ListSubscriptionsByTopicResponse,
 };
 pub use list_topics_response::{ListTopicsData, ListTopicsResponse};
-pub use publish_batch_response::{PublishBatchData, PublishBatchResponse};
-pub use subscribe_response::{SubscribeData, SubscribeResponse};
-
 use php2rs_async_aws_core::exception::{Error, Result};
 use php2rs_async_aws_core::result::{LazyResult, MockableResult, ResultBase};
 use php2rs_async_aws_core::xml;
+pub use publish_batch_response::{PublishBatchData, PublishBatchResponse};
+pub use subscribe_response::{SubscribeData, SubscribeResponse};
 
 /// The fields of `PublishResponse`.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

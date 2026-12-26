@@ -365,11 +365,14 @@ impl AbstractApi {
             return Ok(Value::String(body.stringify()?.into()));
         }
         Ok(BodyCallback::generator(move || {
-            let mut chunks = body.chunks();
+            // Opened by the first read: the HTTP client also builds readers
+            // that it does not use, and some streams can be read once.
+            let body = body.clone();
+            let mut chunks = None;
             let mut buffer = Vec::new();
             move |size| {
                 while buffer.is_empty() {
-                    match chunks.next() {
+                    match chunks.get_or_insert_with(|| body.chunks()).next() {
                         Some(chunk) => buffer = chunk.map_err(|error| to_http_client(&error))?,
                         None => return Ok(Vec::new()),
                     }
