@@ -5,8 +5,7 @@ and async-aws/kms 1.12.1. Each one has its reason, and the test that fixes the
 behaviour of the port. "Types" in the column "Test" means that the compiler
 enforces it.
 
-Review: 2026-12-27. Not yet approved by the owner. Differences 1 to 3 are the
-same as in the other service crates, where the owner approved them on 2026-12-26.
+Review: 2026-12-27. Approved by the owner on 2026-12-27.
 Each difference has an issue in this repository.
 
 | No. | In PHP | In this port | Reason | Test | Issue |
