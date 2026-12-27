@@ -19,9 +19,10 @@ they are not intended to be installed in an existing PHP application as
 package substitutes. Supported behavior is limited to each project's
 documented scope.
 
-An unofficial Rust port of five [AsyncAws](https://github.com/async-aws/aws)
-packages: the core and the clients of Amazon SQS, SES, SNS and DynamoDB, with
-all their operations. Symfony's Amazon bridges and Monolog use them.
+An unofficial Rust port of six [AsyncAws](https://github.com/async-aws/aws)
+packages: the core and the clients of Amazon SQS, SES, SNS, DynamoDB and AWS
+Key Management Service (KMS), with all their operations. Symfony's Amazon
+bridges and Monolog use them.
 
 ## Crates
 
@@ -32,6 +33,7 @@ all their operations. Symfony's Amazon bridges and Monolog use them.
 | [`php2rs-async-aws-ses`](crates/ses) | [async-aws/ses](https://github.com/async-aws/ses) 1.17.0 | all 57 source files; 20 tests ported, 6 `n/a` | [4](crates/ses/docs/differences.md) |
 | [`php2rs-async-aws-sns`](crates/sns) | [async-aws/sns](https://github.com/async-aws/sns) 1.12.1 | all 54 source files; 35 tests ported, 2 `n/a` | [4](crates/sns/docs/differences.md) |
 | [`php2rs-async-aws-dynamo-db`](crates/dynamo-db) | [async-aws/dynamo-db](https://github.com/async-aws/dynamo-db) 3.12.0 | all 143 source files; 72 tests ported, 0 `n/a` | [5](crates/dynamo-db/docs/differences.md) |
+| [`php2rs-async-aws-kms`](crates/kms) | [async-aws/kms](https://github.com/async-aws/kms) 1.12.1 | all 67 source files; 35 tests ported, 0 `n/a` | [4](crates/kms/docs/differences.md) |
 
 `old-names/` has the crates `async-aws-core`, `async-aws-sqs`, `async-aws-ses`, `async-aws-sns` and `async-aws-dynamo-db`. They only forward to the new names. No crate is published.
 
@@ -44,7 +46,7 @@ async-aws/sso-oidc have no port. The upstream revisions are in
 - Inputs and value objects are structs with public `Option` fields (required value-object fields are plain fields); build them with `..Default::default()`.
 - A result is lazy, as upstream: `info()`, `resolve()` and the getters send the request when it has not been sent. Upstream's destructor that throws for an unresolved failed result is `destruct()`.
 - A result with pages gives iterators that fetch the next pages: `get_x(current_page_only)` and `get_iterator()`.
-- PHP passes clients by handle: `SqsClient`, `SesClient`, `SnsClient` and `DynamoDbClient` are cheap clones of one shared client.
+- PHP passes clients by handle: `SqsClient`, `SesClient`, `SnsClient`, `DynamoDbClient` and `KmsClient` are cheap clones of one shared client.
 
 ## Checks
 
@@ -67,6 +69,13 @@ its address; without the address these tests do nothing:
 ```sh
 docker run -d -p 4566:4566 -e SERVICES=sqs,sns,sts,dynamodb localstack/localstack:3.0.0
 export ASYNC_AWS_TEST_ENDPOINT=http://localhost:4566
+```
+
+The KMS tests use the server that upstream uses:
+
+```sh
+docker run -d -p 4579:8080 nsmithuk/local-kms
+export ASYNC_AWS_KMS_TEST_ENDPOINT=http://localhost:4579
 ```
 
 ## License
