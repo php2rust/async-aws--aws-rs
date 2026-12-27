@@ -1580,6 +1580,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "php2rs-async-aws-kms"
+version = "0.1.0+1.12.1"
+dependencies = [
+ "php2rs-async-aws-core",
+ "php2rs-compatibility-tools",
+ "php2rs-php-fig-log",
+ "rstest",
+ "symfony-http-client",
+]
+
+[[package]]
 name = "php2rs-async-aws-ses"
 version = "0.1.0+1.17.0"
 dependencies = [

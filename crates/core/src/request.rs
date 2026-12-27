@@ -362,16 +362,26 @@ pub fn json_body(payload: &PhpArray) -> Result<String> {
 ///
 /// What [`json_body`] gives.
 pub fn json_rpc_request(target: &str, payload: &PhpArray) -> Result<Request> {
+    json_target_request("application/x-amz-json-1.0", target, payload)
+}
+
+/// [`json_rpc_request`] of an `application/x-amz-json-1.1` operation.
+///
+/// # Errors
+///
+/// What [`json_body`] gives.
+pub fn json_rpc_1_1_request(target: &str, payload: &PhpArray) -> Result<Request> {
+    json_target_request("application/x-amz-json-1.1", target, payload)
+}
+
+fn json_target_request(content_type: &str, target: &str, payload: &PhpArray) -> Result<Request> {
     let body = json_body(payload)?;
     Ok(Request::new(
         "POST",
         "/",
         Vec::new(),
         vec![
-            (
-                "Content-Type".to_owned(),
-                "application/x-amz-json-1.0".to_owned(),
-            ),
+            ("Content-Type".to_owned(), content_type.to_owned()),
             ("X-Amz-Target".to_owned(), target.to_owned()),
             ("Accept".to_owned(), "application/json".to_owned()),
         ],
