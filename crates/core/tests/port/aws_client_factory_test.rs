@@ -40,4 +40,9 @@ fn a_factory_gives_one_client_per_service_with_its_configuration() {
         .resolve(None)
         .unwrap();
     assert_eq!(http_client.get_requests_count(), 1);
+
+    let sso = factory.sso().unwrap();
+    assert!(Shared::ptr_eq(&sso, &factory.sso().unwrap()));
+    let sso_oidc = factory.sso_oidc().unwrap();
+    assert!(Shared::ptr_eq(&sso_oidc, &factory.sso_oidc().unwrap()));
 }

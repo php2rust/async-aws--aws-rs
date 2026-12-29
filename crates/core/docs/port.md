@@ -3,7 +3,7 @@
 The source is async-aws/core 1.30.0, at the commit in `parity/packages.tsv` of the
 repository.
 
-- Source files: 89 of 91 ported. The other 2 need the SSO packages, which have no port.
+- Source files: 91 of 91 ported.
 - Upstream tests: 81 ported, 3 `n/a`, 0 pending.
 
 The `n/a` tests are two for `ResultMockFactory`, whose errors the compiler finds, and one that needs the S3 client, which has no port.
@@ -21,6 +21,7 @@ are below `crates/core/tests/`.
 | Streams | `Stream/` | `unit/stream`, `port/response_stream_test.rs`, `port/streamed_body_test.rs` |
 | Endpoint discovery | `EndpointDiscovery/` | `unit/endpoint_discovery`, `port/endpoint_discovery_test.rs` |
 | Credential caches, client factory | `Credentials/*CacheProvider`, `AwsClientFactory` | `port/credential_caches_test.rs`, `port/aws_client_factory_test.rs` |
+| Single sign-on (SSO) profiles | `SsoCacheFileLoader`, `SsoTokenProvider`, `IniFileProvider` | `port/sso_profile_test.rs`, recorded from PHP |
 | STS client | `Sts/` | `unit/sts_client_test.rs`, `integration/sts_client_test.rs` |
 
 The tests in `integration` that use a server run when

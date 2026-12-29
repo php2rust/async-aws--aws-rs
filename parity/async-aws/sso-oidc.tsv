@@ -1,0 +1,13 @@
+# async-aws/sso-oidc at 773d58d7d4f8698d9dfeb2bb0e1b22964e87849e: upstream test	method	status	rust test
+tests/Integration/SsoOidcClientTest.php	SsoOidcClientTest::testCreateToken	n/a: upstream always skips it: there is no server for it	
+tests/Integration/SsoOidcClientTest.php	SsoOidcClientTest::testRegisterClient	n/a: upstream always skips it: there is no server for it	
+tests/Integration/SsoOidcClientTest.php	SsoOidcClientTest::testStartDeviceAuthorization	n/a: upstream always skips it: there is no server for it	
+tests/Unit/Input/CreateTokenRequestTest.php	CreateTokenRequestTest::testRequest	ported	crates/sso-oidc/tests/unit/input/create_token_request_test.rs::testRequest
+tests/Unit/Input/RegisterClientRequestTest.php	RegisterClientRequestTest::testRequest	ported	crates/sso-oidc/tests/unit/input/register_client_request_test.rs::testRequest
+tests/Unit/Input/StartDeviceAuthorizationRequestTest.php	StartDeviceAuthorizationRequestTest::testRequest	ported	crates/sso-oidc/tests/unit/input/start_device_authorization_request_test.rs::testRequest
+tests/Unit/Result/CreateTokenResponseTest.php	CreateTokenResponseTest::testCreateTokenResponse	ported	crates/sso-oidc/tests/unit/result/create_token_response_test.rs::testCreateTokenResponse
+tests/Unit/Result/RegisterClientResponseTest.php	RegisterClientResponseTest::testRegisterClientResponse	ported	crates/sso-oidc/tests/unit/result/register_client_response_test.rs::testRegisterClientResponse
+tests/Unit/Result/StartDeviceAuthorizationResponseTest.php	StartDeviceAuthorizationResponseTest::testStartDeviceAuthorizationResponse	ported	crates/sso-oidc/tests/unit/result/start_device_authorization_response_test.rs::testStartDeviceAuthorizationResponse
+tests/Unit/SsoOidcClientTest.php	SsoOidcClientTest::testCreateToken	ported	crates/sso-oidc/tests/unit/sso_oidc_client_test.rs::testCreateToken
+tests/Unit/SsoOidcClientTest.php	SsoOidcClientTest::testRegisterClient	ported	crates/sso-oidc/tests/unit/sso_oidc_client_test.rs::testRegisterClient
+tests/Unit/SsoOidcClientTest.php	SsoOidcClientTest::testStartDeviceAuthorization	ported	crates/sso-oidc/tests/unit/sso_oidc_client_test.rs::testStartDeviceAuthorization

@@ -32,6 +32,12 @@ pub const KEY_WEB_IDENTITY_TOKEN_FILE: &str = "web_identity_token_file";
 pub const KEY_SSO_SESSION: &str = "sso_session";
 /// `IniFileLoader::KEY_SSO_START_URL`.
 pub const KEY_SSO_START_URL: &str = "sso_start_url";
+/// `IniFileLoader::KEY_SSO_REGION`.
+pub const KEY_SSO_REGION: &str = "sso_region";
+/// `IniFileLoader::KEY_SSO_ACCOUNT_ID`.
+pub const KEY_SSO_ACCOUNT_ID: &str = "sso_account_id";
+/// `IniFileLoader::KEY_SSO_ROLE_NAME`.
+pub const KEY_SSO_ROLE_NAME: &str = "sso_role_name";
 
 /// A profile's settings.
 pub type Profile = HashMap<String, String>;
@@ -84,7 +90,8 @@ impl IniFileLoader {
         profiles
     }
 
-    fn home_dir() -> String {
+    /// `getHomeDir()`.
+    pub(super) fn home_dir() -> String {
         if let Some(home) = env_var::get("HOME") {
             return home;
         }

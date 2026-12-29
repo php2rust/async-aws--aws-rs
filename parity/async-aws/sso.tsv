@@ -1,0 +1,13 @@
+# async-aws/sso at aa2f818df7da80da29de15f1d70379ed5fb693a1: upstream test	method	status	rust test
+tests/Integration/SsoClientTest.php	SsoClientTest::testGetRoleCredentials	n/a: upstream always skips it: there is no server for it	
+tests/Integration/SsoClientTest.php	SsoClientTest::testListAccountRoles	n/a: upstream always skips it: there is no server for it	
+tests/Integration/SsoClientTest.php	SsoClientTest::testListAccounts	n/a: upstream always skips it: there is no server for it	
+tests/Unit/Input/GetRoleCredentialsRequestTest.php	GetRoleCredentialsRequestTest::testRequest	ported	crates/sso/tests/unit/input/get_role_credentials_request_test.rs::testRequest
+tests/Unit/Input/ListAccountRolesRequestTest.php	ListAccountRolesRequestTest::testRequest	ported	crates/sso/tests/unit/input/list_account_roles_request_test.rs::testRequest
+tests/Unit/Input/ListAccountsRequestTest.php	ListAccountsRequestTest::testRequest	ported	crates/sso/tests/unit/input/list_accounts_request_test.rs::testRequest
+tests/Unit/Result/GetRoleCredentialsResponseTest.php	GetRoleCredentialsResponseTest::testGetRoleCredentialsResponse	ported	crates/sso/tests/unit/result/get_role_credentials_response_test.rs::testGetRoleCredentialsResponse
+tests/Unit/Result/ListAccountRolesResponseTest.php	ListAccountRolesResponseTest::testListAccountRolesResponse	ported	crates/sso/tests/unit/result/list_account_roles_response_test.rs::testListAccountRolesResponse
+tests/Unit/Result/ListAccountsResponseTest.php	ListAccountsResponseTest::testListAccountsResponse	ported	crates/sso/tests/unit/result/list_accounts_response_test.rs::testListAccountsResponse
+tests/Unit/SsoClientTest.php	SsoClientTest::testGetRoleCredentials	ported	crates/sso/tests/unit/sso_client_test.rs::testGetRoleCredentials
+tests/Unit/SsoClientTest.php	SsoClientTest::testListAccountRoles	ported	crates/sso/tests/unit/sso_client_test.rs::testListAccountRoles
+tests/Unit/SsoClientTest.php	SsoClientTest::testListAccounts	ported	crates/sso/tests/unit/sso_client_test.rs::testListAccounts

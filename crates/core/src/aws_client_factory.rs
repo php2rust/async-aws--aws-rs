@@ -17,6 +17,8 @@ use php2rs_php_fig_log::NullLogger;
 use crate::configuration::Configuration;
 use crate::credentials::{CacheProvider, ChainProvider, CredentialProvider};
 use crate::exception::{Error, Result};
+use crate::sso::SsoClient;
+use crate::sso_oidc::SsoOidcClient;
 use crate::sts::StsClient;
 use crate::{Shared, SharedHttpClient, SharedLogger};
 
@@ -116,6 +118,24 @@ impl AwsClientFactory {
     ///
     /// What the constructor of the client throws.
     pub fn sts(&self) -> Result<Shared<StsClient>> {
+        self.get()
+    }
+
+    /// `sso()`.
+    ///
+    /// # Errors
+    ///
+    /// What the constructor of the client throws.
+    pub fn sso(&self) -> Result<Shared<SsoClient>> {
+        self.get()
+    }
+
+    /// `ssoOidc()`.
+    ///
+    /// # Errors
+    ///
+    /// What the constructor of the client throws.
+    pub fn sso_oidc(&self) -> Result<Shared<SsoOidcClient>> {
         self.get()
     }
 }
