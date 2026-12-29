@@ -1,26 +1,30 @@
-//! `IniFileProvider`: the keys of a profile of the shared ini files, or
-//! the role it assumes from a source profile.
-//!
-//! The SSO branches read the `async-aws/sso` and `async-aws/sso-oidc`
-//! packages, which this port does not hold: as in PHP without them, the
-//! provider logs that they are not installed.
+//! `IniFileProvider`: the keys of a profile of the shared ini files, the
+//! role it assumes from a source profile, or the role of a single sign-on
+//! (SSO) session.
 //!
 //! Upstream: async-aws/core src/Credentials/IniFileProvider.php
 
+use php2rs_compatibility_tools::date::DateTimeImmutable;
 use php2rs_compatibility_tools::value;
 use php2rs_compatibility_tools::value::PhpArray;
 use php2rs_php_fig_log::{ContextValue, NullLogger};
 
+use super::sso_cache_file_loader::load_access_token;
+use super::sso_token_provider::SsoTokenProvider;
 use super::{
     CredentialProvider, Credentials, IniFileLoader, KEY_ACCESS_KEY_ID, KEY_REGION, KEY_ROLE_ARN,
     KEY_ROLE_SESSION_NAME, KEY_SECRET_ACCESS_KEY, KEY_SESSION_TOKEN, KEY_SOURCE_PROFILE,
-    KEY_SSO_SESSION, KEY_SSO_START_URL, Profile, Profiles, date_from_result, exception_context,
+    KEY_SSO_ACCOUNT_ID, KEY_SSO_REGION, KEY_SSO_ROLE_NAME, KEY_SSO_SESSION, KEY_SSO_START_URL,
+    NullProvider, Profile, Profiles, date_from_result, exception_context,
 };
 use crate::configuration::{
     Configuration, OPTION_PROFILE, OPTION_REGION, OPTION_SHARED_CONFIG_FILE,
     OPTION_SHARED_CREDENTIALS_FILE,
 };
 use crate::exception::{Error, Result};
+use crate::sso::SsoClient;
+use crate::sso::input::GetRoleCredentialsRequest;
+use crate::sso::result::GetRoleCredentialsResponse;
 use crate::sts::{AssumeRoleRequest, StsClient};
 use crate::{SharedHttpClient, SharedLogger, php};
 
@@ -97,18 +101,10 @@ impl IniFileProvider {
             return self.get_credentials_from_role(profiles, data, profile, circular);
         }
         if data.contains_key(KEY_SSO_SESSION) {
-            self.logger.warning(
-                "The profile \"{profile}\" contains SSO session config but the required packages (\"async-aws/sso\" and \"async-aws/sso-oidc\") are not installed. Try running \"composer require async-aws/sso async-aws/sso-oidc\".",
-                Self::profile_context(profile),
-            );
-            return Ok(None);
+            return self.get_credentials_from_sso_session(profiles, data, profile);
         }
         if data.contains_key(KEY_SSO_START_URL) {
-            self.logger.warning(
-                "The profile \"{profile}\" contains SSO (legacy) config but the \"async-aws/sso\" package is not installed. Try running \"composer require async-aws/sso\".",
-                Self::profile_context(profile),
-            );
-            return Ok(None);
+            return self.get_credentials_from_legacy_sso(data, profile);
         }
         self.logger.info(
             "No credentials found for profile \"{profile}\".",
@@ -197,6 +193,113 @@ impl IniFileProvider {
         clippy::literal_string_with_formatting_args,
         reason = "PSR-3 log message placeholders, filled from the context"
     )]
+    fn get_credentials_from_sso_session(
+        &self,
+        profiles: &Profiles,
+        data: &Profile,
+        profile: &str,
+    ) -> Result<Option<Credentials>> {
+        let session_name = data.get(KEY_SSO_SESSION).map_or("", String::as_str);
+        let session_context = || ("session".to_owned(), ContextValue::from(session_name));
+        let Some(session) = profiles.get(&format!("sso-session {session_name}")) else {
+            let mut context = Self::profile_context(profile);
+            context.push(session_context());
+            self.logger.warning(
+                "Profile \"{profile}\" refers to a the \"{session}\" sso-session that is not present in the configuration file.",
+                context,
+            );
+            return Ok(None);
+        };
+        let (Some(_), Some(region)) = (session.get(KEY_SSO_START_URL), session.get(KEY_SSO_REGION))
+        else {
+            self.logger.warning(
+                "SSO Session \"{session}\" does not contains required SSO config.",
+                vec![session_context()],
+            );
+            return Ok(None);
+        };
+        let provider = SsoTokenProvider {
+            http_client: self.http_client.as_ref(),
+            logger: &self.logger,
+        };
+        let Some(token) = provider.get_token(session_name, session)? else {
+            return Ok(None);
+        };
+        self.get_credentials_from_sso_token(data, region, profile, token)
+    }
+
+    #[expect(
+        clippy::literal_string_with_formatting_args,
+        reason = "PSR-3 log message placeholders, filled from the context"
+    )]
+    fn get_credentials_from_legacy_sso(
+        &self,
+        data: &Profile,
+        profile: &str,
+    ) -> Result<Option<Credentials>> {
+        let (Some(start_url), Some(region), Some(_), Some(_)) = (
+            data.get(KEY_SSO_START_URL),
+            data.get(KEY_SSO_REGION),
+            data.get(KEY_SSO_ACCOUNT_ID),
+            data.get(KEY_SSO_ROLE_NAME),
+        ) else {
+            self.logger.warning(
+                "Profile \"{profile}\" does not contains required legacy SSO config.",
+                Self::profile_context(profile),
+            );
+            return Ok(None);
+        };
+        let Some(token) = load_access_token(&self.logger, start_url)? else {
+            return Ok(None);
+        };
+        self.get_credentials_from_sso_token(data, region, profile, token)
+    }
+
+    #[expect(
+        clippy::literal_string_with_formatting_args,
+        reason = "PSR-3 log message placeholders, filled from the context"
+    )]
+    fn get_credentials_from_sso_token(
+        &self,
+        data: &Profile,
+        region: &str,
+        profile: &str,
+        access_token: String,
+    ) -> Result<Option<Credentials>> {
+        let mut options = PhpArray::new();
+        options.insert(OPTION_REGION, region.into());
+        // No credentials: the request has a token
+        let client = SsoClient::new(
+            Configuration::create(&options)?,
+            Some(Box::new(NullProvider)),
+            self.http_client.clone(),
+            None,
+        )?;
+        let result = client.get_role_credentials(&GetRoleCredentialsRequest {
+            access_token: Some(access_token),
+            account_id: data.get(KEY_SSO_ACCOUNT_ID).cloned(),
+            role_name: data.get(KEY_SSO_ROLE_NAME).cloned(),
+            ..GetRoleCredentialsRequest::default()
+        })?;
+        match role_credentials(&result) {
+            Ok(credentials) => Ok(Some(credentials)),
+            Err(error) => {
+                self.logger.warning(
+                    "Failed to get credentials from role credentials in profile \"{profile}: {exception}\".",
+                    vec![
+                        ("profile".to_owned(), ContextValue::from(profile)),
+                        ("exception".to_owned(), exception_context(&error)),
+                    ],
+                );
+                Ok(None)
+            }
+        }
+    }
+
+    #[expect(
+        clippy::literal_string_with_formatting_args,
+        reason = "PSR-3 log message placeholders, filled from the context"
+    )]
     fn warn_failed_role(&self, profile: &str, error: &Error) {
         self.logger.warning(
             "Failed to get credentials from assumed role in profile \"{profile}: {exception}\".",
@@ -206,6 +309,29 @@ impl IniFileProvider {
             ],
         );
     }
+}
+
+/// The keys of a `GetRoleCredentials` response, which has to have them all.
+/// As in PHP, the expiration is read as seconds.
+fn role_credentials(result: &GetRoleCredentialsResponse) -> Result<Credentials> {
+    let missing = |field: &str| {
+        Error::runtime(format!(
+            "The RoleCredentials response does not contain {field}"
+        ))
+    };
+    let credentials = result.get_role_credentials()?.ok_or_else(|| {
+        Error::runtime("The RoleCredentials response does not contains credentials")
+    })?;
+    let key = credentials.access_key_id;
+    let key = key.ok_or_else(|| missing("an accessKeyId"))?;
+    let secret = credentials.secret_access_key;
+    let secret = secret.ok_or_else(|| missing("a secretAccessKey"))?;
+    let token = credentials.session_token;
+    let token = token.ok_or_else(|| missing("a sessionToken"))?;
+    let expiration = credentials.expiration;
+    let expiration = expiration.ok_or_else(|| missing("an expiration"))?;
+    let expiration = DateTimeImmutable::now().set_timestamp(expiration);
+    Ok(Credentials::new(key, secret, Some(token), Some(expiration)))
 }
 
 impl CredentialProvider for IniFileProvider {

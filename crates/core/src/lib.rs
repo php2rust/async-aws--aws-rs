@@ -25,6 +25,8 @@ pub mod request_context;
 pub mod response;
 pub mod result;
 pub mod signer;
+pub mod sso;
+pub mod sso_oidc;
 pub mod stream;
 pub mod sts;
 pub mod test;

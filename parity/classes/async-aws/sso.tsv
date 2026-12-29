@@ -1,0 +1,15 @@
+# async-aws/sso at aa2f818df7da80da29de15f1d70379ed5fb693a1: upstream file	classes	code lines	status	rust files
+src/Exception/InvalidRequestException.php	InvalidRequestException	5	ported	crates/core/src/sso/exception.rs
+src/Exception/ResourceNotFoundException.php	ResourceNotFoundException	5	ported	crates/core/src/sso/exception.rs
+src/Exception/TooManyRequestsException.php	TooManyRequestsException	5	ported	crates/core/src/sso/exception.rs
+src/Exception/UnauthorizedException.php	UnauthorizedException	5	ported	crates/core/src/sso/exception.rs
+src/Input/GetRoleCredentialsRequest.php	GetRoleCredentialsRequest	72	ported	crates/core/src/sso/input.rs
+src/Input/ListAccountRolesRequest.php	ListAccountRolesRequest	85	ported	crates/core/src/sso/input.rs
+src/Input/ListAccountsRequest.php	ListAccountsRequest	70	ported	crates/core/src/sso/input.rs
+src/Result/GetRoleCredentialsResponse.php	GetRoleCredentialsResponse	27	ported	crates/core/src/sso/result.rs
+src/Result/ListAccountRolesResponse.php	ListAccountRolesResponse	74	ported	crates/core/src/sso/result.rs
+src/Result/ListAccountsResponse.php	ListAccountsResponse	75	ported	crates/core/src/sso/result.rs
+src/SsoClient.php	SsoClient	85	ported	crates/core/src/sso.rs
+src/ValueObject/AccountInfo.php	AccountInfo	29	ported	crates/core/src/sso/value_object.rs
+src/ValueObject/RoleCredentials.php	RoleCredentials	35	ported	crates/core/src/sso/value_object.rs
+src/ValueObject/RoleInfo.php	RoleInfo	23	ported	crates/core/src/sso/value_object.rs

@@ -1,1 +1,7 @@
 # Other sources: name	repository	tag or commit
+# What oracle/recorders needs of the packages around async-aws/core.
+symfony/http-client	https://github.com/symfony/http-client.git	76286980ba2eb91cff4e7de054ddcae2de9bbf50
+symfony/http-client-contracts	https://github.com/symfony/http-client-contracts.git	f9f94260f787446c6fd430b2ae1969fe41ae1ba8
+symfony/service-contracts	https://github.com/symfony/service-contracts.git	052852a96fd5e5ebdb617dba22031e41a3300fb5
+symfony/deprecation-contracts	https://github.com/symfony/deprecation-contracts.git	f3202fa1b5097b0af062dc978b32ecf63404e31d
+psr/log	https://github.com/php-fig/log.git	f16e1d5863e37f8d8c2a01719f5b34baa2b714d3

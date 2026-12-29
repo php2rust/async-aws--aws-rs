@@ -1,0 +1,23 @@
+# async-aws/sso-oidc at 773d58d7d4f8698d9dfeb2bb0e1b22964e87849e: upstream file	classes	code lines	status	rust files
+src/Enum/AccessDeniedExceptionReason.php	AccessDeniedExceptionReason	12	ported	crates/core/src/sso_oidc/enums.rs
+src/Enum/InvalidRequestExceptionReason.php	InvalidRequestExceptionReason	18	ported	crates/core/src/sso_oidc/enums.rs
+src/Exception/AccessDeniedException.php	AccessDeniedException	29	ported	crates/core/src/sso_oidc/exception.rs
+src/Exception/AuthorizationPendingException.php	AuthorizationPendingException	22	ported	crates/core/src/sso_oidc/exception.rs
+src/Exception/ExpiredTokenException.php	ExpiredTokenException	22	ported	crates/core/src/sso_oidc/exception.rs
+src/Exception/InternalServerException.php	InternalServerException	22	ported	crates/core/src/sso_oidc/exception.rs
+src/Exception/InvalidClientException.php	InvalidClientException	22	ported	crates/core/src/sso_oidc/exception.rs
+src/Exception/InvalidClientMetadataException.php	InvalidClientMetadataException	22	ported	crates/core/src/sso_oidc/exception.rs
+src/Exception/InvalidGrantException.php	InvalidGrantException	22	ported	crates/core/src/sso_oidc/exception.rs
+src/Exception/InvalidRedirectUriException.php	InvalidRedirectUriException	22	ported	crates/core/src/sso_oidc/exception.rs
+src/Exception/InvalidRequestException.php	InvalidRequestException	29	ported	crates/core/src/sso_oidc/exception.rs
+src/Exception/InvalidScopeException.php	InvalidScopeException	22	ported	crates/core/src/sso_oidc/exception.rs
+src/Exception/SlowDownException.php	SlowDownException	22	ported	crates/core/src/sso_oidc/exception.rs
+src/Exception/UnauthorizedClientException.php	UnauthorizedClientException	22	ported	crates/core/src/sso_oidc/exception.rs
+src/Exception/UnsupportedGrantTypeException.php	UnsupportedGrantTypeException	22	ported	crates/core/src/sso_oidc/exception.rs
+src/Input/CreateTokenRequest.php	CreateTokenRequest	167	ported	crates/core/src/sso_oidc/input.rs
+src/Input/RegisterClientRequest.php	RegisterClientRequest	148	ported	crates/core/src/sso_oidc/input.rs
+src/Input/StartDeviceAuthorizationRequest.php	StartDeviceAuthorizationRequest	78	ported	crates/core/src/sso_oidc/input.rs
+src/Result/CreateTokenResponse.php	CreateTokenResponse	45	ported	crates/core/src/sso_oidc/result.rs
+src/Result/RegisterClientResponse.php	RegisterClientResponse	52	ported	crates/core/src/sso_oidc/result.rs
+src/Result/StartDeviceAuthorizationResponse.php	StartDeviceAuthorizationResponse	52	ported	crates/core/src/sso_oidc/result.rs
+src/SsoOidcClient.php	SsoOidcClient	105	ported	crates/core/src/sso_oidc.rs

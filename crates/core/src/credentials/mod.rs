@@ -9,6 +9,8 @@ mod ini_file_loader;
 mod ini_file_provider;
 mod instance_provider;
 mod psr_cache_provider;
+mod sso_cache_file_loader;
+mod sso_token_provider;
 mod symfony_cache_provider;
 mod web_identity_provider;
 
@@ -19,8 +21,9 @@ use std::{any, error, fmt, fs, sync};
 pub use container_provider::ContainerProvider;
 pub use ini_file_loader::{
     IniFileLoader, KEY_ACCESS_KEY_ID, KEY_REGION, KEY_ROLE_ARN, KEY_ROLE_SESSION_NAME,
-    KEY_SECRET_ACCESS_KEY, KEY_SESSION_TOKEN, KEY_SOURCE_PROFILE, KEY_SSO_SESSION,
-    KEY_SSO_START_URL, KEY_WEB_IDENTITY_TOKEN_FILE, Profile, Profiles,
+    KEY_SECRET_ACCESS_KEY, KEY_SESSION_TOKEN, KEY_SOURCE_PROFILE, KEY_SSO_ACCOUNT_ID,
+    KEY_SSO_REGION, KEY_SSO_ROLE_NAME, KEY_SSO_SESSION, KEY_SSO_START_URL,
+    KEY_WEB_IDENTITY_TOKEN_FILE, Profile, Profiles,
 };
 pub use ini_file_provider::IniFileProvider;
 pub use instance_provider::InstanceProvider;

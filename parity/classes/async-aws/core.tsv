@@ -21,8 +21,8 @@ src/Credentials/IniFileProvider.php	IniFileProvider	194	ported	crates/core/src/c
 src/Credentials/InstanceProvider.php	InstanceProvider	98	ported	crates/core/src/credentials/instance_provider.rs
 src/Credentials/NullProvider.php	NullProvider	10	ported	crates/core/src/credentials/mod.rs
 src/Credentials/PsrCacheProvider.php	PsrCacheProvider	41	ported	crates/core/src/credentials/psr_cache_provider.rs
-src/Credentials/SsoCacheFileLoader.php	SsoCacheFileLoader	48	n/a: it works only with async-aws/sso and async-aws/sso-oidc, packages that have no port	
-src/Credentials/SsoTokenProvider.php	SsoTokenProvider	118	n/a: it works only with async-aws/sso and async-aws/sso-oidc, packages that have no port	
+src/Credentials/SsoCacheFileLoader.php	SsoCacheFileLoader	48	ported	crates/core/src/credentials/sso_cache_file_loader.rs
+src/Credentials/SsoTokenProvider.php	SsoTokenProvider	118	ported	crates/core/src/credentials/sso_token_provider.rs
 src/Credentials/SymfonyCacheProvider.php	SymfonyCacheProvider	40	ported	crates/core/src/credentials/symfony_cache_provider.rs
 src/Credentials/TokenFileLoader.php	TokenFileLoader	24	ported	crates/core/src/credentials/mod.rs
 src/Credentials/WebIdentityProvider.php	WebIdentityProvider	92	ported	crates/core/src/credentials/web_identity_provider.rs
